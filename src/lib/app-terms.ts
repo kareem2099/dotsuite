@@ -16,7 +16,7 @@ export type AppTerms = {
   documents: Record<PrivacyLanguage, string>;
   labels: Record<PrivacyLanguage, TermsLabels>;
   /** GitHub repository holding docs/legal, e.g. "kareem2099/DotReminder". */
-  sourceRepo: string;
+  sourceRepo: string | null;
 };
 
 export const appTermsPath = (app: Pick<AppTerms, "slug">, language: PrivacyLanguage) => `/${language}/${app.slug}/terms`;

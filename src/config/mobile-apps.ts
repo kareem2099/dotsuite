@@ -11,15 +11,28 @@ export const mobileApps = {
     repository: "kareem2099/Shredzilla",
     screens: ["home", "workout", "records"],
   },
+  dotghostboard: {
+    name: "DotGhostBoard",
+    packageId: null,
+    repository: null,
+    screens: ["home", "vault", "lock"],
+  },
+  dotglide: {
+    name: "dotglide",
+    packageId: "com.dotglide.app",
+    repository: "kareem2099/Glide",
+    screens: ["home", "touchpad", "files"],
+  },
 } as const;
 
 export type MobileAppId = keyof typeof mobileApps;
 export const appDocuments = ["terms", "privacy", "delete-account"] as const;
 export type AppDocument = (typeof appDocuments)[number];
-export const mobileAppIds = ["dotreminder", "dotshredzilla"] as const;
+export const mobileAppIds = ["dotreminder", "dotshredzilla", "dotglide", "dotghostboard"] as const;
 
 export function mobileProductPath(locale: string, app: MobileAppId) {
-  return `/${locale}/product/${app}`;
+  const prefix = locale ? `/${locale}` : "";
+  return `${prefix}/product/${app === "dotghostboard" ? "dotghostboard-android" : app}`;
 }
 
 export function mobileDocumentPath(locale: string, app: string, document: AppDocument) {

@@ -43,9 +43,11 @@ export default function AppTermsPage({ app, locale }: { app: AppTerms; locale: s
             a: ({ href, children }) => <a href={updateLegacyPrivacyLink(href)} className="text-(--primary) underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">{children}</a>,
           }}>{body}</ReactMarkdown>
         </article>
-        <nav aria-label={title} className="mt-8 flex flex-wrap gap-4 text-sm text-(--primary) underline underline-offset-4">
-          <a href={`https://github.com/${app.sourceRepo}/blob/main/docs/legal/terms.${language}.md`}>{labels.source}</a>
-        </nav>
+        {app.sourceRepo && (
+          <nav aria-label={title} className="mt-8 flex flex-wrap gap-4 text-sm text-(--primary) underline underline-offset-4">
+            <a href={`https://github.com/${app.sourceRepo}/blob/main/docs/legal/terms.${language}.md`}>{labels.source}</a>
+          </nav>
+        )}
       </div>
     </div>
   );
