@@ -1,13 +1,18 @@
+import PrivacyArticle from "./PrivacyArticle";
 import type { Metadata } from "next";
 import AppLegalNav from "@/components/mobile/AppLegalNav";
-import { mobileApps, mobileDocumentPath, type MobileAppId } from "@/config/mobile-apps";
+import { mobileApps, mobileDocumentPath } from "@/config/mobile-apps";
 import { dotReminderTermsLabels } from "@/lib/dotreminder-terms";
 import { dotShredzillaTermsLabels } from "@/lib/dotshredzilla-terms";
 import DeletionRequest from "./DeletionRequest";
 import { deletionRequestCopy } from "./deletion-request-copy";
+import { dotGhostBoardDeletionCopy, dotGhostBoardPolicyCopy } from "./dotghostboard-privacy-copy";
+import { dotGlideDeletionCopy, dotGlidePolicyCopy } from "./dotglide-privacy-copy";
 import { dotShredzillaDeletionCopy, dotShredzillaPolicyCopy } from "./dotshredzilla-privacy-copy";
 import { getPrivacyLanguage, privacyLanguages } from "./privacy-language";
 import { privacyPolicyCopy } from "./privacy-policy-copy";
+import { dotGhostBoardTermsLabels } from "@/lib/dotghostboard-terms";
+import { dotGlideTermsLabels } from "@/lib/dotglide-terms";
 
 export type PrivacyDocument = "privacy" | "delete-account";
 
@@ -27,11 +32,32 @@ const appCopy = {
     policy: dotShredzillaPolicyCopy,
     deletion: dotShredzillaDeletionCopy,
     labels: dotShredzillaTermsLabels,
-    providers: [googlePrivacy],
+    providers: [
+      googlePrivacy,
+      { href: "https://resend.com/legal/privacy-policy", label: "Resend (Support Email Alerts)" },
+    ],
+  },
+  dotglide: {
+    policy: dotGlidePolicyCopy,
+    deletion: dotGlideDeletionCopy,
+    labels: dotGlideTermsLabels,
+    providers: [
+      { href: "https://github.com/kareem2099/Glide", label: "GitHub (Apache 2.0 Source)" },
+      { href: "https://play.google.com/about/play-terms/", label: "Google Play" },
+    ],
+  },
+  dotghostboard: {
+    policy: dotGhostBoardPolicyCopy,
+    deletion: dotGhostBoardDeletionCopy,
+    labels: dotGhostBoardTermsLabels,
+    providers: [
+      { href: "https://github.com/kareem2099/DotGhostBoard", label: "DotGhostBoard Linux (GitHub)" },
+      { href: "https://play.google.com/about/play-terms/", label: "Google Play" },
+    ],
   },
 };
 
-function getCopy(app: MobileAppId, locale: string, document: PrivacyDocument) {
+function getCopy(app: keyof typeof appCopy, locale: string, document: PrivacyDocument) {
   const language = getPrivacyLanguage(locale);
   const copy = appCopy[app];
   const policy = copy.policy[language];
@@ -41,7 +67,7 @@ function getCopy(app: MobileAppId, locale: string, document: PrivacyDocument) {
   return { language, policy, deletion, labels, title, providers: copy.providers };
 }
 
-export function appPrivacyMetadata(app: MobileAppId, locale: string, document: PrivacyDocument): Metadata {
+export function appPrivacyMetadata(app: keyof typeof appCopy, locale: string, document: PrivacyDocument): Metadata {
   const { language, policy, deletion, title } = getCopy(app, locale, document);
   const description = document === "privacy" ? policy.intro : deletion.intro;
   const path = mobileDocumentPath(language, app, document);
@@ -56,26 +82,14 @@ export function appPrivacyMetadata(app: MobileAppId, locale: string, document: P
   };
 }
 
-export default function AppPrivacy({ app, locale, document }: { app: MobileAppId; locale: string; document: PrivacyDocument }) {
+export default function AppPrivacy({ app, locale, document }: { app: keyof typeof appCopy; locale: string; document: PrivacyDocument }) {
   const { language, policy, deletion, labels, title, providers } = getCopy(app, locale, document);
   return (
     <div lang={language} dir={language === "ar" ? "rtl" : "ltr"} className="max-w-4xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
       <p className="text-xs uppercase tracking-widest text-(--primary) font-semibold mb-3">DotSuite · Android</p>
       <AppLegalNav app={app} language={language} document={document} languagesLabel={labels.languages} />
       {document === "privacy" ? (
-        <article id={app} className="rounded-2xl border border-(--card-border) bg-(--card-bg) p-5 sm:p-8">
-          <h1 className="text-3xl sm:text-4xl font-bold mb-4 break-words">{title}</h1>
-          <p className="text-(--text-muted) leading-8">{policy.intro}</p>
-          <p className="text-sm text-(--text-muted) mt-3">{policy.updated}</p>
-          <div id={`${app}-data`} className="mt-8 space-y-7 scroll-mt-28">
-            {policy.sections.map(([heading, text]) => (
-              <section key={heading}>
-                <h2 className="text-xl font-semibold mb-3">{heading}</h2>
-                <p className="text-(--text-muted) leading-8">{text}</p>
-              </section>
-            ))}
-          </div>
-        </article>
+        <PrivacyArticle app={app} title={title} intro={policy.intro} updated={policy.updated} sections={policy.sections} />
       ) : <DeletionRequest appId={app} copy={deletion} />}
       <section className="mt-6 rounded-2xl border border-(--card-border) bg-(--card-bg) p-5 sm:p-8">
         <h2 className="font-semibold mb-3">{policy.linksTitle}</h2>

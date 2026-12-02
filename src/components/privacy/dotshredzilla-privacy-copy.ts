@@ -6,25 +6,25 @@ export const dotShredzillaPolicyCopy = {
   "en": {
     "title": "DotShredzilla: privacy & account deletion",
     "intro": "DotShredzilla is a DotSuite workout tracker for Android. This section explains what the app stores, why, and how to delete your account and all associated data.",
-    "updated": "Last updated: November 7, 2026",
+    "updated": "Last updated: December 2, 2026",
     "request": "Delete account and data",
     "policy": "Read the DotShredzilla policy",
     "sections": [
       [
         "Account and training data",
-        "We use Firebase Authentication for sign-in with email and password or Google. It processes your user ID, email address, display name and authentication information. Firestore stores your profile (gender, age, height and weight from onboarding), your settings (units, rest time, theme, reminders, weekly goal, deload weeks and measurement schedule), your exercise library and workout lists, every set you log (exercise, reps, weight or plates, side, set type, tempo, notes and time), finished workouts, personal records and body measurements. We use this data only to run the app: show your history, progress charts, suggestions, records and insights, and sync them across your devices."
+        "We use Firebase Authentication for sign-in with email and password or Google. It processes your user ID, email address, display name and authentication information. Firestore stores your profile (gender, age, height and weight from onboarding), your settings (units, default and per-exercise rest times, theme, reminders, weekly goal, deload weeks and measurement schedule), your exercise library and workout lists, every set you log (exercise, reps, weight or plates, side, set type, drop and rest-pause rounds, tempo, notes and time), finished workouts, personal records and body measurements. If you send feedback through Help & feedback in the app, Firestore also stores your category, message, user ID, account email (if present) and basic diagnostics (app version, device model, Android version and language) so we can diagnose issues and respond. We use this data only to run and support the app: show your history, progress charts, suggestions, records and insights, and sync them across your devices."
       ],
       [
         "Health and fitness information",
-        "Body weight, body measurements and workout history are health and fitness information. We use them only to provide the app's features to you. We do not sell them, use them for advertising or share them with advertisers. Insights and suggestions in the app are general fitness information, not medical advice."
+        "Body weight, body measurements and workout history are health and fitness information. We use them only to provide the app's features to you. We do not sell them, use them for advertising or share them with advertisers. Insights, warm-up plans, strength standards, muscle recovery maps and suggestions in the app are general fitness information, not medical advice."
       ],
       [
         "Permissions and information on your device",
-        "Notifications show the rest timer, workout reminders and app announcements. Vibration and a short wake lock keep the rest-timer alert on time while the screen is off. Camera and photo access are optional and only used to pick a profile picture, which stays on your device and is not uploaded. Network status is used to show when you are offline; sets you log offline are kept on the device and synced when you are back online. When you share a workout summary, the image goes only to the app you choose."
+        "Notifications show the rest timer, workout reminders and app announcements. Vibration and a short wake lock keep the rest-timer alert on time while the screen is off. Camera and photo access are optional and only used to pick a profile picture, which stays on your device and is not uploaded. Network status is used to show when you are offline; sets you log offline are kept on the device and synced when you are back online. When you share a workout summary, monthly recap card or CSV export, the file is generated on your device and goes only to the app you choose."
       ],
       [
         "Analytics, advertising and other providers",
-        "The app includes Firebase Analytics, and Google AdMob serves only the rewarded ads you choose to watch on the Pro page. Depending on device settings, permissions and applicable consent, these services may process app interactions, device and app information, IP addresses and advertising or app-instance identifiers for analytics, ad delivery, measurement and abuse prevention. Firebase Remote Config and Google Play are used to check for app updates, and Firebase Cloud Messaging delivers notifications. Google/Firebase, Google sign-in and the hosting/email providers used for support process information needed for their services."
+        "The app includes Firebase Analytics, and Google AdMob serves only the rewarded ads you choose to watch on the Pro page. Depending on device settings, permissions and applicable consent, these services may process app interactions, device and app information, IP addresses and advertising or app-instance identifiers for analytics, ad delivery, measurement and abuse prevention. Firebase Remote Config and Google Play are used to check for app updates, and Firebase Cloud Messaging delivers notifications. When you submit in-app feedback, a Firebase Cloud Function forwards it to support@dotsuite.dev through Resend so we can read and reply to your message. Google/Firebase, Google sign-in, Resend and the hosting/email providers used for support process information needed for their services."
       ],
       [
         "DotShredzilla Pro, purchases and rewarded ads",
@@ -40,25 +40,25 @@ export const dotShredzillaPolicyCopy = {
   "ar": {
     "title": "DotShredzilla: الخصوصية وحذف الحساب",
     "intro": "DotShredzilla تطبيق من DotSuite لتسجيل التمارين على أندرويد. يوضح هذا القسم البيانات التي يحفظها التطبيق وسبب حفظها وطريقة حذف حسابك وكل البيانات المرتبطة به.",
-    "updated": "آخر تحديث: ٧ نوفمبر ٢٠٢٦",
+    "updated": "آخر تحديث: ٢ ديسمبر ٢٠٢٦",
     "request": "حذف الحساب والبيانات",
     "policy": "قراءة سياسة DotShredzilla",
     "sections": [
       [
         "بيانات الحساب والتمرين",
-        "نستخدم Firebase Authentication لتسجيل الدخول بالبريد الإلكتروني وكلمة المرور أو بحساب Google، وهو يعالج معرّف المستخدم والبريد الإلكتروني والاسم المعروض ومعلومات المصادقة. ويحفظ Firestore ملفك الشخصي (الجنس والعمر والطول والوزن من خطوات البداية)، وإعداداتك (الوحدات ووقت الراحة والمظهر والتذكيرات والهدف الأسبوعي وأسابيع الـ deload وموعد القياسات)، ومكتبة التمارين وقوائم التمرين، وكل مجموعة تسجلها (التمرين والعدات والوزن أو البلاطات والجانب ونوع المجموعة والتمبو والملاحظات والوقت)، والتمارين المكتملة والأرقام القياسية وقياسات الجسم. نستخدم هذه البيانات فقط لتشغيل التطبيق: عرض السجل ورسوم التقدّم والاقتراحات والأرقام القياسية والتحليلات، ومزامنتها بين أجهزتك."
+        "نستخدم Firebase Authentication لتسجيل الدخول بالبريد الإلكتروني وكلمة المرور أو بحساب Google، وهو يعالج معرّف المستخدم والبريد الإلكتروني والاسم المعروض ومعلومات المصادقة. ويحفظ Firestore ملفك الشخصي (الجنس والعمر والطول والوزن من خطوات البداية)، وإعداداتك (الوحدات ووقت الراحة الافتراضي والمخصص لكل تمرين والمظهر والتذكيرات والهدف الأسبوعي وأسابيع الـ deload وموعد القياسات)، ومكتبة التمارين وقوائم التمرين، وكل مجموعة تسجلها (التمرين والعدات والوزن أو البلاطات والجانب ونوع المجموعة وجولات الـ Drop والـ Rest-Pause والتمبو والملاحظات والوقت)، والتمارين المكتملة والأرقام القياسية وقياسات الجسم. وإذا أرسلت ملاحظة عبر صفحة المساعدة والملاحظات داخل التطبيق، يحفظ Firestore أيضًا نوع الرسالة ونصها ومعرّف المستخدم وبريد الحساب (إن وُجد) وبيانات تشخيص أساسية (إصدار التطبيق وطراز الجهاز وإصدار أندرويد واللغة) لمساعدتنا في حل المشكلات والرد عليك. نستخدم هذه البيانات فقط لتشغيل التطبيق ودعمه: عرض السجل ورسوم التقدّم والاقتراحات والأرقام القياسية والتحليلات، ومزامنتها بين أجهزتك."
       ],
       [
         "معلومات الصحة واللياقة",
-        "وزن الجسم وقياساته وسجل التمارين معلومات صحة ولياقة. نستخدمها فقط لتقديم ميزات التطبيق لك، ولا نبيعها ولا نستخدمها في الإعلانات ولا نشاركها مع المعلنين. التحليلات والاقتراحات داخل التطبيق معلومات عامة عن اللياقة وليست نصيحة طبية."
+        "وزن الجسم وقياساته وسجل التمارين معلومات صحة ولياقة. نستخدمها فقط لتقديم ميزات التطبيق لك، ولا نبيعها ولا نستخدمها في الإعلانات ولا نشاركها مع المعلنين. التحليلات وخطط التسخين ومعايير القوة وخرائط استشفاء العضلات والاقتراحات داخل التطبيق معلومات عامة عن اللياقة وليست نصيحة طبية."
       ],
       [
         "الأذونات والمعلومات على جهازك",
-        "تُستخدم الإشعارات لعرض مؤقت الراحة وتذكيرات التمرين وإعلانات التطبيق. ويُستخدم الاهتزاز وإبقاء المعالج نشطًا لفترة قصيرة حتى يصل تنبيه انتهاء الراحة في موعده والشاشة مغلقة. الوصول إلى الكاميرا والصور اختياري ويُستخدم فقط لاختيار صورة الملف الشخصي، وتبقى الصورة على جهازك ولا تُرفع. وتُستخدم حالة الشبكة لإظهار أنك غير متصل؛ والمجموعات التي تسجلها دون إنترنت تبقى على الجهاز وتُزامن عند عودة الاتصال. وعند مشاركة ملخص تمرين تذهب الصورة فقط إلى التطبيق الذي تختاره."
+        "تُستخدم الإشعارات لعرض مؤقت الراحة وتذكيرات التمرين وإعلانات التطبيق. ويُستخدم الاهتزاز وإبقاء المعالج نشطًا لفترة قصيرة حتى يصل تنبيه انتهاء الراحة في موعده والشاشة مغلقة. الوصول إلى الكاميرا والصور اختياري ويُستخدم فقط لاختيار صورة الملف الشخصي، وتبقى الصورة على جهازك ولا تُرفع. وتُستخدم حالة الشبكة لإظهار أنك غير متصل؛ والمجموعات التي تسجلها دون إنترنت تبقى على الجهاز وتُزامن عند عودة الاتصال. وعند مشاركة ملخص تمرين أو بطاقة ملخص الشهر أو ملف تصدير CSV يُنشأ الملف على جهازك ويذهب فقط إلى التطبيق الذي تختاره."
       ],
       [
         "التحليلات والإعلانات ومزوّدو الخدمات الآخرون",
-        "يتضمن التطبيق Firebase Analytics، ولا يعرض Google AdMob إلا الإعلانات بمكافأة التي تختار مشاهدتها من صفحة Pro. وبحسب إعدادات الجهاز والأذونات والموافقة المطبقة، قد تعالج هذه الخدمات تفاعلات التطبيق ومعلومات الجهاز والتطبيق وعناوين IP ومعرّفات الإعلانات أو نسخة التطبيق لأغراض التحليلات وعرض الإعلانات والقياس ومنع إساءة الاستخدام. ويُستخدم Firebase Remote Config وGoogle Play للتحقق من تحديثات التطبيق، ويوصل Firebase Cloud Messaging الإشعارات. ويعالج Google/Firebase وتسجيل الدخول بحساب Google ومزوّدو الاستضافة والبريد المستخدمون في الدعم المعلومات اللازمة لخدماتهم."
+        "يتضمن التطبيق Firebase Analytics، ولا يعرض Google AdMob إلا الإعلانات بمكافأة التي تختار مشاهدتها من صفحة Pro. وبحسب إعدادات الجهاز والأذونات والموافقة المطبقة، قد تعالج هذه الخدمات تفاعلات التطبيق ومعلومات الجهاز والتطبيق وعناوين IP ومعرّفات الإعلانات أو نسخة التطبيق لأغراض التحليلات وعرض الإعلانات والقياس ومنع إساءة الاستخدام. ويُستخدم Firebase Remote Config وGoogle Play للتحقق من تحديثات التطبيق، ويوصل Firebase Cloud Messaging الإشعارات. وعند إرسال ملاحظة من داخل التطبيق، تحوّلها Firebase Cloud Function عبر خدمة Resend إلى البريد support@dotsuite.dev حتى نتمكن من قراءتها والرد عليك. ويعالج Google/Firebase وتسجيل الدخول بحساب Google وResend ومزوّدو الاستضافة والبريد المستخدمون في الدعم المعلومات اللازمة لخدماتهم."
       ],
       [
         "DotShredzilla Pro والمشتريات والإعلانات بمكافأة",
@@ -74,25 +74,25 @@ export const dotShredzillaPolicyCopy = {
   "de": {
     "title": "DotShredzilla: Datenschutz und Kontolöschung",
     "intro": "DotShredzilla ist ein Trainingstracker von DotSuite für Android. Dieser Abschnitt erklärt, welche Daten die App speichert, warum, und wie Sie Ihr Konto und alle zugehörigen Daten löschen.",
-    "updated": "Zuletzt aktualisiert: 7. November 2026",
+    "updated": "Zuletzt aktualisiert: 2. Dezember 2026",
     "request": "Konto und Daten löschen",
     "policy": "Datenschutzhinweise zu DotShredzilla lesen",
     "sections": [
       [
         "Konto- und Trainingsdaten",
-        "Wir verwenden Firebase Authentication für die Anmeldung mit E-Mail und Passwort oder mit Google. Dabei werden Ihre Nutzer-ID, E-Mail-Adresse, Ihr Anzeigename und Authentifizierungsinformationen verarbeitet. Firestore speichert Ihr Profil (Geschlecht, Alter, Größe und Gewicht aus der Einrichtung), Ihre Einstellungen (Einheiten, Pausenzeit, Design, Erinnerungen, Wochenziel, Deload-Wochen und Messrhythmus), Ihre Übungsbibliothek und Trainingslisten, jeden erfassten Satz (Übung, Wiederholungen, Gewicht oder Platten, Seite, Satzart, Tempo, Notizen und Zeit), abgeschlossene Trainings, persönliche Rekorde und Körpermaße. Wir nutzen diese Daten nur, um die App zu betreiben: Verlauf, Fortschrittsdiagramme, Vorschläge, Rekorde und Auswertungen anzuzeigen und sie zwischen Ihren Geräten zu synchronisieren."
+        "Wir verwenden Firebase Authentication für die Anmeldung mit E-Mail und Passwort oder mit Google. Dabei werden Ihre Nutzer-ID, E-Mail-Adresse, Ihr Anzeigename und Authentifizierungsinformationen verarbeitet. Firestore speichert Ihr Profil (Geschlecht, Alter, Größe und Gewicht aus der Einrichtung), Ihre Einstellungen (Einheiten, Standard- und übungsspezifische Pausenzeiten, Design, Erinnerungen, Wochenziel, Deload-Wochen und Messrhythmus), Ihre Übungsbibliothek und Trainingslisten, jeden erfassten Satz (Übung, Wiederholungen, Gewicht oder Platten, Seite, Satzart, Drop- und Rest-Pause-Runden, Tempo, Notizen und Zeit), abgeschlossene Trainings, persönliche Rekorde und Körpermaße. Wenn Sie in der App unter Hilfe & Feedback eine Nachricht senden, speichert Firestore außerdem Kategorie, Nachricht, Nutzer-ID, Konto-E-Mail (falls vorhanden) und grundlegende Diagnosedaten (App-Version, Gerätemodell, Android-Version und Sprache), damit wir Probleme untersuchen und antworten können. Wir nutzen diese Daten nur, um die App zu betreiben und zu unterstützen: Verlauf, Fortschrittsdiagramme, Vorschläge, Rekorde und Auswertungen anzuzeigen und sie zwischen Ihren Geräten zu synchronisieren."
       ],
       [
         "Gesundheits- und Fitnessdaten",
-        "Körpergewicht, Körpermaße und Trainingsverlauf sind Gesundheits- und Fitnessdaten. Wir verwenden sie nur, um Ihnen die Funktionen der App bereitzustellen. Wir verkaufen sie nicht, nutzen sie nicht für Werbung und geben sie nicht an Werbetreibende weiter. Auswertungen und Vorschläge in der App sind allgemeine Fitnessinformationen und keine medizinische Beratung."
+        "Körpergewicht, Körpermaße und Trainingsverlauf sind Gesundheits- und Fitnessdaten. Wir verwenden sie nur, um Ihnen die Funktionen der App bereitzustellen. Wir verkaufen sie nicht, nutzen sie nicht für Werbung und geben sie nicht an Werbetreibende weiter. Auswertungen, Aufwärmpläne, Kraftstandards, Muskel-Erholungskarten und Vorschläge in der App sind allgemeine Fitnessinformationen und keine medizinische Beratung."
       ],
       [
         "Berechtigungen und Informationen auf Ihrem Gerät",
-        "Benachrichtigungen zeigen den Pausentimer, Trainingserinnerungen und App-Mitteilungen. Vibration und eine kurze Wake-Lock-Sperre sorgen dafür, dass der Hinweis zum Pausenende auch bei ausgeschaltetem Bildschirm pünktlich kommt. Kamera- und Fotozugriff sind optional und dienen nur der Auswahl eines Profilbilds, das auf Ihrem Gerät bleibt und nicht hochgeladen wird. Der Netzwerkstatus zeigt an, wenn Sie offline sind; offline erfasste Sätze bleiben auf dem Gerät und werden synchronisiert, sobald Sie wieder online sind. Wenn Sie eine Trainingszusammenfassung teilen, geht das Bild nur an die App, die Sie auswählen."
+        "Benachrichtigungen zeigen den Pausentimer, Trainingserinnerungen und App-Mitteilungen. Vibration und eine kurze Wake-Lock-Sperre sorgen dafür, dass der Hinweis zum Pausenende auch bei ausgeschaltetem Bildschirm pünktlich kommt. Kamera- und Fotozugriff sind optional und dienen nur der Auswahl eines Profilbilds, das auf Ihrem Gerät bleibt und nicht hochgeladen wird. Der Netzwerkstatus zeigt an, wenn Sie offline sind; offline erfasste Sätze bleiben auf dem Gerät und werden synchronisiert, sobald Sie wieder online sind. Wenn Sie eine Trainingszusammenfassung, eine Monatskarte oder einen CSV-Export teilen, wird die Datei auf Ihrem Gerät erzeugt und geht nur an die App, die Sie auswählen."
       ],
       [
         "Analyse, Werbung und weitere Anbieter",
-        "Die App enthält Firebase Analytics; Google AdMob liefert nur die Werbung mit Belohnung aus, die Sie auf der Pro-Seite selbst starten. Abhängig von Geräteeinstellungen, Berechtigungen und einer anwendbaren Einwilligung können diese Dienste App-Interaktionen, Geräte- und App-Informationen, IP-Adressen sowie Werbe- oder App-Instanz-IDs für Analyse, Anzeigenauslieferung, Messung und Missbrauchsverhinderung verarbeiten. Firebase Remote Config und Google Play werden zur Prüfung auf App-Updates verwendet, Firebase Cloud Messaging stellt Benachrichtigungen zu. Google/Firebase, die Google-Anmeldung sowie die für den Support genutzten Hosting- und E-Mail-Anbieter verarbeiten die für ihre Dienste nötigen Informationen."
+        "Die App enthält Firebase Analytics; Google AdMob liefert nur die Werbung mit Belohnung aus, die Sie auf der Pro-Seite selbst starten. Abhängig von Geräteeinstellungen, Berechtigungen und einer anwendbaren Einwilligung können diese Dienste App-Interaktionen, Geräte- und App-Informationen, IP-Adressen sowie Werbe- oder App-Instanz-IDs für Analyse, Anzeigenauslieferung, Messung und Missbrauchsverhinderung verarbeiten. Firebase Remote Config und Google Play werden zur Prüfung auf App-Updates verwendet, Firebase Cloud Messaging stellt Benachrichtigungen zu. Wenn Sie In-App-Feedback senden, leitet eine Firebase Cloud Function die Nachricht über Resend an support@dotsuite.dev weiter, damit wir sie lesen und beantworten können. Google/Firebase, die Google-Anmeldung, Resend sowie die für den Support genutzten Hosting- und E-Mail-Anbieter verarbeiten die für ihre Dienste nötigen Informationen."
       ],
       [
         "DotShredzilla Pro, Käufe und Werbung mit Belohnung",
@@ -108,25 +108,25 @@ export const dotShredzillaPolicyCopy = {
   "fr": {
     "title": "DotShredzilla : confidentialité et suppression du compte",
     "intro": "DotShredzilla est une application de suivi d'entraînement de DotSuite pour Android. Cette section explique quelles données l'application conserve, pourquoi, et comment supprimer votre compte et toutes les données associées.",
-    "updated": "Dernière mise à jour : 7 novembre 2026",
+    "updated": "Dernière mise à jour : 2 décembre 2026",
     "request": "Supprimer le compte et les données",
     "policy": "Lire la politique de DotShredzilla",
     "sections": [
       [
         "Données de compte et d'entraînement",
-        "Nous utilisons Firebase Authentication pour la connexion par e-mail et mot de passe ou avec Google. Ce service traite votre identifiant utilisateur, votre adresse e-mail, votre nom affiché et vos informations d'authentification. Firestore conserve votre profil (genre, âge, taille et poids saisis lors de la configuration), vos réglages (unités, temps de repos, thème, rappels, objectif hebdomadaire, semaines de décharge et rythme des mesures), votre bibliothèque d'exercices et vos listes d'entraînement, chaque série enregistrée (exercice, répétitions, poids ou plaques, côté, type de série, tempo, notes et heure), les séances terminées, vos records personnels et vos mensurations. Nous utilisons ces données uniquement pour faire fonctionner l'application : afficher l'historique, les graphiques de progression, les suggestions, les records et les analyses, et les synchroniser entre vos appareils."
+        "Nous utilisons Firebase Authentication pour la connexion par e-mail et mot de passe ou avec Google. Ce service traite votre identifiant utilisateur, votre adresse e-mail, votre nom affiché et vos informations d'authentification. Firestore conserve votre profil (genre, âge, taille et poids saisis lors de la configuration), vos réglages (unités, temps de repos par défaut et par exercice, thème, rappels, objectif hebdomadaire, semaines de décharge et rythme des mesures), votre bibliothèque d'exercices et vos listes d'entraînement, chaque série enregistrée (exercice, répétitions, poids ou plaques, côté, type de série, tours de drop set et de rest-pause, tempo, notes et heure), les séances terminées, vos records personnels et vos mensurations. Si vous envoyez un message depuis Aide et commentaires dans l'application, Firestore enregistre également la catégorie, le message, votre identifiant utilisateur, l'e-mail du compte (le cas échéant) et des informations de diagnostic de base (version de l'application, modèle d'appareil, version d'Android et langue) afin que nous puissions traiter votre demande et vous répondre. Nous utilisons ces données uniquement pour faire fonctionner et assister l'application : afficher l'historique, les graphiques de progression, les suggestions, les records et les analyses, et les synchroniser entre vos appareils."
       ],
       [
         "Informations de santé et de forme physique",
-        "Le poids, les mensurations et l'historique d'entraînement sont des informations de santé et de forme physique. Nous les utilisons uniquement pour vous fournir les fonctionnalités de l'application. Nous ne les vendons pas, ne les utilisons pas pour la publicité et ne les partageons pas avec des annonceurs. Les analyses et suggestions de l'application sont des informations générales sur la forme physique, pas des conseils médicaux."
+        "Le poids, les mensurations et l'historique d'entraînement sont des informations de santé et de forme physique. Nous les utilisons uniquement pour vous fournir les fonctionnalités de l'application. Nous ne les vendons pas, ne les utilisons pas pour la publicité et ne les partageons pas avec des annonceurs. Les analyses, plans d'échauffement, niveaux de force, cartes de récupération musculaire et suggestions de l'application sont des informations générales sur la forme physique, pas des conseils médicaux."
       ],
       [
         "Autorisations et informations sur votre appareil",
-        "Les notifications affichent le minuteur de repos, les rappels d'entraînement et les annonces de l'application. Les vibrations et un bref maintien en éveil permettent à l'alerte de fin de repos d'arriver à l'heure, même écran éteint. L'accès à l'appareil photo et aux photos est facultatif et sert uniquement à choisir une photo de profil, qui reste sur votre appareil et n'est pas envoyée. L'état du réseau sert à indiquer que vous êtes hors ligne ; les séries enregistrées hors ligne restent sur l'appareil et sont synchronisées au retour de la connexion. Lorsque vous partagez un résumé de séance, l'image est envoyée uniquement à l'application que vous choisissez."
+        "Les notifications affichent le minuteur de repos, les rappels d'entraînement et les annonces de l'application. Les vibrations et un bref maintien en éveil permettent à l'alerte de fin de repos d'arriver à l'heure, même écran éteint. L'accès à l'appareil photo et aux photos est facultatif et sert uniquement à choisir une photo de profil, qui reste sur votre appareil et n'est pas envoyée. L'état du réseau sert à indiquer que vous êtes hors ligne ; les séries enregistrées hors ligne restent sur l'appareil et sont synchronisées au retour de la connexion. Lorsque vous partagez un résumé de séance, une carte de bilan mensuel ou un export CSV, le fichier est généré sur votre appareil et envoyé uniquement à l'application que vous choisissez."
       ],
       [
         "Statistiques, publicité et autres prestataires",
-        "L'application inclut Firebase Analytics, et Google AdMob ne diffuse que les publicités avec récompense que vous choisissez de regarder sur la page Pro. Selon les paramètres de l'appareil, les autorisations et le consentement applicable, ces services peuvent traiter les interactions avec l'application, des informations sur l'appareil et l'application, les adresses IP et les identifiants publicitaires ou d'instance d'application à des fins de statistiques, de diffusion publicitaire, de mesure et de prévention des abus. Firebase Remote Config et Google Play servent à vérifier les mises à jour, et Firebase Cloud Messaging envoie les notifications. Google/Firebase, la connexion Google et les prestataires d'hébergement et d'e-mail utilisés pour l'assistance traitent les informations nécessaires à leurs services."
+        "L'application inclut Firebase Analytics, et Google AdMob ne diffuse que les publicités avec récompense que vous choisissez de regarder sur la page Pro. Selon les paramètres de l'appareil, les autorisations et le consentement applicable, ces services peuvent traiter les interactions avec l'application, des informations sur l'appareil et l'application, les adresses IP et les identifiants publicitaires ou d'instance d'application à des fins de statistiques, de diffusion publicitaire, de mesure et de prévention des abus. Firebase Remote Config et Google Play servent à vérifier les mises à jour, et Firebase Cloud Messaging envoie les notifications. Lorsque vous envoyez un commentaire dans l'application, une Firebase Cloud Function le transmet à support@dotsuite.dev via Resend afin que nous puissions le lire et vous répondre. Google/Firebase, la connexion Google, Resend et les prestataires d'hébergement et d'e-mail utilisés pour l'assistance traitent les informations nécessaires à leurs services."
       ],
       [
         "DotShredzilla Pro, achats et publicités avec récompense",
@@ -142,25 +142,25 @@ export const dotShredzillaPolicyCopy = {
   "ru": {
     "title": "DotShredzilla: конфиденциальность и удаление аккаунта",
     "intro": "DotShredzilla — трекер тренировок от DotSuite для Android. В этом разделе объясняется, какие данные хранит приложение, зачем, и как удалить аккаунт и все связанные с ним данные.",
-    "updated": "Последнее обновление: 7 ноября 2026 г.",
+    "updated": "Последнее обновление: 2 декабря 2026 г.",
     "request": "Удалить аккаунт и данные",
     "policy": "Прочитать политику DotShredzilla",
     "sections": [
       [
         "Данные аккаунта и тренировок",
-        "Мы используем Firebase Authentication для входа по электронной почте и паролю или через Google. Сервис обрабатывает ваш идентификатор пользователя, адрес электронной почты, отображаемое имя и данные аутентификации. Firestore хранит ваш профиль (пол, возраст, рост и вес, указанные при настройке), настройки (единицы, время отдыха, тема, напоминания, недельная цель, разгрузочные недели и график замеров), библиотеку упражнений и списки тренировок, каждый записанный подход (упражнение, повторения, вес или количество плиток, сторона, тип подхода, темп, заметки и время), завершённые тренировки, личные рекорды и замеры тела. Мы используем эти данные только для работы приложения: чтобы показывать историю, графики прогресса, подсказки, рекорды и выводы и синхронизировать их между вашими устройствами."
+        "Мы используем Firebase Authentication для входа по электронной почте и паролю или через Google. Сервис обрабатывает ваш идентификатор пользователя, адрес электронной почты, отображаемое имя и данные аутентификации. Firestore хранит ваш профиль (пол, возраст, рост и вес, указанные при настройке), настройки (единицы, общее и индивидуальное время отдыха для упражнений, тема, напоминания, недельная цель, разгрузочные недели и график замеров), библиотеку упражнений и списки тренировок, каждый записанный подход (упражнение, повторения, вес или количество плиток, сторона, тип подхода, раунды дроп-сетов и rest-pause, темп, заметки и время), завершённые тренировки, личные рекорды и замеры тела. Если вы отправляете отзыв через раздел «Помощь и отзывы» в приложении, Firestore также сохраняет категорию, текст сообщения, идентификатор пользователя, почту аккаунта (при наличии) и базовые диагностические сведения (версия приложения, модель устройства, версия Android и язык), чтобы мы могли разобраться в проблеме и ответить вам. Мы используем эти данные только для работы и поддержки приложения: чтобы показывать историю, графики прогресса, подсказки, рекорды и выводы и синхронизировать их между вашими устройствами."
       ],
       [
         "Информация о здоровье и физической форме",
-        "Вес тела, замеры и история тренировок относятся к информации о здоровье и физической форме. Мы используем их только для работы функций приложения. Мы не продаём их, не используем для рекламы и не передаём рекламодателям. Выводы и подсказки в приложении — это общая информация о фитнесе, а не медицинская консультация."
+        "Вес тела, замеры и история тренировок относятся к информации о здоровье и физической форме. Мы используем их только для работы функций приложения. Мы не продаём их, не используем для рекламы и не передаём рекламодателям. Выводы, планы разминки, стандарты силы, карты восстановления мышц и подсказки в приложении — это общая информация о фитнесе, а не медицинская консультация."
       ],
       [
         "Разрешения и данные на устройстве",
-        "Уведомления показывают таймер отдыха, напоминания о тренировках и объявления приложения. Вибрация и кратковременная блокировка сна нужны, чтобы сигнал окончания отдыха приходил вовремя при выключенном экране. Доступ к камере и фото необязателен и используется только для выбора фото профиля, которое остаётся на устройстве и не загружается. Состояние сети используется, чтобы показать, что вы офлайн; подходы, записанные без интернета, хранятся на устройстве и синхронизируются при восстановлении связи. Когда вы делитесь итогом тренировки, изображение отправляется только в выбранное вами приложение."
+        "Уведомления показывают таймер отдыха, напоминания о тренировках и объявления приложения. Вибрация и кратковременная блокировка сна нужны, чтобы сигнал окончания отдыха приходил вовремя при выключенном экране. Доступ к камере и фото необязателен и используется только для выбора фото профиля, которое остаётся на устройстве и не загружается. Состояние сети используется, чтобы показать, что вы офлайн; подходы, записанные без интернета, хранятся на устройстве и синхронизируются при восстановлении связи. Когда вы делитесь итогом тренировки, карточкой итогов месяца или экспортом CSV, файл создаётся на вашем устройстве и отправляется только в выбранное вами приложение."
       ],
       [
         "Аналитика, реклама и другие поставщики",
-        "Приложение использует Firebase Analytics, а Google AdMob показывает только ролики с вознаграждением, которые вы сами запускаете на странице Pro. В зависимости от настроек устройства, разрешений и применимого согласия эти сервисы могут обрабатывать взаимодействия с приложением, сведения об устройстве и приложении, IP-адреса и рекламные идентификаторы или идентификаторы экземпляра приложения для аналитики, показа рекламы, измерений и предотвращения злоупотреблений. Firebase Remote Config и Google Play используются для проверки обновлений, а Firebase Cloud Messaging доставляет уведомления. Google/Firebase, вход через Google и поставщики хостинга и почты, используемые для поддержки, обрабатывают сведения, необходимые для их услуг."
+        "Приложение использует Firebase Analytics, а Google AdMob показывает только ролики с вознаграждением, которые вы сами запускаете на странице Pro. В зависимости от настроек устройства, разрешений и применимого согласия эти сервисы могут обрабатывать взаимодействия с приложением, сведения об устройстве и приложении, IP-адреса и рекламные идентификаторы или идентификаторы экземпляра приложения для аналитики, показа рекламы, измерений и предотвращения злоупотреблений. Firebase Remote Config и Google Play используются для проверки обновлений, а Firebase Cloud Messaging доставляет уведомления. Когда вы отправляете отзыв в приложении, Firebase Cloud Function пересылает его на support@dotsuite.dev через Resend, чтобы мы могли прочитать сообщение и ответить вам. Google/Firebase, вход через Google, Resend и поставщики хостинга и почты, используемые для поддержки, обрабатывают сведения, необходимые для их услуг."
       ],
       [
         "DotShredzilla Pro, покупки и реклама с вознаграждением",
@@ -187,6 +187,7 @@ export const dotShredzillaDeletionCopy = {
       "Your exercise library, workout lists and programs.",
       "Every logged set, finished workout and personal record.",
       "Your body measurements and body-weight entries.",
+      "Any in-app feedback submissions linked to your account in Firestore (copies already emailed to support are deleted on request).",
       "Your Pro time from rewarded ads, Supporter badge and accent theme (Pro for life stays with your Google Play account)."
     ],
     "timing": "For requests by email, we verify that you own the account before deleting it. After verification, we complete the request within 30 days and email you when it is finished. If more information is needed to identify your account, we will explain what is needed. Never send a password or verification code in your request.",
@@ -216,6 +217,7 @@ export const dotShredzillaDeletionCopy = {
       "مكتبة التمارين وقوائم التمرين والبرامج.",
       "كل مجموعة مسجلة وكل تمرين مكتمل وكل رقم قياسي.",
       "قياسات الجسم وسجلات وزن الجسم.",
+      "أي ملاحظات أرسلتها من داخل التطبيق ومرتبطة بحسابك في Firestore (أما النسخ التي أُرسلت بالفعل إلى بريد الدعم فتُحذف عند الطلب).",
       "وقت Pro المكتسب من الإعلانات بمكافأة وشارة Supporter واللون المميز (أما Pro مدى الحياة فيبقى مع حساب Google Play)."
     ],
     "timing": "في الطلبات عبر البريد نتحقق أولًا من ملكيتك للحساب قبل حذفه. وبعد التحقق ننفّذ الطلب خلال ٣٠ يومًا ونراسلك عند اكتماله. وإذا احتجنا معلومات إضافية لتحديد حسابك سنوضح ما نحتاجه. لا ترسل أبدًا كلمة مرور أو رمز تحقق في طلبك.",
@@ -245,6 +247,7 @@ export const dotShredzillaDeletionCopy = {
       "Ihre Übungsbibliothek, Trainingslisten und Programme.",
       "Jeder erfasste Satz, jedes abgeschlossene Training und jeder persönliche Rekord.",
       "Ihre Körpermaße und Einträge zum Körpergewicht.",
+      "Alle mit Ihrem Konto verknüpften In-App-Feedback-Nachrichten in Firestore (bereits per E-Mail an den Support zugestellte Kopien werden auf Anfrage gelöscht).",
       "Ihre Pro-Zeit aus Werbung mit Belohnung, das Supporter-Abzeichen und die Akzentfarbe (Pro auf Lebenszeit bleibt bei Ihrem Google-Play-Konto)."
     ],
     "timing": "Bei Anfragen per E-Mail prüfen wir vor der Löschung, dass Ihnen das Konto gehört. Nach der Prüfung erledigen wir die Anfrage innerhalb von 30 Tagen und benachrichtigen Sie per E-Mail. Falls wir weitere Angaben zur Identifizierung Ihres Kontos brauchen, erklären wir, was nötig ist. Senden Sie niemals ein Passwort oder einen Bestätigungscode.",
@@ -274,6 +277,7 @@ export const dotShredzillaDeletionCopy = {
       "Votre bibliothèque d'exercices, vos listes d'entraînement et vos programmes.",
       "Chaque série enregistrée, séance terminée et record personnel.",
       "Vos mensurations et vos relevés de poids.",
+      "Les messages de retour envoyés dans l'application et liés à votre compte dans Firestore (les copies déjà transmises par e-mail à l'assistance sont supprimées sur demande).",
       "Votre temps Pro obtenu par publicité, le badge Supporter et la couleur d'accent (Pro à vie reste lié à votre compte Google Play)."
     ],
     "timing": "Pour les demandes par e-mail, nous vérifions que le compte vous appartient avant de le supprimer. Après vérification, nous traitons la demande sous 30 jours et vous prévenons par e-mail. Si d'autres informations sont nécessaires pour identifier votre compte, nous vous indiquerons lesquelles. N'envoyez jamais de mot de passe ni de code de vérification.",
@@ -303,6 +307,7 @@ export const dotShredzillaDeletionCopy = {
       "Библиотека упражнений, списки тренировок и программы.",
       "Все записанные подходы, завершённые тренировки и личные рекорды.",
       "Замеры тела и записи веса.",
+      "Отзывы, отправленные из приложения и связанные с вашим аккаунтом в Firestore (копии, уже пересланные на почту поддержки, удаляются по запросу).",
       "Время Pro, полученное за рекламу, значок Supporter и акцентный цвет (Pro навсегда остаётся привязанным к аккаунту Google Play)."
     ],
     "timing": "При запросе по почте мы сначала проверяем, что аккаунт принадлежит вам. После проверки выполняем запрос в течение 30 дней и сообщаем об этом по почте. Если для поиска аккаунта понадобятся дополнительные сведения, мы объясним, какие именно. Никогда не отправляйте пароль или код подтверждения.",

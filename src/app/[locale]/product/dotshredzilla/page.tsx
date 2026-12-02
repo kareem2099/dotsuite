@@ -1,4 +1,5 @@
-import MobileProduct, { mobileProductMetadata } from "@/components/mobile/MobileProduct";
+import DotShredzillaLanding from "@/components/mobile/DotShredzillaLanding";
+import { mobileProductMetadata } from "@/components/mobile/MobileProduct";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -7,5 +8,5 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function Page({ params }: Props) {
-  return <MobileProduct appId="dotshredzilla" locale={(await params).locale} />;
+  return <DotShredzillaLanding locale={(await params).locale} />;
 }
