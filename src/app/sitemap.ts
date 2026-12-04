@@ -83,7 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       subtitle: product.translations.en.description,
       category: product.category,
       brand: "dotsuite",
-    });
+    }).replaceAll("&", "&amp;");
 
     for (const locale of LOCALES) {
       entries.push({
