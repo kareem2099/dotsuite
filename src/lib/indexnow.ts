@@ -43,7 +43,7 @@ export async function submitToIndexNow(urls: string[]): Promise<IndexNowResult> 
       body: JSON.stringify({
         host,
         key,
-        keyLocation: `${SITE_URL}/api/indexnow/key`,
+        keyLocation: `${SITE_URL}/${key}.txt`,
         urlList: cleanUrls,
       }),
       signal: AbortSignal.timeout(5000),
