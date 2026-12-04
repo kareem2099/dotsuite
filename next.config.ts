@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
@@ -26,11 +27,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/site.webmanifest",
+        source: "/manifest.json",
         headers: [
           {
             key: "Content-Type",
             value: "application/manifest+json",
+          },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400",
           },
         ],
       },

@@ -6,6 +6,8 @@ import { getPrivacyLanguage, privacyLanguages, privacyLanguageNames } from "@/co
 import { SUPPORT_EMAIL } from "@/lib/support";
 import { dotSharePrivacyCopy } from "@/components/privacy/dotshare-privacy-copy";
 
+import { buildAlternates } from "@/lib/seo";
+
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -14,9 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t.pageTitle,
     description: `${t.pageTitle} · ${t.generalTitle}`,
-    alternates: {
-      canonical: `https://dotsuite.dev/${language}/privacy`,
-      languages: Object.fromEntries(privacyLanguages.map(locale => [locale, `https://dotsuite.dev/${locale}/privacy`])),
+    alternates: buildAlternates(language, "/privacy"),
+    openGraph: {
+      type: "article",
+      title: t.pageTitle,
+      description: `${t.pageTitle} · ${t.generalTitle}`,
     },
   };
 }

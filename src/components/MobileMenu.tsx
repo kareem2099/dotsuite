@@ -62,6 +62,8 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const navLinks = [
     { href: `/${locale}`, label: tNav("home") },
     { href: `/${locale}/product`, label: tNav("product") },
+    { href: `/${locale}/blog`, label: locale === "ar" ? "المدونة" : "Blog" },
+    { href: `/${locale}/compare`, label: locale === "ar" ? "المقارنات" : "Compare" },
     { href: `/${locale}/about`, label: tNav("about") },
     { href: `/${locale}/contact`, label: tNav("contact") },
   ];

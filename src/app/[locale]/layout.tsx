@@ -1,5 +1,4 @@
-import { SUPPORT_EMAIL } from "@/lib/support";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import "../globals.css";
@@ -9,103 +8,144 @@ import Providers from "@/components/Providers";
 import { ToastProvider } from "@/components/Toast";
 import { ConfirmProvider } from "@/components/ConfirmModal";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import JsonLd from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Inter } from "next/font/google";
-import Script from "next/script";
+import localFont from "next/font/local";
+import {
+  SITE_URL,
+  SITE_NAME,
+  TWITTER_HANDLE,
+  TOTAL_PRODUCTS_COUNT,
+  normalizeLocale,
+  getOgLocale,
+  getAlternateOgLocales,
+  buildOgImageUrl,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+} from "@/lib/seo";
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "../fonts/InterVariable.woff2",
+  weight: "100 900",
   display: "swap",
 });
 
-const BASE_URL = process.env.NEXTAUTH_URL || "https://dotsuite.dev";
-const locales = ["en", "ar", "fr", "de", "ru"] as const;
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#10b981" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+  colorScheme: "dark light",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
 
   const titles: Record<string, string> = {
-    en: "dotsuite — Developer Productivity Tools",
-    ar: "dotsuite — أدوات إنتاجية للمطورين",
-    fr: "dotsuite — Outils de productivité pour développeurs",
-    de: "dotsuite — Entwickler-Produktivitätswerkzeuge",
-    ru: "dotsuite — Инструменты продуктивности для разработчиков",
+    en: "dotsuite — VS Code Extensions, Linux Tools & Android Apps",
+    ar: "dotsuite — إضافات VS Code وأدوات لينكس وتطبيقات أندرويد",
+    fr: "dotsuite — Extensions VS Code, Outils Linux & Apps Android",
+    de: "dotsuite — VS Code-Erweiterungen, Linux-Tools & Android-Apps",
+    ru: "dotsuite — Расширения VS Code, инструменты Linux и приложения Android",
   };
 
   const descriptions: Record<string, string> = {
-    en: "dotsuite builds powerful VS Code extensions, Python tools, and web solutions trusted by 13,000+ developers worldwide. Open-source, multi-language, and always improving.",
-    ar: "dotsuite تبني إضافات VS Code قوية وأدوات Python وحلول ويب موثوقة من قِبل أكثر من 13,000 مطور حول العالم.",
-    fr: "dotsuite crée des extensions VS Code puissantes, des outils Python et des solutions web utilisées par plus de 13 000 développeurs dans le monde.",
-    de: "dotsuite entwickelt leistungsstarke VS Code-Erweiterungen, Python-Tools und Web-Lösungen, denen über 13.000 Entwickler weltweit vertrauen.",
-    ru: "dotsuite создаёт мощные расширения VS Code, Python-инструменты и веб-решения, которым доверяют более 13 000 разработчиков по всему миру.",
+    en: `dotsuite builds ${TOTAL_PRODUCTS_COUNT}+ open-source VS Code extensions, Python & Linux utilities, and offline-first Android apps trusted by 13,000+ developers worldwide.`,
+    ar: `dotsuite تبني أكثر من ${TOTAL_PRODUCTS_COUNT} إضافة VS Code وأدوات Python ولينكس وتطبيقات أندرويد مفتوحة المصدر وموثوقة من أكثر من 13,000 مطور حول العالم.`,
+    fr: `dotsuite crée plus de ${TOTAL_PRODUCTS_COUNT} extensions VS Code, outils Python & Linux et applications Android open source utilisés par plus de 13 000 développeurs.`,
+    de: `dotsuite entwickelt über ${TOTAL_PRODUCTS_COUNT} Open-Source VS Code-Erweiterungen, Python- & Linux-Tools sowie Offline-first Android-Apps für über 13.000 Entwickler.`,
+    ru: `dotsuite создаёт более ${TOTAL_PRODUCTS_COUNT} расширений VS Code, утилит Python и Linux и Android-приложений с открытым исходным кодом для 13 000+ разработчиков.`,
   };
 
+  const title = titles[locale] ?? titles.en;
+  const description = descriptions[locale] ?? descriptions.en;
+  const defaultOgImage = buildOgImageUrl({
+    title: SITE_NAME,
+    subtitle: "VS Code Extensions, Linux Tools & Android Apps",
+    brand: "dotsuite.dev",
+    locale: "en",
+  });
+
+  const verificationOther: Record<string, string> = {};
+  if (process.env.BING_SITE_VERIFICATION) {
+    verificationOther["msvalidate.01"] = process.env.BING_SITE_VERIFICATION;
+  }
+
   return {
-    metadataBase: new URL(BASE_URL),
+    metadataBase: new URL(SITE_URL),
     title: {
-      default: titles[locale] ?? titles.en,
-      template: "%s | dotsuite",
+      default: title,
+      template: `%s | ${SITE_NAME}`,
     },
-    description: descriptions[locale] ?? descriptions.en,
+    description,
+    applicationName: SITE_NAME,
     keywords: [
       "VS Code extensions",
       "developer tools",
       "developer productivity",
-      "VS Code extension marketplace",
+      "Linux file converter",
       "Python developer tools",
-      "Next.js tools",
+      "MCP server",
+      "offline Android apps",
       "dotsuite",
-      "CodeTune",
+      "DotFetch",
       "DotShare",
+      "DotMorph",
       "DotAegis",
+      "DotGhostBoard",
+      "DotShredzilla",
       "open source developer tools",
     ],
-    authors: [{ name: "dotsuite", url: "https://github.com/kareem2099" }],
-    creator: "dotsuite",
-    publisher: "dotsuite",
+    authors: [{ name: "Kareem (FreeRave)", url: "https://github.com/kareem2099" }],
+    creator: SITE_NAME,
+    publisher: SITE_NAME,
     category: "Software",
+    formatDetection: {
+      email: false,
+      address: false,
+      telephone: false,
+    },
+    appleWebApp: {
+      capable: true,
+      title: SITE_NAME,
+      statusBarStyle: "black-translucent",
+    },
     openGraph: {
       type: "website",
-      locale: locale === "ar" ? "ar_EG" : locale === "fr" ? "fr_FR" : locale === "de" ? "de_DE" : locale === "ru" ? "ru_RU" : "en_US",
-      url: `${BASE_URL}/${locale}`,
-      siteName: "dotsuite",
-      title: titles[locale] ?? titles.en,
-      description: descriptions[locale] ?? descriptions.en,
+      locale: getOgLocale(locale),
+      alternateLocale: getAlternateOgLocales(locale),
+      siteName: SITE_NAME,
+      title,
+      description,
       images: [
         {
-          url: `${BASE_URL}/api/og?title=dotsuite&subtitle=VS+Code+Extensions+%26+Developer+Tools&brand=dotsuite.dev`,
+          url: defaultOgImage,
           width: 1200,
           height: 630,
-          alt: "dotsuite — Developer Productivity Tools",
+          alt: title,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: titles[locale] ?? titles.en,
-      description: descriptions[locale] ?? descriptions.en,
-      creator: "@FreeRave2",
-      site: "@FreeRave2",
-      images: [`${BASE_URL}/api/og?title=dotsuite&brand=Developer+Tools`],
+      title,
+      description,
+      creator: TWITTER_HANDLE,
+      site: TWITTER_HANDLE,
+      images: [defaultOgImage],
     },
     alternates: {
-      canonical: `${BASE_URL}/${locale}`,
-      languages: Object.fromEntries(
-        locales.map((l) => [l, `${BASE_URL}/${l}`])
-      ),
-    },
-    icons: {
-      icon: [
-        { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-        { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      ],
-      apple: "/apple-touch-icon.png",
-      shortcut: "/favicon.ico",
+      types: {
+        "application/rss+xml": `${SITE_URL}/rss.xml`,
+      },
     },
     manifest: "/manifest.json",
     robots: {
@@ -120,62 +160,20 @@ export async function generateMetadata({
       },
     },
     verification: {
-      // Add Google Search Console verification token here when ready
-      // google: "your-verification-token",
+      ...(process.env.GOOGLE_SITE_VERIFICATION
+        ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+        : {}),
+      ...(process.env.YANDEX_VERIFICATION
+        ? { yandex: process.env.YANDEX_VERIFICATION }
+        : {}),
+      ...(Object.keys(verificationOther).length ? { other: verificationOther } : {}),
+    },
+    other: {
+      "mobile-web-app-capable": "yes",
+      "msapplication-TileColor": "#0a0a0a",
     },
   };
 }
-
-// ─── JSON-LD Schemas ─────────────────────────────────────────────────────────
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${BASE_URL}/#organization`,
-  name: "dotsuite",
-  url: BASE_URL,
-  logo: {
-    "@type": "ImageObject",
-    url: `${BASE_URL}/icon.png`,
-    width: 512,
-    height: 512,
-  },
-  description:
-    "dotsuite builds powerful VS Code extensions, Python tools, and web solutions trusted by 13,000+ developers worldwide.",
-  foundingDate: "2024",
-  sameAs: [
-    "https://github.com/kareem2099",
-    "https://dev.to/freerave",
-    "https://x.com/FreeRave2",
-    "https://www.linkedin.com/in/freerave/",
-    "https://www.youtube.com/@DotFreeRave",
-  ],
-  contactPoint: {
-    "@type": "ContactPoint",
-    email: SUPPORT_EMAIL,
-    contactType: "customer support",
-    availableLanguage: ["English", "Arabic"],
-  },
-};
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": `${BASE_URL}/#website`,
-  url: BASE_URL,
-  name: "dotsuite",
-  description: "Developer productivity tools — VS Code extensions, Python tools, and web solutions.",
-  publisher: { "@id": `${BASE_URL}/#organization` },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${BASE_URL}/en/search?q={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
-  inLanguage: ["en", "ar", "fr", "de", "ru"],
-};
 
 // ─── Root Layout ──────────────────────────────────────────────────────────────
 
@@ -186,32 +184,15 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }>) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const messages = await getMessages();
 
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
-      <head>
-        {/* PWA theme colors */}
-        <meta name="theme-color" content="#10b981" />
-        <meta name="msapplication-TileColor" content="#0a0a0a" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="dotsuite" />
-      </head>
       <body className={`${inter.className} antialiased min-h-screen flex flex-col`}>
-        {/* Organization JSON-LD */}
-        <Script
-          id="schema-organization"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        {/* WebSite JSON-LD with SearchAction */}
-        <Script
-          id="schema-website"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
+        {/* Organization + WebSite JSON-LD in initial SSR HTML */}
+        <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema(locale)]} />
 
         <NextIntlClientProvider messages={messages}>
           <Providers>

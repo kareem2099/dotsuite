@@ -12,6 +12,20 @@
   --app-base: #130e25;
 }
 
+[data-app="dotghostboard"].page, [data-app="dotghostboard"].catalogCard {
+  --app-accent: #79f5ba;
+  --app-glow: #176748;
+  --app-surface: #10271f;
+  --app-base: #071610;
+}
+
+[data-app="dotglide"].page, [data-app="dotglide"].catalogCard {
+  --app-accent: #38bdf8;
+  --app-glow: #0284c7;
+  --app-surface: #0b2239;
+  --app-base: #061220;
+}
+
 .page, .catalog { width: min(calc(100% - 2rem), 72rem); margin-inline: auto; }
 .page { padding-block: 2rem 5rem; }
 .breadcrumb { display: flex; gap: .75rem; margin-block-end: 1.25rem; color: var(--text-muted); font-size: .875rem; }

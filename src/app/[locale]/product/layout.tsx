@@ -1,45 +1,59 @@
 import type { Metadata } from "next";
-import { getPrivacyLanguage, privacyLanguages } from "@/components/privacy/privacy-language";
+import { getPrivacyLanguage } from "@/components/privacy/privacy-language";
 import { mobileAppCopy } from "@/config/mobile-app-copy";
+import {
+  SITE_URL,
+  TWITTER_HANDLE,
+  buildAlternates,
+  buildOgImageUrl,
+  normalizeLocale,
+} from "@/lib/seo";
 
-const BASE_URL = process.env.NEXTAUTH_URL || "https://dotsuite.dev";
 type Props = {
   params: Promise<{ locale: string }>;
   children: React.ReactNode;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
 
   const copy = mobileAppCopy[getPrivacyLanguage(locale)];
   const title = copy.catalog;
   const description = copy.catalogIntro;
-  const ogImageUrl = `${BASE_URL}/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&brand=dotsuite`;
+  const ogImageUrl = buildOgImageUrl({
+    title,
+    subtitle: description,
+    brand: "dotsuite",
+    locale,
+  });
 
   return {
-    title: title,
-    description: description,
+    title: {
+      default: title,
+      template: "%s | dotsuite",
+    },
+    description,
     keywords: [
       "VS Code extensions list",
       "developer tools catalog",
       "open source VS Code plugins",
       "Python developer utilities",
+      "Linux file converter",
+      "offline Android apps",
       "dotsuite products",
-      "free developer tools",
-      "CodeTune",
-      "DotCommand",
+      "DotFetch",
+      "DotShare",
+      "DotMorph",
+      "DotAegis",
+      "DotShredzilla",
     ],
-    alternates: {
-      canonical: `${BASE_URL}/${locale}/product`,
-      languages: Object.fromEntries(
-        privacyLanguages.map((l) => [l, `${BASE_URL}/${l}/product`])
-      ),
-    },
+    alternates: buildAlternates(locale, "/product"),
     openGraph: {
       type: "website",
-      title: title,
-      description: description,
-      url: `${BASE_URL}/${locale}/product`,
+      title,
+      description,
+      url: `${SITE_URL}/${locale}/product`,
       siteName: "dotsuite",
       images: [
         {
@@ -52,10 +66,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: title,
-      description: description,
-      creator: "@FreeRave2",
-      site: "@FreeRave2",
+      title,
+      description,
+      creator: TWITTER_HANDLE,
+      site: TWITTER_HANDLE,
       images: [ogImageUrl],
     },
   };

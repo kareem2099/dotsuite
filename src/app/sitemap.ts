@@ -1,70 +1,178 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { products } from "@/config/products";
-import { appDocuments, mobileAppIds } from "@/config/mobile-apps";
+import { appDocuments, mobileApps, mobileAppIds, mobileAsset, mobileProductPath } from "@/config/mobile-apps";
+import { toolCategories } from "@/config/tool-categories";
+import { comparisons } from "@/config/comparisons";
+import { blogPosts } from "@/config/blog-posts";
+import { docsHref, getDocsIndex } from "@/lib/productDocs";
+import {
+  LOCALES,
+  SITE_URL,
+  buildOgImageUrl,
+  buildSitemapAlternates,
+} from "@/lib/seo";
 
-const BASE_URL = process.env.NEXTAUTH_URL || "https://dotsuite.dev";
-const locales = ["en", "ar", "fr", "de", "ru"] as const;
+export const revalidate = 3600;
 
-// Priority mapping for page types
-const pagePriorities: Record<string, number> = {
-  home: 1.0,
-  product: 0.9,
-  productDetail: 0.85,
-  about: 0.7,
-  contact: 0.6,
-  terms: 0.4,
-  privacy: 0.4,
-};
+const SITE_LAST_MODIFIED = "2026-11-28";
+const LEGAL_LAST_MODIFIED = "2026-05-24";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
-  // ─── Static pages per locale ───────────────────────────────────────────
-  const staticPages = [
-    { path: "", priority: pagePriorities.home, changeFrequency: "weekly" as const },
-    { path: "/product", priority: pagePriorities.product, changeFrequency: "daily" as const },
-    { path: "/about", priority: pagePriorities.about, changeFrequency: "monthly" as const },
-    { path: "/contact", priority: pagePriorities.contact, changeFrequency: "monthly" as const },
-    { path: "/terms", priority: pagePriorities.terms, changeFrequency: "yearly" as const },
-    ...mobileAppIds.flatMap(app => [
-      { path: `/product/${app}`, priority: pagePriorities.productDetail, changeFrequency: "monthly" as const },
-      ...appDocuments.map(document => ({
-        path: `/${app}/${document}`, priority: document === "terms" ? pagePriorities.terms : pagePriorities.privacy, changeFrequency: "yearly" as const,
-      })),
-    ]),
-    { path: "/privacy", priority: pagePriorities.privacy, changeFrequency: "yearly" as const },
+  // ─── 1. Core static localized pages ────────────────────────────────────
+  const staticPages: Array<{
+    path: string;
+    priority: number;
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+    lastModified: string;
+  }> = [
+    { path: "", priority: 1.0, changeFrequency: "weekly", lastModified: SITE_LAST_MODIFIED },
+    { path: "/product", priority: 0.95, changeFrequency: "weekly", lastModified: SITE_LAST_MODIFIED },
+    { path: "/compare", priority: 0.85, changeFrequency: "monthly", lastModified: SITE_LAST_MODIFIED },
+    { path: "/blog", priority: 0.85, changeFrequency: "weekly", lastModified: SITE_LAST_MODIFIED },
+    { path: "/about", priority: 0.7, changeFrequency: "monthly", lastModified: SITE_LAST_MODIFIED },
+    { path: "/contact", priority: 0.6, changeFrequency: "monthly", lastModified: SITE_LAST_MODIFIED },
+    { path: "/terms", priority: 0.4, changeFrequency: "yearly", lastModified: LEGAL_LAST_MODIFIED },
+    { path: "/privacy", priority: 0.4, changeFrequency: "yearly", lastModified: LEGAL_LAST_MODIFIED },
+    { path: "/dotshare/privacy", priority: 0.45, changeFrequency: "yearly", lastModified: LEGAL_LAST_MODIFIED },
+    ...mobileAppIds.flatMap((app) =>
+      appDocuments.map((document) => ({
+        path: `/${app}/${document}`,
+        priority: 0.35,
+        changeFrequency: "yearly" as const,
+        lastModified: LEGAL_LAST_MODIFIED,
+      }))
+    ),
   ];
 
-  for (const locale of locales) {
-    for (const page of staticPages) {
+  for (const page of staticPages) {
+    const alternates = buildSitemapAlternates(page.path);
+    for (const locale of LOCALES) {
       entries.push({
-        url: `${BASE_URL}/${locale}${page.path}`,
-        lastModified: new Date(),
+        url: `${SITE_URL}/${locale}${page.path}`,
+        lastModified: page.lastModified,
         changeFrequency: page.changeFrequency,
         priority: page.priority,
-        alternates: {
-          languages: Object.fromEntries(
-            locales.map((l) => [l, `${BASE_URL}/${l}${page.path}`])
-          ),
-        },
+        alternates,
       });
     }
   }
 
-  // ─── Product detail pages per locale ───────────────────────────────────
-  for (const product of products) {
-    for (const locale of locales) {
+  // ─── 2. Category landing pages (/tools/[category]) ─────────────────────
+  for (const category of toolCategories) {
+    const path = `/tools/${category.slug}`;
+    const alternates = buildSitemapAlternates(path);
+    for (const locale of LOCALES) {
       entries.push({
-        url: `${BASE_URL}/${locale}/product/${product.slug}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly" as const,
-        priority: pagePriorities.productDetail,
-        alternates: {
-          languages: Object.fromEntries(
-            locales.map((l) => [l, `${BASE_URL}/${l}/product/${product.slug}`])
-          ),
-        },
+        url: `${SITE_URL}/${locale}${path}`,
+        lastModified: category.updatedAt,
+        changeFrequency: "weekly",
+        priority: 0.9,
+        alternates,
       });
+    }
+  }
+
+  // ─── 3. Desktop & VS Code product pages (+ OG image sitemap) ───────────
+  for (const product of products) {
+    const path = `/product/${product.slug}`;
+    const alternates = buildSitemapAlternates(path);
+    const ogImg = buildOgImageUrl({
+      title: product.translations.en.title,
+      subtitle: product.translations.en.description,
+      category: product.category,
+      brand: "dotsuite",
+    });
+
+    for (const locale of LOCALES) {
+      entries.push({
+        url: `${SITE_URL}/${locale}${path}`,
+        lastModified: SITE_LAST_MODIFIED,
+        changeFrequency: "weekly",
+        priority: 0.88,
+        alternates,
+        images: [ogImg],
+      });
+    }
+  }
+
+  // ─── 4. Mobile Android app pages (+ image & video sitemaps) ────────────
+  for (const appId of mobileAppIds) {
+    const app = mobileApps[appId];
+    const path = mobileProductPath("", appId);
+    const alternates = buildSitemapAlternates(path);
+    const images = [
+      `${SITE_URL}${mobileAsset(appId, "icon")}`,
+      ...app.screens.map((s) => `${SITE_URL}${mobileAsset(appId, s)}`),
+    ];
+
+    for (const locale of LOCALES) {
+      entries.push({
+        url: `${SITE_URL}/${locale}${path}`,
+        lastModified: SITE_LAST_MODIFIED,
+        changeFrequency: "monthly",
+        priority: 0.88,
+        alternates,
+        images,
+        ...(appId === "dotshredzilla"
+          ? {
+              videos: [
+                {
+                  title: "DotShredzilla — Offline Android Workout Tracker Demo",
+                  thumbnail_loc: `${SITE_URL}/products/dotshredzilla/home.webp`,
+                  description:
+                    "See DotShredzilla in action: offline set logging, muscle heatmaps, rest-pause timers, and personal record tracking on Android.",
+                  content_loc: `${SITE_URL}/products/dotshredzilla/demo.mp4`,
+                },
+              ],
+            }
+          : {}),
+      });
+    }
+  }
+
+  // ─── 5. Comparison landing pages (canonical EN) ────────────────────────
+  for (const guide of comparisons) {
+    entries.push({
+      url: `${SITE_URL}/en/compare/${guide.slug}`,
+      lastModified: guide.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.82,
+    });
+  }
+
+  // ─── 6. Blog / Engineering guides (canonical EN) ───────────────────────
+  for (const post of blogPosts) {
+    entries.push({
+      url: `${SITE_URL}/en/blog/${post.slug}`,
+      lastModified: post.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+  }
+
+  // ─── 7. Dynamic product documentation pages (canonical EN) ─────────────
+  const productsWithDocs = products.filter((p) => p.docsBranch && p.githubRepo);
+  const docsResults = await Promise.allSettled(
+    productsWithDocs.map(async (p) => ({
+      product: p,
+      index: await getDocsIndex(p.githubRepo, p.docsBranch!),
+    }))
+  );
+
+  for (const result of docsResults) {
+    if (result.status !== "fulfilled" || !result.value.index) continue;
+    const { product, index } = result.value;
+    for (const section of index.sections) {
+      for (const page of section.pages) {
+        entries.push({
+          url: `${SITE_URL}${docsHref("en", product.slug, index, page.slug)}`,
+          lastModified: SITE_LAST_MODIFIED,
+          changeFrequency: "weekly",
+          priority: 0.78,
+        });
+      }
     }
   }
 

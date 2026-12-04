@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import crypto from "crypto";
+import { products } from "@/config/products";
+import { LOCALES, SITE_URL } from "@/lib/seo";
+import { submitToIndexNow } from "@/lib/indexnow";
 
 export async function POST(req: Request) {
   try {
@@ -50,6 +53,20 @@ export async function POST(req: Request) {
           // Revalidate the cache for this repository
           revalidateTag(`github-${repoFullName}`, "fetch");
           console.log(`✅ Cache automatically cleared for: github-${repoFullName}`);
+
+          // Notify IndexNow so updated product/docs pages re-index quickly on Bing/Yandex
+          const matchedProduct = products.find(
+            (p) => p.githubRepo.toLowerCase() === String(repoFullName).toLowerCase()
+          );
+          if (matchedProduct) {
+            const urlsToPing = [
+              ...LOCALES.map((l) => `${SITE_URL}/${l}/product/${matchedProduct.slug}`),
+              ...(matchedProduct.docsBranch
+                ? [`${SITE_URL}/en/product/${matchedProduct.slug}/docs`]
+                : []),
+            ];
+            void submitToIndexNow(urlsToPing);
+          }
         } catch (err) {
           console.error("Failed to revalidate tag:", err);
         }

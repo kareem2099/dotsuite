@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import { NOINDEX_METADATA } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  ...NOINDEX_METADATA,
+};
 
 // ── Ban Check ─────────────────────────────────────────────────────────────────
 //

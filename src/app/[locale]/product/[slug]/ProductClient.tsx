@@ -54,13 +54,32 @@ interface Review {
 
 type Tab = "readme" | "changelog" | "reviews" | "pricing";
 
+interface RelatedProductSummary {
+  _id: string;
+  slug: string;
+  category: string;
+  githubRepo: string;
+  translations: Record<string, { title: string; description: string }>;
+}
+
 interface ProductClientProps {
   initialData: ProductData;
+  initialReviews?: Review[];
+  initialAverageRating?: number;
+  initialTotalReviews?: number;
+  relatedProducts?: RelatedProductSummary[];
   locale: string;
   slug: string;
 }
 
-export default function ProductClient({ initialData, locale }: ProductClientProps) {
+export default function ProductClient({
+  initialData,
+  initialReviews = [],
+  initialAverageRating = 0,
+  initialTotalReviews = 0,
+  relatedProducts,
+  locale,
+}: ProductClientProps) {
   const t = useTranslations("ProductDetail");
   const tProduct = useTranslations("Product");
   const { data: session } = useSession();
@@ -68,9 +87,9 @@ export default function ProductClient({ initialData, locale }: ProductClientProp
   const [data] = useState<ProductData>(initialData);
   const [tab, setTab] = useState<Tab>("readme");
 
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [averageRating, setAverageRating] = useState(0);
-  const [totalReviews, setTotalReviews] = useState(0);
+  const [reviews, setReviews] = useState<Review[]>(initialReviews);
+  const [averageRating, setAverageRating] = useState(initialAverageRating);
+  const [totalReviews, setTotalReviews] = useState(initialTotalReviews);
   const [userHasReview, setUserHasReview] = useState(false);
   const [reviewsLoading, setReviewsLoading] = useState(false);
 
@@ -381,6 +400,7 @@ export default function ProductClient({ initialData, locale }: ProductClientProp
                 branch={github.defaultBranch || "main"}
                 docTitle={`${title} • README`}
                 showToolbar={true}
+                demoteH1={true}
               />
             ) : (
               <p className="text-(--text-muted)">{t("noReadme")}</p>
@@ -393,6 +413,7 @@ export default function ProductClient({ initialData, locale }: ProductClientProp
                 branch={github.defaultBranch || "main"}
                 docTitle={`${title} • Changelog`}
                 showToolbar={true}
+                demoteH1={true}
               />
             ) : (
               <p className="text-(--text-muted)">{t("noChangelog")}</p>
@@ -418,6 +439,7 @@ export default function ProductClient({ initialData, locale }: ProductClientProp
           currentProductId={product._id}
           category={product.category}
           locale={locale}
+          initialProducts={relatedProducts}
         />
 
       </div>

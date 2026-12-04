@@ -1,13 +1,72 @@
+import type { Metadata } from "next";
 import { SUPPORT_EMAIL } from "@/lib/support";
 import { getTranslations } from "next-intl/server";
+import JsonLd from "@/components/JsonLd";
+import {
+  SITE_URL,
+  LOCALIZED_HOME_LABEL,
+  normalizeLocale,
+  buildAlternates,
+  buildOgImageUrl,
+  buildBreadcrumbSchema,
+} from "@/lib/seo";
 
 type Props = {
   params: Promise<{ locale: string }>;
 };
 
-export default async function About({ params }: Props) {
-  const { locale } = await params;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const t = await getTranslations({ locale, namespace: "About" });
+
+  const title = t("title");
+  const description = `${t("subtitle")} — ${t("missionDesc1")}`.slice(0, 160);
+  const ogImage = buildOgImageUrl({
+    title,
+    subtitle: t("subtitle"),
+    brand: "dotsuite.dev",
+    locale,
+  });
+
+  return {
+    title: title.toLowerCase().includes("dotsuite") ? { absolute: title } : title,
+    description,
+    alternates: buildAlternates(locale, "/about"),
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: `${SITE_URL}/${locale}/about`,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
+  };
+}
+
+export default async function About({ params }: Props) {
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
+  const t = await getTranslations({ locale, namespace: "About" });
+
+  const aboutPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: t("title"),
+    description: t("subtitle"),
+    url: `${SITE_URL}/${locale}/about`,
+    inLanguage: locale,
+    mainEntity: { "@id": `${SITE_URL}/#organization` },
+  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: LOCALIZED_HOME_LABEL[locale], url: `${SITE_URL}/${locale}` },
+    { name: t("title"), url: `${SITE_URL}/${locale}/about` },
+  ]);
 
   const skills = [
     { name: t("skillVSCode"), level: 95 },
@@ -43,6 +102,7 @@ export default async function About({ params }: Props) {
 
   return (
     <div className="min-h-screen">
+      <JsonLd data={[aboutPageSchema, breadcrumbSchema]} />
       {/* Header Section */}
       <section className="max-w-6xl mx-auto px-6 py-16 text-center">
         <h1 className="text-4xl md:text-5xl font-bold mb-6">

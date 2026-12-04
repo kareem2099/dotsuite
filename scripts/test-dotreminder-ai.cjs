@@ -85,15 +85,23 @@ test('bounded valid reminder data is passed through for user review',()=>{
   const reminder={title:'Fake reminder',reminderTime:input.nowMillis+600000,category:'Other',isRecurring:false,recurrenceIntervalMillis:null,recurrenceEndTime:null};
   assert.equal(JSON.parse(validation.validateAiReply(JSON.stringify(reminder),'extract')).title,reminder.title);
 });
-function routeFixture({verify=async()=> 'fake-user',limit=true,key='SERVER_ONLY_TEST_KEY',useRealAuth=false,limitFailure=false}={}) {
+function routeFixture({
+  verify=async()=> 'fake-user',limit=true,key='SERVER_ONLY_TEST_KEY',useRealAuth=false,limitFailure=false,
+  enforceAppCheck,verifyAppCheck=async()=> { throw new Error('Unverified test token'); }
+}={}) {
   let generates=0,limits=[];
   const overrides={
     '@/lib/rateLimit':{getClientIP:()=> '127.0.0.1',checkRateLimit:async(...args)=>{limits.push(args);if(limitFailure)throw new Error('Fake storage failure');return {success:limit,resetIn:120}}},
     '@/lib/dotreminder/auth':{verifyDotReminderUser:verify},
     '@/lib/dotreminder/service':{generateReminderReply:async()=>{generates++;return 'Fake reply'}},
+    'firebase-admin/app':{getApps:()=>[],initializeApp:app=>app},
+    'firebase-admin/app-check':{getAppCheck:()=>({verifyToken:verifyAppCheck})},
   };
-  if(useRealAuth) delete overrides['@/lib/dotreminder/auth'];
-  const require=loader(overrides,{DOTREMINDER_GEMINI_API_KEY:key});
+  if(useRealAuth) {
+    delete overrides['@/lib/dotreminder/auth'];
+    delete overrides['firebase-admin/app'];
+  }
+  const require=loader(overrides,{DOTREMINDER_GEMINI_API_KEY:key,DOTREMINDER_APP_CHECK_ENFORCE:enforceAppCheck});
   return {route:require('src/app/api/dotreminder/ai/route.ts'),get generates(){return generates},limits};
 }
 test('route checks account before any quota or model call',async()=>{
@@ -114,6 +122,34 @@ test('successful route responses are not cached and contain no key',async()=>{
   const fixture=routeFixture();const response=await fixture.route.POST(request());
   assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
   const body=await response.json();assert.equal(body.reply,'Fake reply');assert.equal(JSON.stringify(body).includes('SERVER_ONLY_TEST_KEY'),false);
+});
+test('monitor mode keeps older clients working and reports missing attestation',async()=>{
+  const fixture=routeFixture();
+  const response=await fixture.route.POST(request());
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('x-dotreminder-app-check'),'missing');
+});
+test('enforcement rejects requests without verified DotReminder attestation before quota or model calls',async()=>{
+  const fixture=routeFixture({enforceAppCheck:'true',verifyAppCheck:async()=>({appId:'different-app'})});
+  const missing=await fixture.route.POST(request());
+  const wrongApp=request();
+  wrongApp.headers.set('X-Firebase-AppCheck','fake.test.token');
+  assert.equal(missing.status,403);
+  assert.equal((await fixture.route.POST(wrongApp)).status,403);
+  assert.equal(fixture.generates,0);
+  assert.equal(fixture.limits.length,0);
+});
+test('enforcement accepts a verified token for the DotReminder Android app',async()=>{
+  const fixture=routeFixture({
+    enforceAppCheck:'true',
+    verifyAppCheck:async()=>({appId:'1:12141681876:android:daa2dfadf650b7f8cc6f41'}),
+  });
+  const verified=request();
+  verified.headers.set('X-Firebase-AppCheck','fake.test.token');
+  const response=await fixture.route.POST(verified);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('x-dotreminder-app-check'),'verified');
+  assert.equal(fixture.generates,1);
 });
 test('unconfigured route fails closed without spending model quota',async()=>{
   const fixture=routeFixture({key:''});const response=await fixture.route.POST(request());

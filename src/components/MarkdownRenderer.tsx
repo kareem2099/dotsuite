@@ -60,6 +60,8 @@ interface MarkdownRendererProps {
   headingAnchors?: boolean;
   /** Links starting with this prefix are site routes and are left as-is (not resolved to GitHub) */
   internalLinkPrefix?: string;
+  /** Render markdown `#` headings as `<h2>` so pages keep a single semantic `<h1>` */
+  demoteH1?: boolean;
 }
 
 // Helper to resolve relative GitHub URLs and proxy external images for reliable loading
@@ -333,6 +335,7 @@ export default function MarkdownRenderer({
   docTitle,
   headingAnchors = false,
   internalLinkPrefix,
+  demoteH1 = false,
 }: MarkdownRendererProps) {
   const [viewMode, setViewMode] = useState<"rendered" | "raw">("rendered");
   const [copiedMd, setCopiedMd] = useState(false);
@@ -455,6 +458,14 @@ export default function MarkdownRenderer({
             remarkPlugins={[remarkGfm]}
             rehypePlugins={headingAnchors ? [rehypeRaw, rehypeHeadingIds] : [rehypeRaw]}
             components={{
+              // Demote README # headings to <h2> when page already has a primary <h1>
+              ...(demoteH1
+                ? {
+                    h1({ children, ...props }) {
+                      return <h2 {...props}>{children}</h2>;
+                    },
+                  }
+                : {}),
               // Custom Code & Pre
               code({ className, children, ...props }) {
                 return (

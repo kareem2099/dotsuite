@@ -11,14 +11,29 @@ const querySchema = z.object({
   limit: z.coerce.number().min(1).max(50).default(10), // max 50 products per page to prevent abuse
 });
 
+const requestsPerMinute = 60;
+// A local preview without Postgres shares one request budget for the catalog.
+let previewWindowEnds = 0;
+let previewRequests = 0;
+
+function allowPreviewRequest(now = Date.now()) {
+  if (now >= previewWindowEnds) {
+    previewWindowEnds = now + 60_000;
+    previewRequests = 0;
+  }
+  return ++previewRequests <= requestsPerMinute;
+}
+
 export async function GET(req: Request) {
   try {
     // Protection against abuse: limit to 60 requests per minute per IP (1 request per second on average)
     const ip = getClientIP(req.headers);
     const rateLimitIdentifier = `${ip}_fetch_products`;
-    const rateLimit = await checkRateLimit(rateLimitIdentifier, "fetch-products", 60, 60);
+    const allowed = process.env.NODE_ENV === "development" && !process.env.DATABASE_URL
+      ? allowPreviewRequest()
+      : (await checkRateLimit(rateLimitIdentifier, "fetch-products", requestsPerMinute, 60)).success;
 
-    if (!rateLimit.success) {
+    if (!allowed) {
       return NextResponse.json(
         { error: "Too many requests. Please slow down." },
         { status: 429 }

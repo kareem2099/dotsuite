@@ -10,6 +10,7 @@ Use Node **24.x**, as declared in package.json. Firebase Admin is pinned to **13
 
 - `DOTREMINDER_GEMINI_API_KEY`: production-only sensitive environment variable in the existing hosting project. Never prefix it with `NEXT_PUBLIC_`, print it, or commit it.
 - `DOTREMINDER_GEMINI_MODEL`: optional server-controlled model name; default `gemini-2.5-flash` preserves the existing app behavior. Review Google model lifecycle notices and change the server setting before a retirement affects it. Google currently announces routing changes for this model from December 1, 2026: https://ai.google.dev/gemini-api/docs/deprecations .
+- `DOTREMINDER_APP_CHECK_ENFORCE`: leave unset during rollout. Set to `true` once supported Android releases produce verified Play Integrity tokens.
 - Existing PostgreSQL configuration supplies account and network rate-limit counters.
 
 Configure the server secret before pushing the code. Publish through the connected GitHub branch; no CLI deployment is needed. A local build does not require a real Gemini key.
@@ -24,7 +25,11 @@ The body has exactly `operation` (`chat` or `extract`), `text` (1–24,000 chara
 
 Authenticated requests have atomic PostgreSQL limits of 24 per 10-minute account window, 200 per day per account, and 60 per 10-minute hashed network-address window. A chat turn that also extracts a reminder uses two requests. Limit/storage failures fail closed before model access. Provider calls have a 30-second deadline, restricted model configuration, bounded outputs and generic public errors. Responses use `Cache-Control: no-store`.
 
-The gateway protects the provider key and limits authenticated use; it is not a device-attestation system. Firebase App Check/Play Integrity is not claimed to be enforced by this endpoint.
+## App Check rollout
+
+Register the production Android app with the Play Integrity provider in Firebase using the signing certificate for the distributed build. Android sends the App Check token in `X-Firebase-AppCheck` when available. Firebase Admin validates the signature, expiration and project audience, and the gateway checks the Android app ID. Firebase Auth and quotas still apply.
+
+In monitor mode authenticated requests can proceed while older Android releases are still in use. Authorized successful responses show `verified`, `missing` or `invalid` in the `X-DotReminder-App-Check` header, without revealing the token. Test a Play-distributed build and confirm its attestation before setting the enforcement flag. Enforcement rejects unverified requests before quota or Gemini calls. Firestore and Firebase Authentication have separate enforcement settings in the Firebase console.
 
 ## Account deletion
 

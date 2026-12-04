@@ -4,25 +4,49 @@ import { dotReminderTermsLabels, dotReminderTermsPath } from "@/lib/dotreminder-
 import { dotShredzillaTermsLabels, dotShredzillaTermsPath } from "@/lib/dotshredzilla-terms";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import {
+  SITE_URL,
+  LOCALIZED_HOME_LABEL,
+  normalizeLocale,
+  buildAlternates,
+  buildBreadcrumbSchema,
+} from "@/lib/seo";
 
 const EFFECTIVE_DATE = "May 24, 2026";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const t = await getTranslations({ locale, namespace: "Terms" });
+  const title = t("pageTitle");
+  const description = t("intro");
+
   return {
-    title: `${t("pageTitle")} — DotSuite`,
-    description: t("intro"),
+    title,
+    description,
+    alternates: buildAlternates(locale, "/terms"),
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: `${SITE_URL}/${locale}/terms`,
+    },
   };
 }
 
 export default async function TermsPage({ params }: Props) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const language = getPrivacyLanguage(locale);
   const t = await getTranslations({ locale, namespace: "Terms" });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: LOCALIZED_HOME_LABEL[locale], url: `${SITE_URL}/${locale}` },
+    { name: t("pageTitle"), url: `${SITE_URL}/${locale}/terms` },
+  ]);
 
   const prohibited = [
     { icon: "🔞", key: "s4i1" },
@@ -39,6 +63,7 @@ export default async function TermsPage({ params }: Props) {
 
   return (
     <div className="min-h-screen py-16">
+      <JsonLd data={breadcrumbSchema} />
       <div className="max-w-4xl mx-auto px-6">
         {/* Header */}
         <div className="mb-12">

@@ -2,47 +2,66 @@ import { type Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { products as staticProducts } from "@/config/products";
-import Script from "next/script";
-
-const BASE_URL = process.env.NEXTAUTH_URL || "https://dotsuite.dev";
-const locales = ["en", "ar", "fr", "de", "ru"] as const;
+import { toolCategories } from "@/config/tool-categories";
+import JsonLd from "@/components/JsonLd";
+import {
+  SITE_URL,
+  TOTAL_PRODUCTS_COUNT,
+  LOCALIZED_HOME_LABEL,
+  normalizeLocale,
+  buildAlternates,
+  buildOgImageUrl,
+  buildBreadcrumbSchema,
+} from "@/lib/seo";
 
 type Props = {
   params: Promise<{ locale: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
 
   const titles: Record<string, string> = {
-    en: "dotsuite — VS Code Extensions & Developer Tools",
-    ar: "dotsuite — إضافات VS Code وأدوات المطورين",
-    fr: "dotsuite — Extensions VS Code & Outils Développeurs",
-    de: "dotsuite — VS Code Erweiterungen & Entwickler-Tools",
-    ru: "dotsuite — Расширения VS Code и инструменты разработчика",
+    en: "dotsuite — Open-Source VS Code Extensions, Linux Tools & Android Apps",
+    ar: "dotsuite — إضافات VS Code وأدوات لينكس وتطبيقات أندرويد مفتوحة المصدر",
+    fr: "dotsuite — Extensions VS Code, Outils Linux & Apps Android Open Source",
+    de: "dotsuite — Open-Source VS Code-Erweiterungen, Linux-Tools & Android-Apps",
+    ru: "dotsuite — Open-Source расширения VS Code, утилиты Linux и приложения Android",
   };
 
   const descriptions: Record<string, string> = {
-    en: "dotsuite builds the developer tools you wish existed. 9+ VS Code extensions, Python utilities & web solutions — downloaded 13,000+ times and trusted by developers worldwide.",
-    ar: "dotsuite تبني أدوات المطورين التي طالما تمنيتها. أكثر من 9 إضافات VS Code، أدوات Python وحلول ويب — حُمّلت أكثر من 13,000 مرة.",
-    fr: "dotsuite crée les outils développeurs que vous souhaitiez avoir. Plus de 9 extensions VS Code, utilitaires Python et solutions web — téléchargées plus de 13 000 fois.",
-    de: "dotsuite entwickelt die Entwickler-Tools, die Sie sich immer gewünscht haben. 9+ VS Code-Erweiterungen, Python-Tools und Web-Lösungen — über 13.000 Mal heruntergeladen.",
-    ru: "dotsuite создаёт инструменты разработчика, о которых вы мечтали. 9+ расширений VS Code, Python-утилиты и веб-решения — загружены более 13 000 раз.",
+    en: `dotsuite builds the developer tools you wish existed. ${TOTAL_PRODUCTS_COUNT} VS Code extensions, Linux & Python utilities, and offline Android apps — downloaded 13,000+ times worldwide.`,
+    ar: `dotsuite تبني أدوات المطورين التي طالما تمنيتها. ${TOTAL_PRODUCTS_COUNT} أداة وتطبيق تشمل إضافات VS Code وأدوات لينكس و Python وتطبيقات أندرويد — حُمّلت أكثر من 13,000 مرة.`,
+    fr: `dotsuite crée les outils développeurs que vous souhaitiez avoir. ${TOTAL_PRODUCTS_COUNT} extensions VS Code, utilitaires Linux/Python et apps Android — téléchargées plus de 13 000 fois.`,
+    de: `dotsuite entwickelt die Entwickler-Tools, die Sie sich immer gewünscht haben. ${TOTAL_PRODUCTS_COUNT} VS Code-Erweiterungen, Linux-/Python-Tools und Android-Apps — über 13.000 Downloads.`,
+    ru: `dotsuite создаёт инструменты разработчика, о которых вы мечтали. ${TOTAL_PRODUCTS_COUNT} расширений VS Code, утилит Linux/Python и Android-приложений — более 13 000 загрузок.`,
   };
 
+  const title = titles[locale] ?? titles.en;
+  const description = descriptions[locale] ?? descriptions.en;
+  const ogImage = buildOgImageUrl({
+    title: "dotsuite",
+    subtitle: "VS Code Extensions, Linux Tools & Android Apps",
+    brand: "dotsuite.dev",
+    locale: "en",
+  });
+
   return {
-    title: titles[locale] ?? titles.en,
-    description: descriptions[locale] ?? descriptions.en,
-    alternates: {
-      canonical: `${BASE_URL}/${locale}`,
-      languages: Object.fromEntries(
-        locales.map((l) => [l, `${BASE_URL}/${l}`])
-      ),
-    },
+    title: { absolute: title },
+    description,
+    alternates: buildAlternates(locale, ""),
     openGraph: {
-      title: titles[locale] ?? titles.en,
-      description: descriptions[locale] ?? descriptions.en,
-      url: `${BASE_URL}/${locale}`,
+      title,
+      description,
+      url: `${SITE_URL}/${locale}`,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
     },
   };
 }
@@ -52,9 +71,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const STATS = [
   { value: "13,663+", labelKey: "statDownloads" },
   { value: "3,937+", labelKey: "statFollowers" },
-  { value: "9", labelKey: "statTools" },
+  { value: `${TOTAL_PRODUCTS_COUNT}`, labelKey: "statTools" },
   { value: "62+", labelKey: "statArticles" },
 ] as const;
+
+const TRUST_BADGE_COPY: Record<string, { before: string; after: string }> = {
+  en: { before: "Trusted by", after: "developers worldwide" },
+  ar: { before: "موثوق من أكثر من", after: "مطور حول العالم" },
+  fr: { before: "Utilisé par", after: "développeurs dans le monde" },
+  de: { before: "Vertraut von", after: "Entwicklern weltweit" },
+  ru: { before: "Нам доверяют", after: "разработчиков по всему миру" },
+};
 
 const WHY_FEATURES = [
   {
@@ -98,25 +125,18 @@ const categoryColors: Record<string, string> = {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function HomePage({ params }: Props) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const t = await getTranslations({ locale, namespace: "Home" });
+  const trustBadge = TRUST_BADGE_COPY[locale] ?? TRUST_BADGE_COPY.en;
 
-  // SSR the featured products (first 6) — Google sees them directly in HTML
+  // SSR featured products (first 6) — Google sees them directly in HTML
   const featuredProducts = staticProducts.slice(0, 6);
 
   // BreadcrumbList JSON-LD for home
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: `${BASE_URL}/${locale}`,
-      },
-    ],
-  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: LOCALIZED_HOME_LABEL[locale], url: `${SITE_URL}/${locale}` },
+  ]);
 
   // FAQ Schema JSON-LD
   const faqSchema = {
@@ -168,16 +188,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <Script
-        id="schema-breadcrumb-home"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <Script
-        id="schema-faq-home"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <JsonLd data={[breadcrumbSchema, faqSchema]} />
 
       <div className="min-h-screen">
 
@@ -203,7 +214,7 @@ export default async function HomePage({ params }: Props) {
                             bg-(--card-bg) border border-(--card-border) rounded-full
                             text-(--text-muted) shadow-sm">
               <span className="w-2 h-2 rounded-full bg-(--primary) animate-pulse" />
-              Trusted by <strong className="text-(--foreground) mx-1">13,000+</strong> developers worldwide
+              {trustBadge.before} <strong className="text-(--foreground) mx-1">13,000+</strong> {trustBadge.after}
             </div>
 
             <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-[1.08] tracking-tight">
@@ -343,6 +354,23 @@ export default async function HomePage({ params }: Props) {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </Link>
+          </div>
+
+          {/* Category Landing Hubs — strong crawlable internal links */}
+          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {toolCategories.map((cat) => {
+              const catCopy = cat.copy[locale] ?? cat.copy.en;
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/${locale}/tools/${cat.slug}`}
+                  className="p-4 rounded-xl border border-(--card-border) bg-(--card-bg)/60 hover:border-(--primary) transition-colors"
+                >
+                  <h3 className="font-semibold text-sm text-(--foreground) mb-1">{catCopy.title}</h3>
+                  <p className="text-xs text-(--text-muted) line-clamp-2">{catCopy.description}</p>
+                </Link>
+              );
+            })}
           </div>
         </section>
 

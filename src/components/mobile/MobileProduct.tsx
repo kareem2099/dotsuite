@@ -2,27 +2,74 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, FileText, Mail, Shield, Trash2 } from "lucide-react";
-import { getPrivacyLanguage, privacyLanguages } from "@/components/privacy/privacy-language";
+import { getPrivacyLanguage } from "@/components/privacy/privacy-language";
 import { mobileAppCopy } from "@/config/mobile-app-copy";
 import { mobileApps, mobileAsset, mobileDocumentPath, mobileProductPath, type MobileAppId } from "@/config/mobile-apps";
 import { SUPPORT_EMAIL } from "@/lib/support";
+import JsonLd from "@/components/JsonLd";
+import {
+  SITE_URL,
+  TWITTER_HANDLE,
+  LOCALIZED_HOME_LABEL,
+  LOCALIZED_PRODUCTS_LABEL,
+  buildAlternates,
+  buildOgImageUrl,
+  buildMobileApplicationSchema,
+  buildBreadcrumbSchema,
+} from "@/lib/seo";
 import styles from "./mobile.module.css";
 
 export function mobileProductMetadata(appId: MobileAppId, locale: string): Metadata {
   const language = getPrivacyLanguage(locale);
   const app = mobileApps[appId];
   const { category, intro } = mobileAppCopy[language].apps[appId];
-  const title = `${app.name} · ${category}`;
-  const path = mobileProductPath(language, appId);
+  const title = `${app.name} — ${category}`;
+  const pathWithoutLocale = mobileProductPath("", appId);
+  const fullUrl = `${SITE_URL}${mobileProductPath(language, appId)}`;
+  const ogImageUrl = buildOgImageUrl({
+    title: app.name,
+    subtitle: intro,
+    category: "android",
+    brand: "dotsuite.dev",
+    locale: language,
+  });
+
   return {
     title,
     description: intro,
-    alternates: {
-      canonical: path,
-      languages: Object.fromEntries(privacyLanguages.map(l => [l, mobileProductPath(l, appId)])),
+    keywords: [
+      app.name,
+      `${app.name} Android`,
+      `${app.name} download`,
+      category,
+      "Android app",
+      "offline Android app",
+      "dotsuite",
+    ],
+    alternates: buildAlternates(language, pathWithoutLocale),
+    openGraph: {
+      type: "website",
+      title: `${title} | dotsuite`,
+      description: intro,
+      url: fullUrl,
+      siteName: "dotsuite",
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${app.name} — ${category}`,
+        },
+      ],
     },
-    openGraph: { title, description: intro, url: path, images: [mobileAsset(appId, "icon")] },
-    twitter: { card: "summary", title, description: intro, images: [mobileAsset(appId, "icon")] },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | dotsuite`,
+      description: intro,
+      creator: TWITTER_HANDLE,
+      site: TWITTER_HANDLE,
+      images: [ogImageUrl],
+    },
   };
 }
 
@@ -31,6 +78,7 @@ export default function MobileProduct({ appId, locale }: { appId: MobileAppId; l
   const t = mobileAppCopy[language];
   const app = mobileApps[appId];
   const copy = t.apps[appId];
+  const desktopLabel = language === "ar" ? "نسخة Linux بلغة Python" : "Linux · Python";
   const resources = [
     { label: t.terms, href: mobileDocumentPath(language, appId, "terms"), icon: FileText },
     { label: t.privacy, href: mobileDocumentPath(language, appId, "privacy"), icon: Shield },
@@ -38,8 +86,17 @@ export default function MobileProduct({ appId, locale }: { appId: MobileAppId; l
     { label: t.support, href: `mailto:${SUPPORT_EMAIL}?subject=${app.name}`, icon: Mail },
   ];
 
+  const appSchema = buildMobileApplicationSchema(appId, language);
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: LOCALIZED_HOME_LABEL[language], url: `${SITE_URL}/${language}` },
+    { name: LOCALIZED_PRODUCTS_LABEL[language], url: `${SITE_URL}/${language}/product` },
+    { name: app.name, url: `${SITE_URL}${mobileProductPath(language, appId)}` },
+  ]);
+
   return (
     <div className={styles.page} data-app={appId} lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
+      <JsonLd data={[appSchema, breadcrumbSchema]} />
+
       <nav className={styles.breadcrumb} aria-label={t.catalog}>
         <Link href={`/${language}/product#android-apps`}>{t.catalog}</Link>
         <span aria-hidden="true">/</span><span aria-current="page">{app.name}</span>
@@ -47,23 +104,36 @@ export default function MobileProduct({ appId, locale }: { appId: MobileAppId; l
       <section className={styles.hero} aria-labelledby="app-title">
         <div className={styles.intro}>
           <div className={styles.brand}>
-            <Image src={mobileAsset(appId, "icon")} alt="" width={58} height={58} />
+            <Image src={mobileAsset(appId, "icon")} alt={`${app.name} icon`} width={58} height={58} />
             <p>DotSuite / Android</p>
           </div>
           <h1 id="app-title">{app.name}</h1>
           <p className={styles.headline}>{copy.headline}</p>
           <p className={styles.description}>{copy.intro}</p>
           <div className={styles.actions}>
-            <a className={styles.primary} href={`https://play.google.com/store/apps/details?id=${app.packageId}`}>{t.install}<ArrowUpRight size={17} aria-hidden /></a>
+            {app.packageId ? <a className={styles.primary} href={`https://play.google.com/store/apps/details?id=${app.packageId}`}>{t.install}<ArrowUpRight size={17} aria-hidden /></a> : <Link className={styles.primary} href={`/${language}/product/dotghostboard`}>{desktopLabel}<ArrowUpRight size={17} aria-hidden /></Link>}
             <a className={styles.secondary} href="#app-resources">{t.resources}<ArrowDown size={16} aria-hidden /></a>
           </div>
         </div>
         <div className={styles.stage} aria-hidden="true">
           <div className={`${styles.phone} ${styles.phoneBehind}`}>
-            <Image src={mobileAsset(appId, app.screens[1])} alt="" width={720} height={1490} unoptimized />
+            <Image
+              src={mobileAsset(appId, app.screens[1])}
+              alt=""
+              width={720}
+              height={1490}
+              sizes="(max-width: 768px) 45vw, 260px"
+            />
           </div>
           <div className={`${styles.phone} ${styles.phoneFront}`}>
-            <Image src={mobileAsset(appId, app.screens[0])} alt="" width={720} height={1490} preload unoptimized />
+            <Image
+              src={mobileAsset(appId, app.screens[0])}
+              alt=""
+              width={720}
+              height={1490}
+              sizes="(max-width: 768px) 55vw, 300px"
+              priority
+            />
           </div>
         </div>
       </section>
@@ -75,7 +145,13 @@ export default function MobileProduct({ appId, locale }: { appId: MobileAppId; l
           {copy.features.map(([title, description], index) => (
             <figure className={styles.feature} key={app.screens[index]}>
               <div className={styles.featureArt}>
-                <Image src={mobileAsset(appId, app.screens[index])} alt={`${app.name} · ${title}`} width={720} height={1490} unoptimized />
+                <Image
+                  src={mobileAsset(appId, app.screens[index])}
+                  alt={`${app.name} · ${title}`}
+                  width={720}
+                  height={1490}
+                  sizes="(max-width: 768px) 90vw, 340px"
+                />
               </div>
               <figcaption>
                 <span className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
@@ -92,7 +168,7 @@ export default function MobileProduct({ appId, locale }: { appId: MobileAppId; l
           <p className={styles.eyebrow}>{app.name}</p>
           <h2 id="resources-title">{t.resources}</h2>
           <p className={styles.resourceIntro}>{t.resourceIntro}</p>
-          <a className={styles.source} href={`https://github.com/${app.repository}`}>{t.source}<ArrowUpRight size={16} aria-hidden /></a>
+          {app.repository && <a className={styles.source} href={`https://github.com/${app.repository}`}>{t.source}<ArrowUpRight size={16} aria-hidden /></a>}
         </div>
         <ul className={styles.resourceLinks}>
           {resources.map(({ label, href, icon: Icon }) => (

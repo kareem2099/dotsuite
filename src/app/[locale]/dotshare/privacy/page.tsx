@@ -5,6 +5,8 @@ import { dotSharePrivacyCopy, type DotShareBlock } from "@/components/privacy/do
 import { getPrivacyLanguage, privacyLanguageNames, privacyLanguages } from "@/components/privacy/privacy-language";
 import { SUPPORT_EMAIL } from "@/lib/support";
 
+import { buildAlternates } from "@/lib/seo";
+
 type Props = { params: Promise<{ locale: string }> };
 
 const path = (locale: string) => `/${locale}/dotshare/privacy`;
@@ -15,10 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t.title,
     description: t.description,
-    alternates: {
-      canonical: path(language),
-      languages: Object.fromEntries(privacyLanguages.map(locale => [locale, path(locale)])),
-    },
+    alternates: buildAlternates(language, "/dotshare/privacy"),
     openGraph: { type: "article", title: t.title, description: t.description, url: path(language) },
   };
 }

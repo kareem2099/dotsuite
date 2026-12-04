@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIP } from "@/lib/rateLimit";
+import { verifyDotReminderApp } from "@/lib/dotreminder/app-check";
 import { verifyDotReminderUser } from "@/lib/dotreminder/auth";
 import { AiHttpError, readAiRequest } from "@/lib/dotreminder/request";
 import { generateReminderReply } from "@/lib/dotreminder/service";
@@ -12,6 +13,10 @@ const headers = { "Cache-Control": "no-store" };
 export async function POST(request: Request) {
   try {
     const uid = await verifyDotReminderUser(request.headers.get("authorization"));
+    const appCheck = await verifyDotReminderApp(request.headers.get("X-Firebase-AppCheck"));
+    if (process.env.DOTREMINDER_APP_CHECK_ENFORCE === "true" && appCheck !== "verified") {
+      throw new AiHttpError(403, "app_check_required");
+    }
     const input = await readAiRequest(request);
     const key = process.env.DOTREMINDER_GEMINI_API_KEY;
     if (!key) throw new AiHttpError(503, "ai_unavailable");
@@ -27,9 +32,11 @@ export async function POST(request: Request) {
     const reply = await generateReminderReply(input, {
       key, model: process.env.DOTREMINDER_GEMINI_MODEL || "gemini-2.5-flash", signal,
     });
-    return NextResponse.json({ reply }, { headers });
+    return NextResponse.json({ reply }, {
+      headers: { ...headers, "X-DotReminder-App-Check": appCheck },
+    });
   } catch (error) {
-    // Never log request content, Firebase bearer tokens, provider error bodies or the Gemini key.
+    // Never log request content, authentication or App Check tokens, provider errors or the Gemini key.
     const failure = error instanceof AiHttpError ? error : new AiHttpError(503, "ai_unavailable");
     return NextResponse.json({ error: failure.code }, {
       status: failure.status,

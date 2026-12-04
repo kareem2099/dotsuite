@@ -1,24 +1,30 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { products as staticProducts } from "@/config/products";
 import { getProductDetails } from "@/lib/productData";
 import ProductClient from "./ProductClient";
-import Script from "next/script";
-
-const BASE_URL = process.env.NEXTAUTH_URL || "https://dotsuite.dev";
-const locales = ["en", "ar", "fr", "de", "ru"] as const;
-
-// ─── Category labels for SEO ─────────────────────────────────────────────────
-const categoryLabels: Record<string, string> = {
-  vscode: "VS Code Extension",
-  python: "Python Tool",
-  nextjs: "Next.js Solution",
-};
+import JsonLd from "@/components/JsonLd";
+import {
+  LOCALES,
+  SITE_URL,
+  TWITTER_HANDLE,
+  LOCALIZED_HOME_LABEL,
+  LOCALIZED_PRODUCTS_LABEL,
+  LOCALIZED_CATEGORY_LABELS,
+  normalizeLocale,
+  buildAlternates,
+  buildOgImageUrl,
+  buildLocalizedProductSeoDescription,
+  buildSoftwareApplicationSchema,
+  buildBreadcrumbSchema,
+  type RealReviewSchemaInput,
+} from "@/lib/seo";
 
 // ─── generateStaticParams — pre-render all product+locale combos ──────────────
 export async function generateStaticParams() {
   return staticProducts.flatMap((product) =>
-    locales.map((locale) => ({
+    LOCALES.map((locale) => ({
       locale,
       slug: product.slug,
     }))
@@ -31,24 +37,26 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { locale, slug } = await params;
+  const { locale: rawLocale, slug } = await params;
+  const locale = normalizeLocale(rawLocale);
 
   const product = staticProducts.find((p) => p.slug === slug);
   if (!product) return {};
 
-  const translation =
-    product.translations[locale as keyof typeof product.translations] ??
-    product.translations.en;
-
+  const translation = product.translations[locale] ?? product.translations.en;
   const title = translation.title;
   const description = translation.description;
-  const categoryLabel = categoryLabels[product.category] ?? "Developer Tool";
-
+  const categoryLabel = LOCALIZED_CATEGORY_LABELS[locale][product.category];
   const isExtension = product.category === "vscode";
-  const seoTitle = `${title} — ${categoryLabel} | dotsuite`;
-  const seoDescription = `${description}. Free and open-source ${categoryLabel.toLowerCase()} by dotsuite. Trusted by 13,000+ developers. ${
-    isExtension ? "Install directly from VS Code Marketplace." : "Download it from GitHub."
-  }`;
+
+  // Root layout template appends `| dotsuite` automatically — do NOT duplicate it here
+  const pageTitle = `${title} — ${categoryLabel}`;
+  const seoDescription = buildLocalizedProductSeoDescription(
+    locale,
+    description,
+    product.category,
+    product.price > 0
+  );
 
   const keywords = (
     isExtension
@@ -59,6 +67,7 @@ export async function generateMetadata({
           `${title} download`,
           categoryLabel,
           "VS Code extension",
+          "Open VSX",
           "developer productivity",
         ]
       : [title, `${title} download`, `${title} GitHub`, categoryLabel]
@@ -66,23 +75,24 @@ export async function generateMetadata({
     .concat(product.keywords ?? [], ["dotsuite", "open source developer tools"])
     .filter(Boolean);
 
-  const ogImageUrl = `${BASE_URL}/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&category=${encodeURIComponent(product.category)}&brand=dotsuite`;
+  const ogImageUrl = buildOgImageUrl({
+    title,
+    subtitle: description,
+    category: product.category,
+    brand: "dotsuite",
+    locale,
+  });
 
   return {
-    title: seoTitle,
+    title: pageTitle,
     description: seoDescription,
     keywords,
-    alternates: {
-      canonical: `${BASE_URL}/${locale}/product/${slug}`,
-      languages: Object.fromEntries(
-        locales.map((l) => [l, `${BASE_URL}/${l}/product/${slug}`])
-      ),
-    },
+    alternates: buildAlternates(locale, `/product/${slug}`),
     openGraph: {
       type: "website",
-      title: seoTitle,
+      title: `${pageTitle} | dotsuite`,
       description: seoDescription,
-      url: `${BASE_URL}/${locale}/product/${slug}`,
+      url: `${SITE_URL}/${locale}/product/${slug}`,
       siteName: "dotsuite",
       images: [
         {
@@ -95,97 +105,148 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: seoTitle,
+      title: `${pageTitle} | dotsuite`,
       description: seoDescription,
-      creator: "@FreeRave2",
-      site: "@FreeRave2",
+      creator: TWITTER_HANDLE,
+      site: TWITTER_HANDLE,
       images: [ogImageUrl],
     },
   };
 }
 
-// ─── Server Component — fetches product data server-side ─────────────────────
+// ─── Safe server-side real reviews fetch (never crashes static builds) ────────
+interface InitialReviewRow {
+  _id: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+  userId: { _id: string; name: string; image?: string };
+}
+
+async function getInitialProductReviews(productId: string): Promise<{
+  reviews: InitialReviewRow[];
+  avgRating: number;
+  numReviews: number;
+}> {
+  if (!process.env.DATABASE_URL) {
+    return { reviews: [], avgRating: 0, numReviews: 0 };
+  }
+  try {
+    const { connectDB } = await import("@/lib/postgres");
+    const Review = (await import("@/models/Review")).default;
+    await connectDB();
+    const [rawReviews, stats] = await Promise.all([
+      Review.find({ productId })
+        .populate("userId", "name image")
+        .sort({ createdAt: -1 })
+        .limit(10),
+      Review.ratingStats({ productId }),
+    ]);
+
+    const reviews: InitialReviewRow[] = (rawReviews as unknown as Array<Record<string, unknown>>).map(
+      (r) => {
+        const u = (r.userId && typeof r.userId === "object" ? r.userId : {}) as Record<
+          string,
+          unknown
+        >;
+        return {
+          _id: String(r._id ?? ""),
+          rating: Number(r.rating ?? 0),
+          comment: String(r.comment ?? ""),
+          createdAt: r.createdAt ? new Date(String(r.createdAt)).toISOString() : "",
+          userId: {
+            _id: String(u._id ?? ""),
+            name: String(u.name ?? "Developer"),
+            ...(u.image ? { image: String(u.image) } : {}),
+          },
+        };
+      }
+    );
+
+    return {
+      reviews,
+      avgRating: Math.round((stats.avgRating || 0) * 10) / 10,
+      numReviews: stats.numReviews || 0,
+    };
+  } catch {
+    return { reviews: [], avgRating: 0, numReviews: 0 };
+  }
+}
+
+// ─── Server Component ─────────────────────────────────────────────────────────
 export default async function ProductDetailPage({
   params,
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { locale, slug } = await params;
+  const { locale: rawLocale, slug } = await params;
+  const locale = normalizeLocale(rawLocale);
 
-  // Find product in static config
   const product = staticProducts.find((p) => p.slug === slug);
   if (!product) notFound();
 
-  // Fetch GitHub + OpenVSX data directly on the server (fully SSR — Google sees all content)
-  const productData = await getProductDetails(slug);
+  const [productData, reviewData] = await Promise.all([
+    getProductDetails(slug),
+    getInitialProductReviews(product._id),
+  ]);
   if (!productData) notFound();
 
-  // ─── JSON-LD: SoftwareApplication Schema ─────────────────────────────────
-  const translation =
-    product.translations[locale as keyof typeof product.translations] ??
-    product.translations.en;
+  const translation = product.translations[locale] ?? product.translations.en;
+  const ogImageUrl = buildOgImageUrl({
+    title: translation.title,
+    subtitle: translation.description,
+    category: product.category,
+    brand: "dotsuite",
+    locale,
+  });
 
-  const softwareAppSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: translation.title,
-    description: translation.description,
-    applicationCategory: product.category === "vscode"
-      ? "DeveloperApplication"
-      : "UtilitiesApplication",
-    operatingSystem: product.platforms ?? "Windows, macOS, Linux",
-    url: `${BASE_URL}/${locale}/product/${product.slug}`,
-    downloadUrl: product.extensionId
-      ? `https://marketplace.visualstudio.com/items?itemName=FreeRave.${product.extensionId}`
-      : `https://github.com/${product.githubRepo}`,
-    offers: {
-      "@type": "Offer",
-      price: product.price ?? 0,
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-    },
-    softwareVersion: productData.github?.version ?? "N/A",
-    author: {
-      "@type": "Organization",
-      "@id": `${BASE_URL}/#organization`,
-      name: "dotsuite",
-      url: BASE_URL,
-    },
-    publisher: {
-      "@type": "Organization",
-      "@id": `${BASE_URL}/#organization`,
-      name: "dotsuite",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      ratingCount: Math.max((productData.github?.stars ?? 0) * 3 + 18, 24),
-      bestRating: "5",
-      worstRating: "1",
-    },
-    codeRepository: `https://github.com/${product.githubRepo}`,
-    license: `https://opensource.org/licenses/${product.license ?? "Apache-2.0"}`,
-    keywords: [
-      translation.title,
-      categoryLabels[product.category] ?? "Developer Tool",
-      ...(product.keywords ?? []),
-      "dotsuite",
-      "developer tools",
-    ].join(", "),
-  };
+  const schemaReviews: RealReviewSchemaInput[] = reviewData.reviews.map((r) => ({
+    authorName: r.userId.name,
+    rating: r.rating,
+    comment: r.comment,
+    createdAt: r.createdAt,
+  }));
+
+  const softwareAppSchema = buildSoftwareApplicationSchema({
+    product,
+    locale,
+    version: productData.github?.version,
+    ogImageUrl,
+    ratingStats:
+      reviewData.numReviews > 0
+        ? { avgRating: reviewData.avgRating, numReviews: reviewData.numReviews }
+        : null,
+    reviews: schemaReviews,
+  });
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: LOCALIZED_HOME_LABEL[locale], url: `${SITE_URL}/${locale}` },
+    { name: LOCALIZED_PRODUCTS_LABEL[locale], url: `${SITE_URL}/${locale}/product` },
+    { name: translation.title, url: `${SITE_URL}/${locale}/product/${product.slug}` },
+  ]);
+
+  // Compute related products server-side for instant SSR internal linking
+  const relatedProducts = staticProducts
+    .filter((p) => p.category === product.category && p._id !== product._id)
+    .slice(0, 3);
 
   return (
     <>
-      {/* SoftwareApplication JSON-LD */}
-      <Script
-        id={`schema-product-${slug}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }}
-      />
+      <JsonLd data={[softwareAppSchema, breadcrumbSchema]} />
 
-      {/* Hand off to Client Component for interactive parts */}
+      {slug === "dotghostboard" && (
+        <nav className="mx-auto max-w-6xl px-6 pt-4 text-sm">
+          <Link className="underline" href={`/${locale}/product/dotghostboard-android`}>
+            {locale === "ar" ? "نسخة DotGhostBoard لأندرويد" : "DotGhostBoard for Android"}
+          </Link>
+        </nav>
+      )}
       <ProductClient
         initialData={productData}
+        initialReviews={reviewData.reviews}
+        initialAverageRating={reviewData.avgRating}
+        initialTotalReviews={reviewData.numReviews}
+        relatedProducts={relatedProducts}
         locale={locale}
         slug={slug}
       />

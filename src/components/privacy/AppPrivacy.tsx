@@ -75,7 +75,10 @@ export function appPrivacyMetadata(app: keyof typeof appCopy, locale: string, do
     title, description,
     alternates: {
       canonical: path,
-      languages: Object.fromEntries(privacyLanguages.map(other => [other, mobileDocumentPath(other, app, document)])),
+      languages: {
+        ...Object.fromEntries(privacyLanguages.map(other => [other, mobileDocumentPath(other, app, document)])),
+        "x-default": mobileDocumentPath("en", app, document),
+      },
     },
     openGraph: { type: "article", title, description, url: path, images: [] },
     twitter: { card: "summary", title, description, images: [] },

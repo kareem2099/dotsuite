@@ -7,6 +7,7 @@ import { appDocuments, mobileAppIds } from "./config/mobile-apps";
 // 1. Public pages that don't require login (exact match only — no wildcards)
 const publicPages = [
   "/",
+  "/search",
   "/login",
   "/register",
   "/forgot-password",
@@ -22,9 +23,12 @@ const publicPages = [
   "/banned",
 ];
 
-// Public page prefixes (allow sub-routes, e.g. /product/slug)
+// Public page prefixes (allow sub-routes, e.g. /product/slug, /tools/vscode-extensions)
 const publicPrefixes = [
   "/product",
+  "/tools",
+  "/compare",
+  "/blog",
 ];
 
 // 2. Protected pages that require authentication

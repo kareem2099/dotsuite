@@ -139,7 +139,7 @@ export default function DotShredzillaLanding({ locale }: { locale: string }) {
               alt=""
               width={720}
               height={1584}
-              unoptimized
+              sizes="(max-width: 768px) 45vw, 260px"
             />
           </div>
           <div className={`${styles.phoneFrame} ${styles.heroPhoneFront}`}>
@@ -148,8 +148,8 @@ export default function DotShredzillaLanding({ locale }: { locale: string }) {
               alt=""
               width={720}
               height={1584}
+              sizes="(max-width: 768px) 55vw, 300px"
               priority
-              unoptimized
             />
           </div>
         </div>
@@ -240,7 +240,7 @@ export default function DotShredzillaLanding({ locale }: { locale: string }) {
                   alt={`${app.name} · ${feature.title}`}
                   width={720}
                   height={1584}
-                  unoptimized
+                  sizes="(max-width: 768px) 90vw, 340px"
                 />
               </button>
               <figcaption className={styles.featureBody}>
@@ -379,7 +379,7 @@ export default function DotShredzillaLanding({ locale }: { locale: string }) {
               alt={`${app.name} · ${lightbox.title}`}
               width={720}
               height={1584}
-              unoptimized
+              sizes="(max-width: 768px) 95vw, 480px"
             />
             <h3>{lightbox.title}</h3>
             <p>{lightbox.description}</p>

@@ -24,7 +24,13 @@ export default function MobileCatalog({ locale }: { locale: string }) {
                 <span>{t.details}<ArrowUpRight size={15} aria-hidden /></span>
               </div>
               <div className={styles.catalogArt} aria-hidden="true">
-                <Image src={mobileAsset(appId, "home")} alt="" width={720} height={1490} unoptimized />
+                <Image
+                  src={mobileAsset(appId, "home")}
+                  alt=""
+                  width={720}
+                  height={1490}
+                  sizes="(max-width: 768px) 45vw, 220px"
+                />
               </div>
             </Link>
           );

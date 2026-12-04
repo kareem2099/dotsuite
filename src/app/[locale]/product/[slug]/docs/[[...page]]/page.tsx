@@ -7,9 +7,19 @@ import MarkdownRenderer from "@/components/MarkdownRenderer";
 import DocsSidebar from "@/components/docs/DocsSidebar";
 import DocsToc from "@/components/docs/DocsToc";
 import CopyPageButton from "@/components/docs/CopyPageButton";
+import JsonLd from "@/components/JsonLd";
 import { docsHref, getDocsPage } from "@/lib/productDocs";
-
-const BASE_URL = process.env.NEXTAUTH_URL || "https://dotsuite.dev";
+import {
+  SITE_URL,
+  TWITTER_HANDLE,
+  LOCALIZED_HOME_LABEL,
+  LOCALIZED_PRODUCTS_LABEL,
+  LOCALIZED_DOCS_LABEL,
+  normalizeLocale,
+  buildOgImageUrl,
+  buildTechArticleSchema,
+  buildBreadcrumbSchema,
+} from "@/lib/seo";
 
 type Params = Promise<{ locale: string; slug: string; page?: string[] }>;
 
@@ -24,26 +34,45 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!data) return {};
 
   const productTitle = data.product.translations.en.title;
-  const title = `${data.page.title} · ${productTitle} Docs | dotsuite`;
+  // Root layout template appends `| dotsuite` automatically
+  const title = `${data.page.title} · ${productTitle} Docs`;
+  const description = data.description || `${productTitle} documentation and guides`;
   // Docs are written in English: every locale points search engines at the English URL
-  const canonical = `${BASE_URL}${docsHref("en", slug, data.index, data.page.slug)}`;
+  const canonical = `${SITE_URL}${docsHref("en", slug, data.index, data.page.slug)}`;
+  const ogImage = buildOgImageUrl({
+    title: `${productTitle}: ${data.page.title}`,
+    subtitle: description,
+    category: "docs",
+    brand: "dotsuite.dev",
+    locale: "en",
+  });
 
   return {
     title,
-    description: data.description || `${productTitle} documentation`,
+    description,
     alternates: { canonical },
     openGraph: {
       type: "article",
-      title,
-      description: data.description,
+      title: `${title} | dotsuite`,
+      description,
       url: canonical,
       siteName: "dotsuite",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | dotsuite`,
+      description,
+      creator: TWITTER_HANDLE,
+      site: TWITTER_HANDLE,
+      images: [ogImage],
     },
   };
 }
 
 export default async function ProductDocsPage({ params }: { params: Params }) {
-  const { locale, slug, page } = await params;
+  const { locale: rawLocale, slug, page } = await params;
+  const locale = normalizeLocale(rawLocale);
   const pageSlug = pageSlugFrom(page);
   if (pageSlug === null) notFound();
 
@@ -55,9 +84,34 @@ export default async function ProductDocsPage({ params }: { params: Params }) {
 
   const { product, index } = data;
   const productTitle =
-    product.translations[locale as keyof typeof product.translations]?.title ?? product.translations.en.title;
+    product.translations[locale]?.title ?? product.translations.en.title;
   const docsBase = `/${locale}/product/${slug}/docs`;
   const href = (pageSlug: string) => docsHref(locale, slug, index, pageSlug);
+  const canonicalUrl = `${SITE_URL}${docsHref("en", slug, index, data.page.slug)}`;
+  const ogImage = buildOgImageUrl({
+    title: `${product.translations.en.title}: ${data.page.title}`,
+    subtitle: data.description || `${product.translations.en.title} documentation`,
+    category: "docs",
+    brand: "dotsuite.dev",
+    locale: "en",
+  });
+
+  const techArticleSchema = buildTechArticleSchema({
+    headline: `${data.page.title} — ${product.translations.en.title} Documentation`,
+    description: data.description || `${product.translations.en.title} documentation`,
+    url: canonicalUrl,
+    image: ogImage,
+    productName: product.translations.en.title,
+    version: index.version,
+  });
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: LOCALIZED_HOME_LABEL[locale], url: `${SITE_URL}/${locale}` },
+    { name: LOCALIZED_PRODUCTS_LABEL[locale], url: `${SITE_URL}/${locale}/product` },
+    { name: productTitle, url: `${SITE_URL}/${locale}/product/${slug}` },
+    { name: LOCALIZED_DOCS_LABEL[locale], url: `${SITE_URL}/${locale}/product/${slug}/docs` },
+    { name: data.page.title, url: canonicalUrl },
+  ]);
 
   const sections = index.sections.map((s) => ({
     title: s.title,
@@ -70,10 +124,11 @@ export default async function ProductDocsPage({ params }: { params: Params }) {
     href: e.id ? `${href(e.slug)}#${e.id}` : href(e.slug),
   }));
   // Copied Markdown keeps working outside the site: make doc links absolute
-  const copyMarkdown = data.markdown.replaceAll(`](${docsBase}`, `](${BASE_URL}${docsBase}`);
+  const copyMarkdown = data.markdown.replaceAll(`](${docsBase}`, `](${SITE_URL}${docsBase}`);
 
   return (
     <div className="min-h-screen">
+      <JsonLd data={[techArticleSchema, breadcrumbSchema]} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         {/* Breadcrumb */}
         <div className="flex flex-wrap items-center gap-1.5 mb-8 text-sm text-(--text-muted)">
@@ -107,8 +162,8 @@ export default async function ProductDocsPage({ params }: { params: Params }) {
             />
           </aside>
 
-          {/* Center: page */}
-          <main className="min-w-0">
+          {/* Center: page (use div instead of nested <main> — layout.tsx already renders <main>) */}
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <p className="text-sm text-(--text-muted)">
                 {data.section.title} <span className="mx-1">›</span>
@@ -171,7 +226,7 @@ export default async function ProductDocsPage({ params }: { params: Params }) {
                 </Link>
               )}
             </div>
-          </main>
+          </div>
 
           {/* Right: on this page */}
           <aside className="hidden xl:block xl:sticky xl:top-24 xl:self-start xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto">
