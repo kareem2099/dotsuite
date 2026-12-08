@@ -11,6 +11,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.8.0] — 2026-12-08 — "Android Ecosystem, Technical SEO/GEO, DotShare OAuth & 5-Locale Polish"
+
+### Added
+- **Android Product & Legal Ecosystem (`DotShredzilla`, `DotReminder`, `DotGlide`, `DotGhostBoard Android`)**:
+  - Dedicated 5-language (`en`, `ar`, `de`, `fr`, `ru`) mobile product landing pages, privacy policies, terms of use, and account/data deletion portals.
+  - Full **DotShredzilla v1.9.0** coverage across landing copy, comparisons (`dotshredzilla-vs-hevy`), Privacy Policy, and Terms of Use (Smart Deload, readiness check-ins, My Supplements planner, stock alerts, and health/dosing disclaimers).
+  - Authenticated server gateway for **DotReminder AI** backed by Firebase token verification (Node 24 runtime).
+- **Technical SEO, GEO & Content Hubs**:
+  - Comprehensive structured data (JSON-LD), SSR product catalog, comparison hubs (`/{locale}/compare`), `llms.txt` / `llms-full.txt`, and root IndexNow verification (`/<key>.txt`).
+  - Short-URL redirects for legacy/compact links (`/shredzilla`, `/dotshredzilla`, etc.) and clean `404` handling for unknown routes (no `/login` soft-404 redirects).
+- **DotShare Platform & OAuth Integrations**:
+  - Hosted LinkedIn and X OAuth connect flows on `dotsuite.dev`, server-only X tokens, X budget tracking in the dashboard, 7-platform support (including Mastodon), and a dedicated 5-language `/dotshare/privacy` policy.
+- **Transactional Email Pipeline (Resend)**:
+  - Secure, localized transactional emails via Resend with delivery and suppression event logging, full account deletion flow, and Disconnect support.
+- **Documentation & Community**:
+  - Enabled **DotFetch** documentation pages, added Bluesky & Mastodon social links, upgraded the Homepage Featured Products showcase (6 cross-category flagships), and reached **740/740 100% translation key parity** across `en`, `ar`, `de`, `fr`, and `ru`.
+
+### Changed
+- Upgraded **Next.js** to `16.4.6`.
+- Tightened production Content Security Policy (CSP) headers (removing unnecessary `'unsafe-eval'` in production).
+- Updated `/about`, `/privacy`, `/terms`, Footer links, and copyright dates to `2026` across all 5 locales.
+
+### Fixed
+- XML-escaped ampersands in sitemap image URLs and served IndexNow key at root per protocol spec.
+- Fixed Arabic Hero headline split, Dev.to SVG icon, `/contact` FAQ anchor, empty `nextjs` tag filter, and missing shared privacy modules (`PrivacyArticle`).
+
+---
+
 ## [1.7.0] — 2026-10-29 — "Support Tools, Device Management & Safer Accounts"
 
 ### Added
