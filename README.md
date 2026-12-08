@@ -4,8 +4,8 @@
 
 **The Unified Developer Ecosystem & Digital Distribution Hub**
 
-[![Version](https://img.shields.io/badge/version-v1.6.0-10b981?style=flat-square&labelColor=1e293b)](https://github.com/kareem2099/dotsuite)
-[![Next.js](https://img.shields.io/badge/Next.js-16.2_(Turbopack)-black?style=flat-square&logo=next.js&labelColor=111111)](https://nextjs.org/)
+[![Version](https://img.shields.io/badge/version-v1.8.0-10b981?style=flat-square&labelColor=1e293b)](https://github.com/kareem2099/dotsuite/releases/tag/v1.8.0)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6_(Turbopack)-black?style=flat-square&logo=next.js&labelColor=111111)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2-06b6d4?style=flat-square&logo=react&labelColor=1e293b)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?style=flat-square&logo=typescript&labelColor=1e293b)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4.2-38bdf8?style=flat-square&logo=tailwindcss&labelColor=1e293b)](https://tailwindcss.com/)
@@ -54,6 +54,11 @@ DotSuite powers an interconnected family of developer productivity tools across 
 | 🔒 **DotScramble** | Linux Desktop (Python) | Robust image privacy, EXIF metadata scrubber, and visual obfuscation tool | [![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat-square&logo=github)](https://github.com/kareem2099/DotScramble) [![OpenDesktop](https://img.shields.io/badge/OpenDesktop-Pling-0284c7?style=flat-square)](https://www.opendesktop.org/p/2362477/) | Pro ($5) |
 | 🛡️ **DotAegis** | Cloud AI Service | AI-powered credential leak prevention, entropy analysis & real-time secret scanner | [![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat-square&logo=github)](https://github.com/kareem2099/DotAegis) [![Live Service](https://img.shields.io/badge/Cloud-aegis.dotsuite.dev-emerald?style=flat-square)](https://aegis.dotsuite.dev/) | Cloud / Free |
 | 👻 **DotGhostBoard** | Linux Desktop (Python) | Cryptographic, zero-telemetry Linux clipboard manager (v2.1.0 Leviathan) | [![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat-square&logo=github)](https://github.com/kareem2099/DotGhostBoard) [![OpenDesktop](https://img.shields.io/badge/OpenDesktop-Pling-0284c7?style=flat-square)](https://www.opendesktop.org/p/2353623/) | Open-Source |
+| 🌀 **DotMorph** | Linux Desktop (Python) | Radial-menu file converter for images, audio, video & documents | [![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat-square&logo=github)](https://github.com/kareem2099/DotMorph) [![DotSuite](https://img.shields.io/badge/DotSuite-Page-10b981?style=flat-square)](https://dotsuite.dev/en/product/dotmorph) | Open-Source |
+| 🦖 **DotShredzilla** | Android (Kotlin / Compose) | Workout tracker with Smart Deload, My Supplements, Muscle Heatmap & 5 languages (`v1.9.0`) | [![GitHub](https://img.shields.io/badge/GitHub-Repo-181717?style=flat-square&logo=github)](https://github.com/kareem2099/Shredzilla) [![Google Play](https://img.shields.io/badge/Google_Play-Store-01875f?style=flat-square)](https://play.google.com/store/apps/details?id=com.FreeRave.shredzilla) | Free + Lifetime Pro |
+| ⏰ **DotReminder** | Android (Kotlin / Compose) | Smart reminder & AI-assisted task scheduler with authenticated server gateway | [![DotSuite](https://img.shields.io/badge/DotSuite-Page-10b981?style=flat-square)](https://dotsuite.dev/en/product/dotreminder) | Free |
+| ✨ **DotGlide** | Android (Kotlin / Compose) | Fast, minimal mobile utility & gesture companion | [![DotSuite](https://img.shields.io/badge/DotSuite-Page-10b981?style=flat-square)](https://dotsuite.dev/en/product/dotglide) | Free |
+| 👻 **DotGhostBoard Android** | Android (Kotlin / Compose) | Privacy-first clipboard & note vault for Android | [![DotSuite](https://img.shields.io/badge/DotSuite-Page-10b981?style=flat-square)](https://dotsuite.dev/en/product/dotghostboard-android) | Free |
 
 ---
 
@@ -97,7 +102,7 @@ DotSuite powers an interconnected family of developer productivity tools across 
 
 ### 🔐 Security, Authentication & Accounts
 - Multi-provider authentication via **NextAuth.js v4** (Google OAuth, GitHub OAuth, Credentials).
-- Email verification and password reset workflows powered by **Nodemailer**.
+- **Email & Account Lifecycle**: Localized transactional emails powered by **Resend** with delivery/suppression logging, full account deletion, and Disconnect support.
 - Atomic MongoDB rate limiting on sensitive API endpoints.
 - User management dashboard with API key generation, active session revocation, and review history.
 
@@ -274,7 +279,8 @@ dotsuite/
 │   │   ├── ThemeToggle.tsx
 │   │   └── Toast.tsx
 │   ├── config/
-│   │   └── products.ts        # Single source of truth for all 10 products
+│   │   ├── comparisons.ts     # Structured product comparison pages (/{locale}/compare)
+│   │   └── products.ts        # Single source of truth for the DotSuite catalog
 │   ├── lib/                   # Utility helpers, database connection & productData layer
 │   ├── models/                # Mongoose models (User, Review, Key, Order)
 │   └── types/                 # Shared TypeScript interfaces & declarations
@@ -287,6 +293,8 @@ dotsuite/
 
 Detailed release notes and historical upgrades are maintained in [**CHANGELOG.md**](./CHANGELOG.md).
 
+- **v1.8.0 (2026-12-08)** — Android Ecosystem, Technical SEO/GEO, DotShare OAuth & 5-Locale Polish: 5-language Android product & legal hubs (`DotShredzilla v1.9.0`, `DotReminder`, `DotGlide`, `DotGhostBoard Android`), DotReminder AI authenticated gateway, DotShare 7-platform LinkedIn/X OAuth & budget dashboard, Resend localized email pipeline, IndexNow & `llms.txt`, Next.js 16.4.6, tighter CSP, real 404s, and 740/740 5-locale parity.
+- **v1.7.0 (2026-10-29)** — Support Tools, Device Management & Safer Accounts: Staff customer/refund portal, DotScramble device management, DotMorph 2.0.0 catalog integration, Apache-2.0 license adoption, and awaited `after()` email delivery.
 - **v1.6.0 (2026-10-02)** — Desktop Ecosystem Expansion: Integrated DotGhostBoard v2.1.0 (Leviathan), OpenDesktop/Pling deep-links for DotGhostBoard and DotScramble, DotAegis cloud AI service launch integration (`aegis.dotsuite.dev`), full codebase ESLint remediation (51+ files), and major dependency modernization (`npm outdated`).
 - **v1.5.0 (2026-09-26)** — Advanced SEO Engine, dynamic multi-language sitemap (`/sitemap.xml`), Edge OpenGraph generator (`/api/og`), JSON-LD schemas, AI scraper protection, and decoupled SSR architecture.
 - **v1.4.0 (2026-09-24)** — DotAegis AI Security & live secret detection playground on `/dashboard/dotaegis`.
