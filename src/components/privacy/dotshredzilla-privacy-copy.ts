@@ -6,13 +6,13 @@ export const dotShredzillaPolicyCopy = {
   "en": {
     "title": "DotShredzilla: privacy & account deletion",
     "intro": "DotShredzilla is a DotSuite workout tracker for Android. This section explains what the app stores, why, and how to delete your account and all associated data.",
-    "updated": "Last updated: December 2, 2026",
+    "updated": "Last updated: December 8, 2026",
     "request": "Delete account and data",
     "policy": "Read the DotShredzilla policy",
     "sections": [
       [
         "Account and training data",
-        "We use Firebase Authentication for sign-in with email and password or Google. It processes your user ID, email address, display name and authentication information. Firestore stores your profile (gender, age, height and weight from onboarding), your settings (units, default and per-exercise rest times, theme, reminders, weekly goal, deload weeks and measurement schedule), your exercise library and workout lists, every set you log (exercise, reps, weight or plates, side, set type, drop and rest-pause rounds, tempo, notes and time), finished workouts, personal records and body measurements. If you send feedback through Help & feedback in the app, Firestore also stores your category, message, user ID, account email (if present) and basic diagnostics (app version, device model, Android version and language) so we can diagnose issues and respond. We use this data only to run and support the app: show your history, progress charts, suggestions, records and insights, and sync them across your devices."
+        "We use Firebase Authentication for sign-in with email and password or Google. It processes your user ID, email address, display name and authentication information. Firestore stores your profile (gender, age, height and weight from onboarding), your settings (units, default and per-exercise rest times, theme, reminders, weekly goal, deload periods, readiness check-ins and measurement schedule), your exercise library and workout lists, every set you log (exercise, reps, weight or plates, side, set type, drop and rest-pause rounds, tempo, notes and time), finished workouts, personal records, body measurements and your supplement planner (supplements, reminder schedules, optional pack stock and daily dose logs). If you send feedback through Help & feedback in the app, Firestore also stores your category, message, user ID, account email (if present) and basic diagnostics (app version, device model, Android version and language) so we can diagnose issues and respond. We use this data only to run and support the app: show your history, progress charts, suggestions, records and insights, and sync them across your devices."
       ],
       [
         "Health and fitness information",
@@ -40,13 +40,13 @@ export const dotShredzillaPolicyCopy = {
   "ar": {
     "title": "DotShredzilla: الخصوصية وحذف الحساب",
     "intro": "DotShredzilla تطبيق من DotSuite لتسجيل التمارين على أندرويد. يوضح هذا القسم البيانات التي يحفظها التطبيق وسبب حفظها وطريقة حذف حسابك وكل البيانات المرتبطة به.",
-    "updated": "آخر تحديث: ٢ ديسمبر ٢٠٢٦",
+    "updated": "آخر تحديث: ٨ ديسمبر ٢٠٢٦",
     "request": "حذف الحساب والبيانات",
     "policy": "قراءة سياسة DotShredzilla",
     "sections": [
       [
         "بيانات الحساب والتمرين",
-        "نستخدم Firebase Authentication لتسجيل الدخول بالبريد الإلكتروني وكلمة المرور أو بحساب Google، وهو يعالج معرّف المستخدم والبريد الإلكتروني والاسم المعروض ومعلومات المصادقة. ويحفظ Firestore ملفك الشخصي (الجنس والعمر والطول والوزن من خطوات البداية)، وإعداداتك (الوحدات ووقت الراحة الافتراضي والمخصص لكل تمرين والمظهر والتذكيرات والهدف الأسبوعي وأسابيع الـ deload وموعد القياسات)، ومكتبة التمارين وقوائم التمرين، وكل مجموعة تسجلها (التمرين والعدات والوزن أو البلاطات والجانب ونوع المجموعة وجولات الـ Drop والـ Rest-Pause والتمبو والملاحظات والوقت)، والتمارين المكتملة والأرقام القياسية وقياسات الجسم. وإذا أرسلت ملاحظة عبر صفحة المساعدة والملاحظات داخل التطبيق، يحفظ Firestore أيضًا نوع الرسالة ونصها ومعرّف المستخدم وبريد الحساب (إن وُجد) وبيانات تشخيص أساسية (إصدار التطبيق وطراز الجهاز وإصدار أندرويد واللغة) لمساعدتنا في حل المشكلات والرد عليك. نستخدم هذه البيانات فقط لتشغيل التطبيق ودعمه: عرض السجل ورسوم التقدّم والاقتراحات والأرقام القياسية والتحليلات، ومزامنتها بين أجهزتك."
+        "نستخدم Firebase Authentication لتسجيل الدخول بالبريد الإلكتروني وكلمة المرور أو بحساب Google، وهو يعالج معرّف المستخدم والبريد الإلكتروني والاسم المعروض ومعلومات المصادقة. ويحفظ Firestore ملفك الشخصي (الجنس والعمر والطول والوزن من خطوات البداية)، وإعداداتك (الوحدات ووقت الراحة الافتراضي والمخصص لكل تمرين والمظهر والتذكيرات والهدف الأسبوعي وفترات الـ deload وتقييم الجاهزية وموعد القياسات)، ومكتبة التمارين وقوائم التمرين، وكل مجموعة تسجلها (التمرين والعدات والوزن أو البلاطات والجانب ونوع المجموعة وجولات الـ Drop والـ Rest-Pause والتمبو والملاحظات والوقت)، والتمارين المكتملة والأرقام القياسية وقياسات الجسم وخطط مكمّلاتي (المكمّلات ومواعيد التذكير والرصيد الاختياري وسجل الجرعات اليومية). وإذا أرسلت ملاحظة عبر صفحة المساعدة والملاحظات داخل التطبيق، يحفظ Firestore أيضًا نوع الرسالة ونصها ومعرّف المستخدم وبريد الحساب (إن وُجد) وبيانات تشخيص أساسية (إصدار التطبيق وطراز الجهاز وإصدار أندرويد واللغة) لمساعدتنا في حل المشكلات والرد عليك. نستخدم هذه البيانات فقط لتشغيل التطبيق ودعمه: عرض السجل ورسوم التقدّم والاقتراحات والأرقام القياسية والتحليلات، ومزامنتها بين أجهزتك."
       ],
       [
         "معلومات الصحة واللياقة",
@@ -74,13 +74,13 @@ export const dotShredzillaPolicyCopy = {
   "de": {
     "title": "DotShredzilla: Datenschutz und Kontolöschung",
     "intro": "DotShredzilla ist ein Trainingstracker von DotSuite für Android. Dieser Abschnitt erklärt, welche Daten die App speichert, warum, und wie Sie Ihr Konto und alle zugehörigen Daten löschen.",
-    "updated": "Zuletzt aktualisiert: 2. Dezember 2026",
+    "updated": "Zuletzt aktualisiert: 8. Dezember 2026",
     "request": "Konto und Daten löschen",
     "policy": "Datenschutzhinweise zu DotShredzilla lesen",
     "sections": [
       [
         "Konto- und Trainingsdaten",
-        "Wir verwenden Firebase Authentication für die Anmeldung mit E-Mail und Passwort oder mit Google. Dabei werden Ihre Nutzer-ID, E-Mail-Adresse, Ihr Anzeigename und Authentifizierungsinformationen verarbeitet. Firestore speichert Ihr Profil (Geschlecht, Alter, Größe und Gewicht aus der Einrichtung), Ihre Einstellungen (Einheiten, Standard- und übungsspezifische Pausenzeiten, Design, Erinnerungen, Wochenziel, Deload-Wochen und Messrhythmus), Ihre Übungsbibliothek und Trainingslisten, jeden erfassten Satz (Übung, Wiederholungen, Gewicht oder Platten, Seite, Satzart, Drop- und Rest-Pause-Runden, Tempo, Notizen und Zeit), abgeschlossene Trainings, persönliche Rekorde und Körpermaße. Wenn Sie in der App unter Hilfe & Feedback eine Nachricht senden, speichert Firestore außerdem Kategorie, Nachricht, Nutzer-ID, Konto-E-Mail (falls vorhanden) und grundlegende Diagnosedaten (App-Version, Gerätemodell, Android-Version und Sprache), damit wir Probleme untersuchen und antworten können. Wir nutzen diese Daten nur, um die App zu betreiben und zu unterstützen: Verlauf, Fortschrittsdiagramme, Vorschläge, Rekorde und Auswertungen anzuzeigen und sie zwischen Ihren Geräten zu synchronisieren."
+        "Wir verwenden Firebase Authentication für die Anmeldung mit E-Mail und Passwort oder mit Google. Dabei werden Ihre Nutzer-ID, E-Mail-Adresse, Ihr Anzeigename und Authentifizierungsinformationen verarbeitet. Firestore speichert Ihr Profil (Geschlecht, Alter, Größe und Gewicht aus der Einrichtung), Ihre Einstellungen (Einheiten, Standard- und übungsspezifische Pausenzeiten, Design, Erinnerungen, Wochenziel, Deload-Zeiträume, Tagesbereitschaft und Messrhythmus), Ihre Übungsbibliothek und Trainingslisten, jeden erfassten Satz (Übung, Wiederholungen, Gewicht oder Platten, Seite, Satzart, Drop- und Rest-Pause-Runden, Tempo, Notizen und Zeit), abgeschlossene Trainings, persönliche Rekorde, Körpermaße sowie Ihren Supplement-Planer (Supplements, Erinnerungszeiten, optionaler Vorrat und Einnahmeprotokoll). Wenn Sie in der App unter Hilfe & Feedback eine Nachricht senden, speichert Firestore außerdem Kategorie, Nachricht, Nutzer-ID, Konto-E-Mail (falls vorhanden) und grundlegende Diagnosedaten (App-Version, Gerätemodell, Android-Version und Sprache), damit wir Probleme untersuchen und antworten können. Wir nutzen diese Daten nur, um die App zu betreiben und zu unterstützen: Verlauf, Fortschrittsdiagramme, Vorschläge, Rekorde und Auswertungen anzuzeigen und sie zwischen Ihren Geräten zu synchronisieren."
       ],
       [
         "Gesundheits- und Fitnessdaten",
@@ -108,13 +108,13 @@ export const dotShredzillaPolicyCopy = {
   "fr": {
     "title": "DotShredzilla : confidentialité et suppression du compte",
     "intro": "DotShredzilla est une application de suivi d'entraînement de DotSuite pour Android. Cette section explique quelles données l'application conserve, pourquoi, et comment supprimer votre compte et toutes les données associées.",
-    "updated": "Dernière mise à jour : 2 décembre 2026",
+    "updated": "Dernière mise à jour : 8 décembre 2026",
     "request": "Supprimer le compte et les données",
     "policy": "Lire la politique de DotShredzilla",
     "sections": [
       [
         "Données de compte et d'entraînement",
-        "Nous utilisons Firebase Authentication pour la connexion par e-mail et mot de passe ou avec Google. Ce service traite votre identifiant utilisateur, votre adresse e-mail, votre nom affiché et vos informations d'authentification. Firestore conserve votre profil (genre, âge, taille et poids saisis lors de la configuration), vos réglages (unités, temps de repos par défaut et par exercice, thème, rappels, objectif hebdomadaire, semaines de décharge et rythme des mesures), votre bibliothèque d'exercices et vos listes d'entraînement, chaque série enregistrée (exercice, répétitions, poids ou plaques, côté, type de série, tours de drop set et de rest-pause, tempo, notes et heure), les séances terminées, vos records personnels et vos mensurations. Si vous envoyez un message depuis Aide et commentaires dans l'application, Firestore enregistre également la catégorie, le message, votre identifiant utilisateur, l'e-mail du compte (le cas échéant) et des informations de diagnostic de base (version de l'application, modèle d'appareil, version d'Android et langue) afin que nous puissions traiter votre demande et vous répondre. Nous utilisons ces données uniquement pour faire fonctionner et assister l'application : afficher l'historique, les graphiques de progression, les suggestions, les records et les analyses, et les synchroniser entre vos appareils."
+        "Nous utilisons Firebase Authentication pour la connexion par e-mail et mot de passe ou avec Google. Ce service traite votre identifiant utilisateur, votre adresse e-mail, votre nom affiché et vos informations d'authentification. Firestore conserve votre profil (genre, âge, taille et poids saisis lors de la configuration), vos réglages (unités, temps de repos par défaut et par exercice, thème, rappels, objectif hebdomadaire, périodes de décharge, niveau de forme du jour et rythme des mesures), votre bibliothèque d'exercices et vos listes d'entraînement, chaque série enregistrée (exercice, répétitions, poids ou plaques, côté, type de série, tours de drop set et de rest-pause, tempo, notes et heure), les séances terminées, vos records personnels, vos mensurations et votre suivi de compléments (compléments, horaires de rappel, stock facultatif et prises quotidiennes). Si vous envoyez un message depuis Aide et commentaires dans l'application, Firestore enregistre également la catégorie, le message, votre identifiant utilisateur, l'e-mail du compte (le cas échéant) et des informations de diagnostic de base (version de l'application, modèle d'appareil, version d'Android et langue) afin que nous puissions traiter votre demande et vous répondre. Nous utilisons ces données uniquement pour faire fonctionner et assister l'application : afficher l'historique, les graphiques de progression, les suggestions, les records et les analyses, et les synchroniser entre vos appareils."
       ],
       [
         "Informations de santé et de forme physique",
@@ -142,13 +142,13 @@ export const dotShredzillaPolicyCopy = {
   "ru": {
     "title": "DotShredzilla: конфиденциальность и удаление аккаунта",
     "intro": "DotShredzilla — трекер тренировок от DotSuite для Android. В этом разделе объясняется, какие данные хранит приложение, зачем, и как удалить аккаунт и все связанные с ним данные.",
-    "updated": "Последнее обновление: 2 декабря 2026 г.",
+    "updated": "Последнее обновление: 8 декабря 2026 г.",
     "request": "Удалить аккаунт и данные",
     "policy": "Прочитать политику DotShredzilla",
     "sections": [
       [
         "Данные аккаунта и тренировок",
-        "Мы используем Firebase Authentication для входа по электронной почте и паролю или через Google. Сервис обрабатывает ваш идентификатор пользователя, адрес электронной почты, отображаемое имя и данные аутентификации. Firestore хранит ваш профиль (пол, возраст, рост и вес, указанные при настройке), настройки (единицы, общее и индивидуальное время отдыха для упражнений, тема, напоминания, недельная цель, разгрузочные недели и график замеров), библиотеку упражнений и списки тренировок, каждый записанный подход (упражнение, повторения, вес или количество плиток, сторона, тип подхода, раунды дроп-сетов и rest-pause, темп, заметки и время), завершённые тренировки, личные рекорды и замеры тела. Если вы отправляете отзыв через раздел «Помощь и отзывы» в приложении, Firestore также сохраняет категорию, текст сообщения, идентификатор пользователя, почту аккаунта (при наличии) и базовые диагностические сведения (версия приложения, модель устройства, версия Android и язык), чтобы мы могли разобраться в проблеме и ответить вам. Мы используем эти данные только для работы и поддержки приложения: чтобы показывать историю, графики прогресса, подсказки, рекорды и выводы и синхронизировать их между вашими устройствами."
+        "Мы используем Firebase Authentication для входа по электронной почте и паролю или через Google. Сервис обрабатывает ваш идентификатор пользователя, адрес электронной почты, отображаемое имя и данные аутентификации. Firestore хранит ваш профиль (пол, возраст, рост и вес, указанные при настройке), настройки (единицы, общее и индивидуальное время отдыха для упражнений, тема, напоминания, недельная цель, периоды разгрузки (deload), самочувствие за день и график замеров), библиотеку упражнений и списки тренировок, каждый записанный подход (упражнение, повторения, вес или количество плиток, сторона, тип подхода, раунды дроп-сетов и rest-pause, темп, заметки и время), завершённые тренировки, личные рекорды, замеры тела и планировщик добавок (добавки, расписание напоминаний, остаток в упаковке и дневник приёма). Если вы отправляете отзыв через раздел «Помощь и отзывы» в приложении, Firestore также сохраняет категорию, текст сообщения, идентификатор пользователя, почту аккаунта (при наличии) и базовые диагностические сведения (версия приложения, модель устройства, версия Android и язык), чтобы мы могли разобраться в проблеме и ответить вам. Мы используем эти данные только для работы и поддержки приложения: чтобы показывать историю, графики прогресса, подсказки, рекорды и выводы и синхронизировать их между вашими устройствами."
       ],
       [
         "Информация о здоровье и физической форме",
@@ -186,7 +186,7 @@ export const dotShredzillaDeletionCopy = {
       "Your profile and settings, including gender, age, height, weight, units, goals and reminders.",
       "Your exercise library, workout lists and programs.",
       "Every logged set, finished workout and personal record.",
-      "Your body measurements and body-weight entries.",
+      "Your body measurements, body-weight entries and supplement planner data (schedules, stock and dose logs).",
       "Any in-app feedback submissions linked to your account in Firestore (copies already emailed to support are deleted on request).",
       "Your Pro time from rewarded ads, Supporter badge and accent theme (Pro for life stays with your Google Play account)."
     ],
@@ -216,7 +216,7 @@ export const dotShredzillaDeletionCopy = {
       "ملفك الشخصي وإعداداتك، بما في ذلك الجنس والعمر والطول والوزن والوحدات والأهداف والتذكيرات.",
       "مكتبة التمارين وقوائم التمرين والبرامج.",
       "كل مجموعة مسجلة وكل تمرين مكتمل وكل رقم قياسي.",
-      "قياسات الجسم وسجلات وزن الجسم.",
+      "قياسات الجسم وسجلات وزن الجسم وبيانات مكمّلاتي (المواعيد والرصيد وسجل الجرعات).",
       "أي ملاحظات أرسلتها من داخل التطبيق ومرتبطة بحسابك في Firestore (أما النسخ التي أُرسلت بالفعل إلى بريد الدعم فتُحذف عند الطلب).",
       "وقت Pro المكتسب من الإعلانات بمكافأة وشارة Supporter واللون المميز (أما Pro مدى الحياة فيبقى مع حساب Google Play)."
     ],
@@ -246,7 +246,7 @@ export const dotShredzillaDeletionCopy = {
       "Ihr Profil und Ihre Einstellungen, einschließlich Geschlecht, Alter, Größe, Gewicht, Einheiten, Ziele und Erinnerungen.",
       "Ihre Übungsbibliothek, Trainingslisten und Programme.",
       "Jeder erfasste Satz, jedes abgeschlossene Training und jeder persönliche Rekord.",
-      "Ihre Körpermaße und Einträge zum Körpergewicht.",
+      "Ihre Körpermaße, Gewichtseinträge und Daten Ihres Supplement-Planers (Zeitpläne, Vorrat und Einnahmen).",
       "Alle mit Ihrem Konto verknüpften In-App-Feedback-Nachrichten in Firestore (bereits per E-Mail an den Support zugestellte Kopien werden auf Anfrage gelöscht).",
       "Ihre Pro-Zeit aus Werbung mit Belohnung, das Supporter-Abzeichen und die Akzentfarbe (Pro auf Lebenszeit bleibt bei Ihrem Google-Play-Konto)."
     ],
@@ -276,7 +276,7 @@ export const dotShredzillaDeletionCopy = {
       "Votre profil et vos réglages, y compris le genre, l'âge, la taille, le poids, les unités, les objectifs et les rappels.",
       "Votre bibliothèque d'exercices, vos listes d'entraînement et vos programmes.",
       "Chaque série enregistrée, séance terminée et record personnel.",
-      "Vos mensurations et vos relevés de poids.",
+      "Vos mensurations, relevés de poids et données de suivi des compléments (planning, stock et prises).",
       "Les messages de retour envoyés dans l'application et liés à votre compte dans Firestore (les copies déjà transmises par e-mail à l'assistance sont supprimées sur demande).",
       "Votre temps Pro obtenu par publicité, le badge Supporter et la couleur d'accent (Pro à vie reste lié à votre compte Google Play)."
     ],
@@ -306,7 +306,7 @@ export const dotShredzillaDeletionCopy = {
       "Профиль и настройки, включая пол, возраст, рост, вес, единицы, цели и напоминания.",
       "Библиотека упражнений, списки тренировок и программы.",
       "Все записанные подходы, завершённые тренировки и личные рекорды.",
-      "Замеры тела и записи веса.",
+      "Замеры тела, записи веса и данные планировщика добавок (расписание, остатки и журнал приёма).",
       "Отзывы, отправленные из приложения и связанные с вашим аккаунтом в Firestore (копии, уже пересланные на почту поддержки, удаляются по запросу).",
       "Время Pro, полученное за рекламу, значок Supporter и акцентный цвет (Pro навсегда остаётся привязанным к аккаунту Google Play)."
     ],

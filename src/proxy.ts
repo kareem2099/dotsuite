@@ -34,6 +34,8 @@ const publicPrefixes = [
 // 2. Protected pages that require authentication
 const protectedPages = [
   "/dashboard",
+  "/oauth",
+  "/admin",
 ];
 
 // 3. Internationalization proxy (formerly middleware)
@@ -134,8 +136,8 @@ export default function proxy(req: NextRequest) {
     return intlMiddleware(req);
   }
 
-  // 4. Default: treat unknown routes as protected (secure by default)
-  return handleAuth(req);
+  // 4. Default: let Next.js serve the localized 404 page instead of redirecting unknown URLs to /login (prevents SEO soft-404s)
+  return intlMiddleware(req);
 }
 
 export const config = {

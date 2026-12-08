@@ -43,7 +43,7 @@ export default function LanguageSwitcher() {
       value={locale}
       onChange={onSelectChange}
       disabled={isPending}
-      className="bg-(--card-bg) border border-(--card-border) text-(--text-muted) text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-(--primary) transition-colors cursor-pointer"
+      className="bg-(--card-bg) border border-(--card-border) text-(--text-muted) text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-(--primary) transition-colors cursor-pointer whitespace-nowrap shrink-0"
     >
       {languages.map((lang) => (
         <option key={lang.code} value={lang.code}>

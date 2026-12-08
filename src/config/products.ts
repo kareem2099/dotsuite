@@ -34,7 +34,7 @@ export const products: IProduct[] = [
     order: 1,
     translations: {
       en: { title: "CodeTune", description: "Fine-tune your VS Code experience" },
-      ar: { title: "CodeTune", description: "خصص تجربة VS Code بتاعتك" },
+      ar: { title: "CodeTune", description: "خصّص تجربة VS Code الخاصة بك" },
       fr: { title: "CodeTune", description: "Personnalisez votre expérience VS Code" },
       ru: { title: "CodeTune", description: "Настройте VS Code под себя" },
       de: { title: "CodeTune", description: "Passen Sie VS Code an" },

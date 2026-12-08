@@ -340,7 +340,7 @@ export default function DotShredzillaLanding({ locale }: { locale: string }) {
                   <Icon size={19} aria-hidden />
                   <span>
                     {label}
-                    <small dir="ltr">{SUPPORT_EMAIL}</small>
+                    <small dir="ltr">{" · "}{SUPPORT_EMAIL}</small>
                   </span>
                   <ArrowUpRight size={16} aria-hidden />
                 </a>

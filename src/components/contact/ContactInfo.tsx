@@ -57,7 +57,7 @@ export default function ContactInfo() {
         <h3 className="text-xl font-semibold mb-4">{t("faq")}</h3>
         <p className="text-(--text-muted) mb-4">{t("faqDesc")}</p>
         <Link
-          href={`/${locale}/faq`}
+          href={`/${locale}/#faq`}
           className="inline-flex items-center gap-2 text-[#10b981] hover:underline"
         >
           {t("viewFaq")}

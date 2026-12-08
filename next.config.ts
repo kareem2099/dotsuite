@@ -24,6 +24,30 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/:locale(en|ar|fr|de|ru)/dotshredzilla",
+        destination: "/:locale/product/dotshredzilla",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|ar|fr|de|ru)/dotglide",
+        destination: "/:locale/product/dotglide",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|ar|fr|de|ru)/dotreminder",
+        destination: "/:locale/product/dotreminder",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|ar|fr|de|ru)/dotghostboard",
+        destination: "/:locale/product/dotghostboard-android",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
@@ -82,7 +106,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' https: data: blob:",
               "font-src 'self'",
-              `connect-src 'self' http://127.0.0.1:* http://localhost:* ${isDev ? "ws: wss:" : ""}`,
+              `connect-src 'self' https://vitals.vercel-insights.com${isDev ? " http://127.0.0.1:* http://localhost:* ws: wss:" : ""}`,
               "frame-ancestors 'none'",
               "base-uri 'self'",
               "form-action 'self'",

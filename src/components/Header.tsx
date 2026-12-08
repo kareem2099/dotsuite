@@ -19,10 +19,11 @@ export default function Header() {
   const locale = params.locale as string || "en";
   const tNav = useTranslations("Navigation");
 
+  const blogLabel = locale === "ar" ? "المدونة" : locale === "ru" ? "Блог" : "Blog";
   const navLinks = [
     { href: `/${locale}`, label: tNav("home") },
     { href: `/${locale}/product`, label: tNav("product") },
-    { href: `/${locale}/blog`, label: locale === "ar" ? "المدونة" : "Blog" },
+    { href: `/${locale}/blog`, label: blogLabel },
     { href: `/${locale}/about`, label: tNav("about") },
     { href: `/${locale}/contact`, label: tNav("contact") },
   ];
@@ -84,7 +85,7 @@ export default function Header() {
               <>
                 <Link
                   href={`/${locale}/dashboard`}
-                  className="text-sm font-semibold text-(--primary) bg-(--primary)/10 border border-(--primary)/20 px-4 py-2 rounded-lg hover:bg-(--primary) hover:text-(--background) transition-all duration-300"
+                  className="text-sm font-semibold text-(--primary) bg-(--primary)/10 border border-(--primary)/20 px-4 py-2 rounded-lg hover:bg-(--primary) hover:text-(--background) transition-all duration-300 whitespace-nowrap shrink-0"
                 >
                   {tNav("dashboard") || "Dashboard"}
                 </Link>
@@ -94,13 +95,13 @@ export default function Header() {
               <>
                 <Link
                   href={`/${locale}/login`}
-                  className="px-4 py-2 text-sm text-(--text-muted) hover:text-(--primary) transition-colors duration-200"
+                  className="px-3 py-2 text-sm text-(--text-muted) hover:text-(--primary) transition-colors duration-200 whitespace-nowrap shrink-0"
                 >
                   {tNav("login")}
                 </Link>
                 <Link
                   href={`/${locale}/register`}
-                  className="px-4 py-2 text-sm bg-(--primary) text-(--background) font-semibold rounded-lg hover:bg-(--primary-hover) transition-colors duration-200"
+                  className="px-4 py-2 text-sm bg-(--primary) text-(--background) font-semibold rounded-lg hover:bg-(--primary-hover) transition-colors duration-200 whitespace-nowrap shrink-0"
                 >
                   {tNav("register")}
                 </Link>

@@ -7,31 +7,31 @@ export const privacyPageCopy = {
     "pageTitle": "Privacy policy",
     "back": "Back to home",
     "languages": "Languages",
-    "generalTitle": "DotSuite & DotScramble"
+    "generalTitle": "DotSuite Platform & Desktop Tools"
   },
   "ar": {
     "pageTitle": "سياسة الخصوصية",
     "back": "العودة للرئيسية",
     "languages": "اللغات",
-    "generalTitle": "DotSuite وDotScramble"
+    "generalTitle": "منصة DotSuite وأدوات سطح المكتب"
   },
   "de": {
     "pageTitle": "Datenschutzerklärung",
     "back": "Zur Startseite",
     "languages": "Sprachen",
-    "generalTitle": "DotSuite und DotScramble"
+    "generalTitle": "DotSuite-Plattform & Desktop-Tools"
   },
   "fr": {
     "pageTitle": "Politique de confidentialité",
     "back": "Retour à l’accueil",
     "languages": "Langues",
-    "generalTitle": "DotSuite et DotScramble"
+    "generalTitle": "Plateforme DotSuite & outils de bureau"
   },
   "ru": {
     "pageTitle": "Политика конфиденциальности",
     "back": "На главную",
     "languages": "Языки",
-    "generalTitle": "DotSuite и DotScramble"
+    "generalTitle": "Платформа DotSuite и десктопные утилиты"
   }
 };
 

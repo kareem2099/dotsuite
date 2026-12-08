@@ -15,7 +15,7 @@ interface TagFilterProps {
 
 export default function TagFilter({ currentCategory, onCategoryChange }: TagFilterProps) {
   const t = useTranslations("Product");
-  const categories = ["all", "vscode", "python", "nextjs"];
+  const categories = ["all", "vscode", "python"];
 
   return (
     <div className="flex gap-2 flex-wrap">

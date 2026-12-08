@@ -37,6 +37,8 @@ export const SOCIAL_PROFILES = [
   "https://github.com/kareem2099",
   "https://dev.to/freerave",
   "https://x.com/FreeRave2",
+  "https://bsky.app/profile/freerave.bsky.social",
+  "https://mastodon.social/@FreeRave",
   "https://www.linkedin.com/in/freerave/",
   "https://www.youtube.com/@DotFreeRave",
   "https://medium.com/@freerave",

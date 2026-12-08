@@ -2,6 +2,8 @@ import { type Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { products as staticProducts } from "@/config/products";
+import { mobileApps, mobileProductPath } from "@/config/mobile-apps";
+import { mobileAppCopy } from "@/config/mobile-app-copy";
 import { toolCategories } from "@/config/tool-categories";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -119,8 +121,12 @@ const WHY_FEATURES = [
 const categoryColors: Record<string, string> = {
   vscode: "text-blue-500 bg-blue-500/10 border-blue-500/20",
   python: "text-yellow-500 bg-yellow-500/10 border-yellow-500/20",
+  android: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
   nextjs: "text-white bg-white/10 border-white/20",
 };
+
+const FEATURED_TOOL_SLUGS = ["dotshare", "dotfetch", "dotmorph", "dotaegis"] as const;
+const FEATURED_MOBILE_IDS = ["dotshredzilla", "dotglide"] as const;
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
@@ -130,8 +136,36 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "Home" });
   const trustBadge = TRUST_BADGE_COPY[locale] ?? TRUST_BADGE_COPY.en;
 
-  // SSR featured products (first 6) — Google sees them directly in HTML
-  const featuredProducts = staticProducts.slice(0, 6);
+  // Curated flagship mix across VS Code, Linux/Python, AI/MCP, and Android (100% SSR HTML)
+  const featuredCards = [
+    ...FEATURED_TOOL_SLUGS.flatMap((slug) => {
+      const product = staticProducts.find((p) => p.slug === slug);
+      if (!product) return [];
+      const tr = product.translations[locale] ?? product.translations.en;
+      return [{
+        key: product._id,
+        href: `/${locale}/product/${product.slug}`,
+        category: product.category,
+        badge: product.category === "vscode" ? "VS Code" : "Linux & Python",
+        premium: product.hasLicense,
+        title: tr.title,
+        description: tr.description,
+      }];
+    }),
+    ...FEATURED_MOBILE_IDS.map((id) => {
+      const app = mobileApps[id];
+      const copy = mobileAppCopy[locale].apps[id];
+      return {
+        key: `mobile_${id}`,
+        href: mobileProductPath(locale, id),
+        category: "android",
+        badge: "Android",
+        premium: false,
+        title: app.name,
+        description: copy.intro,
+      };
+    }),
+  ];
 
   // BreadcrumbList JSON-LD for home
   const breadcrumbSchema = buildBreadcrumbSchema([
@@ -217,11 +251,11 @@ export default async function HomePage({ params }: Props) {
               {trustBadge.before} <strong className="text-(--foreground) mx-1">13,000+</strong> {trustBadge.after}
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-[1.08] tracking-tight">
+            <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-[1.12] tracking-tight">
               {t("heroLine1")}{" "}
               <span
                 className="text-(--primary)"
-                style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                style={locale === "ar" ? undefined : { fontFamily: "'JetBrains Mono', monospace" }}
               >
                 {t("heroLine2")}
               </span>
@@ -298,35 +332,33 @@ export default async function HomePage({ params }: Props) {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProducts.map((product) => {
-              const translation = product.translations[locale as keyof typeof product.translations]
-                ?? product.translations.en;
-              const categoryColor = categoryColors[product.category] ?? "text-(--primary) bg-(--primary)/10 border-(--primary)/20";
+            {featuredCards.map((card) => {
+              const categoryColor = categoryColors[card.category] ?? "text-(--primary) bg-(--primary)/10 border-(--primary)/20";
 
               return (
                 <Link
-                  key={product._id}
-                  href={`/${locale}/product/${product.slug}`}
+                  key={card.key}
+                  href={card.href}
                   className="group p-6 bg-(--card-bg) border border-(--card-border) rounded-xl
                              hover:border-(--primary) hover:-translate-y-1 hover:shadow-lg
                              transition-all duration-300"
                 >
                   <div className="flex items-start justify-between mb-4">
-                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border capitalize ${categoryColor}`}>
-                      {product.category === "vscode" ? "VS Code" : product.category}
+                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${categoryColor}`}>
+                      {card.badge}
                     </span>
-                    {product.hasLicense && (
+                    {card.premium && (
                       <span className="text-xs font-semibold px-2.5 py-1 rounded-full
                                        bg-amber-500/10 text-amber-600 border border-amber-500/20">
-                        Premium
+                        Pro / Cloud
                       </span>
                     )}
                   </div>
                   <h3 className="text-lg font-bold mb-2 group-hover:text-(--primary) transition-colors">
-                    {translation.title}
+                    {card.title}
                   </h3>
-                  <p className="text-sm text-(--text-muted) leading-relaxed">
-                    {translation.description}
+                  <p className="text-sm text-(--text-muted) leading-relaxed line-clamp-3">
+                    {card.description}
                   </p>
                   <div className="mt-4 flex items-center gap-1 text-xs font-medium text-(--primary)
                                   opacity-0 group-hover:opacity-100 transition-opacity">
@@ -367,7 +399,7 @@ export default async function HomePage({ params }: Props) {
                   className="p-4 rounded-xl border border-(--card-border) bg-(--card-bg)/60 hover:border-(--primary) transition-colors"
                 >
                   <h3 className="font-semibold text-sm text-(--foreground) mb-1">{catCopy.title}</h3>
-                  <p className="text-xs text-(--text-muted) line-clamp-2">{catCopy.description}</p>
+                  <p className="text-xs text-(--text-muted) leading-relaxed line-clamp-3">{catCopy.description}</p>
                 </Link>
               );
             })}
@@ -410,7 +442,7 @@ export default async function HomePage({ params }: Props) {
         {/* ═══════════════════════════════════════════════════════════════════
             FAQ SECTION (Rich Snippets for Search Engines)
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="border-t border-(--card-border)/50 bg-(--card-bg)/30">
+        <section id="faq" className="border-t border-(--card-border)/50 bg-(--card-bg)/30 scroll-mt-24">
           <div className="max-w-4xl mx-auto px-6 py-24" aria-labelledby="faq-heading">
             <div className="text-center mb-14">
               <span className="text-xs font-semibold uppercase tracking-widest text-(--primary) mb-3 block">

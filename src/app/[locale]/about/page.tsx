@@ -84,17 +84,17 @@ export default async function About({ params }: Props) {
       description: t("timeline1Desc"),
     },
     {
-      year: "2024",
+      year: "2025",
       title: t("timeline2Title"),
       description: t("timeline2Desc"),
     },
     {
-      year: "2025",
+      year: "2026",
       title: t("timeline3Title"),
       description: t("timeline3Desc"),
     },
     {
-      year: "2025",
+      year: "2026",
       title: t("timeline4Title"),
       description: t("timeline4Desc"),
     },
