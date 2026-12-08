@@ -16,11 +16,11 @@ export const dotShredzillaPolicyCopy = {
       ],
       [
         "Health and fitness information",
-        "Body weight, body measurements and workout history are health and fitness information. We use them only to provide the app's features to you. We do not sell them, use them for advertising or share them with advertisers. Insights, warm-up plans, strength standards, muscle recovery maps and suggestions in the app are general fitness information, not medical advice."
+        "Body weight, body measurements, workout history, readiness check-ins and supplement logs are health and fitness information. We use them only to provide the app's features to you. We do not sell them, use them for advertising or share them with advertisers. Insights, warm-up plans, deload plans, strength standards, muscle recovery maps, suggestions and supplement schedules or presets in the app are general fitness and personal organization tools, not medical, nutritional or dosing advice."
       ],
       [
         "Permissions and information on your device",
-        "Notifications show the rest timer, workout reminders and app announcements. Vibration and a short wake lock keep the rest-timer alert on time while the screen is off. Camera and photo access are optional and only used to pick a profile picture, which stays on your device and is not uploaded. Network status is used to show when you are offline; sets you log offline are kept on the device and synced when you are back online. When you share a workout summary, monthly recap card or CSV export, the file is generated on your device and goes only to the app you choose."
+        "Notifications show the rest timer, workout reminders, supplement dose and stock reminders, and app announcements. Vibration and a short wake lock keep the rest-timer alert on time while the screen is off. Camera and photo access are optional and only used to pick a profile picture, which stays on your device and is not uploaded. Network status is used to show when you are offline; sets you log offline are kept on the device and synced when you are back online. When you share a workout summary, monthly recap card or CSV export, the file is generated on your device and goes only to the app you choose."
       ],
       [
         "Analytics, advertising and other providers",
@@ -32,7 +32,7 @@ export const dotShredzillaPolicyCopy = {
       ],
       [
         "Retention and control",
-        "We keep your account and training data while you use the account, until you delete individual entries or your account. In the app you can edit or delete sets, finished workouts, personal records and body measurements at any time. Deleting your account in the app (Settings, then Account, then Delete account) removes your account and all associated data right away. You can also request deletion by email at support@dotsuite.dev. Removing the app or signing out does not delete cloud data."
+        "We keep your account and training data while you use the account, until you delete individual entries or your account. In the app you can edit or delete sets, finished workouts, personal records, body measurements and supplements at any time. Deleting your account in the app (Settings, then Account, then Delete account) removes your account and all associated data right away. You can also request deletion by email at support@dotsuite.dev. Removing the app or signing out does not delete cloud data."
       ]
     ],
     "linksTitle": "Service-provider information"
@@ -50,11 +50,11 @@ export const dotShredzillaPolicyCopy = {
       ],
       [
         "معلومات الصحة واللياقة",
-        "وزن الجسم وقياساته وسجل التمارين معلومات صحة ولياقة. نستخدمها فقط لتقديم ميزات التطبيق لك، ولا نبيعها ولا نستخدمها في الإعلانات ولا نشاركها مع المعلنين. التحليلات وخطط التسخين ومعايير القوة وخرائط استشفاء العضلات والاقتراحات داخل التطبيق معلومات عامة عن اللياقة وليست نصيحة طبية."
+        "وزن الجسم وقياساته وسجل التمارين وتقييمات الجاهزية وسجلات المكملات معلومات صحة ولياقة. نستخدمها فقط لتقديم ميزات التطبيق لك، ولا نبيعها ولا نستخدمها في الإعلانات ولا نشاركها مع المعلنين. التحليلات وخطط التسخين وخطط الـ deload ومعايير القوة وخرائط استشفاء العضلات والاقتراحات وجداول وقوالب المكملات داخل التطبيق أدوات عامة للياقة والتنظيم الشخصي، وليست نصيحة طبية أو غذائية أو توصية بجرعات."
       ],
       [
         "الأذونات والمعلومات على جهازك",
-        "تُستخدم الإشعارات لعرض مؤقت الراحة وتذكيرات التمرين وإعلانات التطبيق. ويُستخدم الاهتزاز وإبقاء المعالج نشطًا لفترة قصيرة حتى يصل تنبيه انتهاء الراحة في موعده والشاشة مغلقة. الوصول إلى الكاميرا والصور اختياري ويُستخدم فقط لاختيار صورة الملف الشخصي، وتبقى الصورة على جهازك ولا تُرفع. وتُستخدم حالة الشبكة لإظهار أنك غير متصل؛ والمجموعات التي تسجلها دون إنترنت تبقى على الجهاز وتُزامن عند عودة الاتصال. وعند مشاركة ملخص تمرين أو بطاقة ملخص الشهر أو ملف تصدير CSV يُنشأ الملف على جهازك ويذهب فقط إلى التطبيق الذي تختاره."
+        "تُستخدم الإشعارات لعرض مؤقت الراحة وتذكيرات التمرين وتذكيرات جرعات ومخزون المكملات وإعلانات التطبيق. ويُستخدم الاهتزاز وإبقاء المعالج نشطًا لفترة قصيرة حتى يصل تنبيه انتهاء الراحة في موعده والشاشة مغلقة. الوصول إلى الكاميرا والصور اختياري ويُستخدم فقط لاختيار صورة الملف الشخصي، وتبقى الصورة على جهازك ولا تُرفع. وتُستخدم حالة الشبكة لإظهار أنك غير متصل؛ والمجموعات التي تسجلها دون إنترنت تبقى على الجهاز وتُزامن عند عودة الاتصال. وعند مشاركة ملخص تمرين أو بطاقة ملخص الشهر أو ملف تصدير CSV يُنشأ الملف على جهازك ويذهب فقط إلى التطبيق الذي تختاره."
       ],
       [
         "التحليلات والإعلانات ومزوّدو الخدمات الآخرون",
@@ -66,7 +66,7 @@ export const dotShredzillaPolicyCopy = {
       ],
       [
         "مدة الاحتفاظ والتحكم",
-        "نحتفظ بحسابك وبيانات تمرينك طوال استخدامك للحساب، إلى أن تحذف عناصر منفردة أو تحذف الحساب. يمكنك داخل التطبيق تعديل أو حذف المجموعات والتمارين المكتملة والأرقام القياسية وقياسات الجسم في أي وقت. وحذف الحساب من داخل التطبيق (Settings ثم Account ثم Delete account) يزيل حسابك وكل البيانات المرتبطة به فورًا. ويمكنك أيضًا طلب الحذف عبر البريد support@dotsuite.dev. إزالة التطبيق أو تسجيل الخروج لا يحذف البيانات السحابية."
+        "نحتفظ بحسابك وبيانات تمرينك طوال استخدامك للحساب، إلى أن تحذف عناصر منفردة أو تحذف الحساب. يمكنك داخل التطبيق تعديل أو حذف المجموعات والتمارين المكتملة والأرقام القياسية وقياسات الجسم والمكملات في أي وقت. وحذف الحساب من داخل التطبيق (Settings ثم Account ثم Delete account) يزيل حسابك وكل البيانات المرتبطة به فورًا. ويمكنك أيضًا طلب الحذف عبر البريد support@dotsuite.dev. إزالة التطبيق أو تسجيل الخروج لا يحذف البيانات السحابية."
       ]
     ],
     "linksTitle": "معلومات مزوّدي الخدمات"
@@ -84,11 +84,11 @@ export const dotShredzillaPolicyCopy = {
       ],
       [
         "Gesundheits- und Fitnessdaten",
-        "Körpergewicht, Körpermaße und Trainingsverlauf sind Gesundheits- und Fitnessdaten. Wir verwenden sie nur, um Ihnen die Funktionen der App bereitzustellen. Wir verkaufen sie nicht, nutzen sie nicht für Werbung und geben sie nicht an Werbetreibende weiter. Auswertungen, Aufwärmpläne, Kraftstandards, Muskel-Erholungskarten und Vorschläge in der App sind allgemeine Fitnessinformationen und keine medizinische Beratung."
+        "Körpergewicht, Körpermaße, Trainingsverlauf, Tagesbereitschaft und Supplement-Protokolle sind Gesundheits- und Fitnessdaten. Wir verwenden sie nur, um Ihnen die Funktionen der App bereitzustellen. Wir verkaufen sie nicht, nutzen sie nicht für Werbung und geben sie nicht an Werbetreibende weiter. Auswertungen, Aufwärmpläne, Deload-Pläne, Kraftstandards, Muskel-Erholungskarten, Vorschläge sowie Supplement-Zeitpläne und -Vorlagen in der App sind allgemeine Fitness- und Organisationswerkzeuge und keine medizinische, ernährungsbezogene oder Dosierungsberatung."
       ],
       [
         "Berechtigungen und Informationen auf Ihrem Gerät",
-        "Benachrichtigungen zeigen den Pausentimer, Trainingserinnerungen und App-Mitteilungen. Vibration und eine kurze Wake-Lock-Sperre sorgen dafür, dass der Hinweis zum Pausenende auch bei ausgeschaltetem Bildschirm pünktlich kommt. Kamera- und Fotozugriff sind optional und dienen nur der Auswahl eines Profilbilds, das auf Ihrem Gerät bleibt und nicht hochgeladen wird. Der Netzwerkstatus zeigt an, wenn Sie offline sind; offline erfasste Sätze bleiben auf dem Gerät und werden synchronisiert, sobald Sie wieder online sind. Wenn Sie eine Trainingszusammenfassung, eine Monatskarte oder einen CSV-Export teilen, wird die Datei auf Ihrem Gerät erzeugt und geht nur an die App, die Sie auswählen."
+        "Benachrichtigungen zeigen den Pausentimer, Trainingserinnerungen, Supplement-Dosis- und Vorratserinnerungen sowie App-Mitteilungen. Vibration und eine kurze Wake-Lock-Sperre sorgen dafür, dass der Hinweis zum Pausenende auch bei ausgeschaltetem Bildschirm pünktlich kommt. Kamera- und Fotozugriff sind optional und dienen nur der Auswahl eines Profilbilds, das auf Ihrem Gerät bleibt und nicht hochgeladen wird. Der Netzwerkstatus zeigt an, wenn Sie offline sind; offline erfasste Sätze bleiben auf dem Gerät und werden synchronisiert, sobald Sie wieder online sind. Wenn Sie eine Trainingszusammenfassung, eine Monatskarte oder einen CSV-Export teilen, wird die Datei auf Ihrem Gerät erzeugt und geht nur an die App, die Sie auswählen."
       ],
       [
         "Analyse, Werbung und weitere Anbieter",
@@ -100,7 +100,7 @@ export const dotShredzillaPolicyCopy = {
       ],
       [
         "Speicherdauer und Kontrolle",
-        "Wir speichern Ihr Konto und Ihre Trainingsdaten, solange Sie das Konto nutzen, bis Sie einzelne Einträge oder Ihr Konto löschen. In der App können Sie Sätze, abgeschlossene Trainings, persönliche Rekorde und Körpermaße jederzeit bearbeiten oder löschen. Das Löschen des Kontos in der App (Settings, dann Account, dann Delete account) entfernt Ihr Konto und alle zugehörigen Daten sofort. Sie können die Löschung auch per E-Mail an support@dotsuite.dev beantragen. Das Entfernen der App oder das Abmelden löscht keine Cloud-Daten."
+        "Wir speichern Ihr Konto und Ihre Trainingsdaten, solange Sie das Konto nutzen, bis Sie einzelne Einträge oder Ihr Konto löschen. In der App können Sie Sätze, abgeschlossene Trainings, persönliche Rekorde, Körpermaße und Supplements jederzeit bearbeiten oder löschen. Das Löschen des Kontos in der App (Settings, dann Account, dann Delete account) entfernt Ihr Konto und alle zugehörigen Daten sofort. Sie können die Löschung auch per E-Mail an support@dotsuite.dev beantragen. Das Entfernen der App oder das Abmelden löscht keine Cloud-Daten."
       ]
     ],
     "linksTitle": "Informationen der Dienstleister"
@@ -118,11 +118,11 @@ export const dotShredzillaPolicyCopy = {
       ],
       [
         "Informations de santé et de forme physique",
-        "Le poids, les mensurations et l'historique d'entraînement sont des informations de santé et de forme physique. Nous les utilisons uniquement pour vous fournir les fonctionnalités de l'application. Nous ne les vendons pas, ne les utilisons pas pour la publicité et ne les partageons pas avec des annonceurs. Les analyses, plans d'échauffement, niveaux de force, cartes de récupération musculaire et suggestions de l'application sont des informations générales sur la forme physique, pas des conseils médicaux."
+        "Le poids, les mensurations, l'historique d'entraînement, les bilans de forme et les journaux de compléments sont des informations de santé et de forme physique. Nous les utilisons uniquement pour vous fournir les fonctionnalités de l'application. Nous ne les vendons pas, ne les utilisons pas pour la publicité et ne les partageons pas avec des annonceurs. Les analyses, plans d'échauffement, plans de décharge, niveaux de force, cartes de récupération musculaire, suggestions et plannings ou modèles de compléments de l'application sont des outils généraux de forme physique et d'organisation personnelle, pas des conseils médicaux, nutritionnels ou de dosage."
       ],
       [
         "Autorisations et informations sur votre appareil",
-        "Les notifications affichent le minuteur de repos, les rappels d'entraînement et les annonces de l'application. Les vibrations et un bref maintien en éveil permettent à l'alerte de fin de repos d'arriver à l'heure, même écran éteint. L'accès à l'appareil photo et aux photos est facultatif et sert uniquement à choisir une photo de profil, qui reste sur votre appareil et n'est pas envoyée. L'état du réseau sert à indiquer que vous êtes hors ligne ; les séries enregistrées hors ligne restent sur l'appareil et sont synchronisées au retour de la connexion. Lorsque vous partagez un résumé de séance, une carte de bilan mensuel ou un export CSV, le fichier est généré sur votre appareil et envoyé uniquement à l'application que vous choisissez."
+        "Les notifications affichent le minuteur de repos, les rappels d'entraînement, les rappels de prise et de stock de compléments, et les annonces de l'application. Les vibrations et un bref maintien en éveil permettent à l'alerte de fin de repos d'arriver à l'heure, même écran éteint. L'accès à l'appareil photo et aux photos est facultatif et sert uniquement à choisir une photo de profil, qui reste sur votre appareil et n'est pas envoyée. L'état du réseau sert à indiquer que vous êtes hors ligne ; les séries enregistrées hors ligne restent sur l'appareil et sont synchronisées au retour de la connexion. Lorsque vous partagez un résumé de séance, une carte de bilan mensuel ou un export CSV, le fichier est généré sur votre appareil et envoyé uniquement à l'application que vous choisissez."
       ],
       [
         "Statistiques, publicité et autres prestataires",
@@ -134,7 +134,7 @@ export const dotShredzillaPolicyCopy = {
       ],
       [
         "Conservation et contrôle",
-        "Nous conservons votre compte et vos données d'entraînement tant que vous utilisez le compte, jusqu'à ce que vous supprimiez des éléments ou votre compte. Dans l'application, vous pouvez modifier ou supprimer à tout moment les séries, séances terminées, records personnels et mensurations. Supprimer votre compte dans l'application (Settings, puis Account, puis Delete account) efface immédiatement votre compte et toutes les données associées. Vous pouvez aussi demander la suppression par e-mail à support@dotsuite.dev. Désinstaller l'application ou vous déconnecter ne supprime pas les données en ligne."
+        "Nous conservons votre compte et vos données d'entraînement tant que vous utilisez le compte, jusqu'à ce que vous supprimiez des éléments ou votre compte. Dans l'application, vous pouvez modifier ou supprimer à tout moment les séries, séances terminées, records personnels, mensurations et compléments. Supprimer votre compte dans l'application (Settings, puis Account, puis Delete account) efface immédiatement votre compte et toutes les données associées. Vous pouvez aussi demander la suppression par e-mail à support@dotsuite.dev. Désinstaller l'application ou vous déconnecter ne supprime pas les données en ligne."
       ]
     ],
     "linksTitle": "Informations des prestataires"
@@ -152,11 +152,11 @@ export const dotShredzillaPolicyCopy = {
       ],
       [
         "Информация о здоровье и физической форме",
-        "Вес тела, замеры и история тренировок относятся к информации о здоровье и физической форме. Мы используем их только для работы функций приложения. Мы не продаём их, не используем для рекламы и не передаём рекламодателям. Выводы, планы разминки, стандарты силы, карты восстановления мышц и подсказки в приложении — это общая информация о фитнесе, а не медицинская консультация."
+        "Вес тела, замеры, история тренировок, отметки самочувствия и дневник приёма добавок относятся к информации о здоровье и физической форме. Мы используем их только для работы функций приложения. Мы не продаём их, не используем для рекламы и не передаём рекламодателям. Выводы, планы разминки, планы разгрузки (делоуда), стандарты силы, карты восстановления мышц, подсказки, а также расписания и шаблоны добавок в приложении — это общие инструменты для фитнеса и личной организации, а не медицинская, диетологическая консультация или рекомендации по дозировкам."
       ],
       [
         "Разрешения и данные на устройстве",
-        "Уведомления показывают таймер отдыха, напоминания о тренировках и объявления приложения. Вибрация и кратковременная блокировка сна нужны, чтобы сигнал окончания отдыха приходил вовремя при выключенном экране. Доступ к камере и фото необязателен и используется только для выбора фото профиля, которое остаётся на устройстве и не загружается. Состояние сети используется, чтобы показать, что вы офлайн; подходы, записанные без интернета, хранятся на устройстве и синхронизируются при восстановлении связи. Когда вы делитесь итогом тренировки, карточкой итогов месяца или экспортом CSV, файл создаётся на вашем устройстве и отправляется только в выбранное вами приложение."
+        "Уведомления показывают таймер отдыха, напоминания о тренировках, напоминания о приёме и остатке добавок и объявления приложения. Вибрация и кратковременная блокировка сна нужны, чтобы сигнал окончания отдыха приходил вовремя при выключенном экране. Доступ к камере и фото необязателен и используется только для выбора фото профиля, которое остаётся на устройстве и не загружается. Состояние сети используется, чтобы показать, что вы офлайн; подходы, записанные без интернета, хранятся на устройстве и синхронизируются при восстановлении связи. Когда вы делитесь итогом тренировки, карточкой итогов месяца или экспортом CSV, файл создаётся на вашем устройстве и отправляется только в выбранное вами приложение."
       ],
       [
         "Аналитика, реклама и другие поставщики",
@@ -168,7 +168,7 @@ export const dotShredzillaPolicyCopy = {
       ],
       [
         "Хранение и управление",
-        "Мы храним ваш аккаунт и данные тренировок, пока вы пользуетесь аккаунтом, — до удаления отдельных записей или аккаунта. В приложении можно в любой момент изменить или удалить подходы, завершённые тренировки, личные рекорды и замеры тела. Удаление аккаунта в приложении (Settings, затем Account, затем Delete account) сразу удаляет аккаунт и все связанные с ним данные. Также можно запросить удаление по адресу support@dotsuite.dev. Удаление приложения или выход из аккаунта не удаляют данные в облаке."
+        "Мы храним ваш аккаунт и данные тренировок, пока вы пользуетесь аккаунтом, — до удаления отдельных записей или аккаунта. В приложении можно в любой момент изменить или удалить подходы, завершённые тренировки, личные рекорды, замеры тела и добавки. Удаление аккаунта в приложении (Settings, затем Account, затем Delete account) сразу удаляет аккаунт и все связанные с ним данные. Также можно запросить удаление по адресу support@dotsuite.dev. Удаление приложения или выход из аккаунта не удаляют данные в облаке."
       ]
     ],
     "linksTitle": "Информация поставщиков услуг"
@@ -202,7 +202,7 @@ export const dotShredzillaDeletionCopy = {
     "draft": "Your email app will open a draft. Review it and press Send there. Opening this draft does not submit a request or delete your account.",
     "preview": "Request text — you can copy this into any email app",
     "subject": "DotShredzilla — account and associated data deletion request",
-    "body": "Please delete my DotShredzilla account and all associated data: profile and settings, exercise library and workout lists, logged sets, workouts, personal records and body measurements.\nAccount email: ",
+    "body": "Please delete my DotShredzilla account and all associated data: profile and settings, exercise library and workout lists, logged sets, workouts, personal records, body measurements and supplement planner data.\nAccount email: ",
     "id": "\nAccount ID: ",
     "ending": "\nPlease explain the account-ownership verification steps and confirm completion by email. I understand completed deletion is permanent."
   },
@@ -232,7 +232,7 @@ export const dotShredzillaDeletionCopy = {
     "draft": "سيفتح تطبيق البريد مسودة. راجعها ثم اضغط إرسال هناك. فتح المسودة لا يرسل الطلب ولا يحذف حسابك.",
     "preview": "نص الطلب — يمكنك نسخه إلى أي تطبيق بريد",
     "subject": "DotShredzilla — طلب حذف الحساب والبيانات المرتبطة به",
-    "body": "يرجى حذف حسابي في DotShredzilla وكل البيانات المرتبطة به: الملف الشخصي والإعدادات ومكتبة التمارين وقوائم التمرين والمجموعات المسجلة والتمارين والأرقام القياسية وقياسات الجسم.\nالبريد الإلكتروني للحساب: ",
+    "body": "يرجى حذف حسابي في DotShredzilla وكل البيانات المرتبطة به: الملف الشخصي والإعدادات ومكتبة التمارين وقوائم التمرين والمجموعات المسجلة والتمارين والأرقام القياسية وقياسات الجسم وبيانات مكمّلاتي.\nالبريد الإلكتروني للحساب: ",
     "id": "\nمعرّف الحساب: ",
     "ending": "\nيرجى توضيح خطوات التحقق من ملكية الحساب وتأكيد اكتمال الحذف عبر البريد. أدرك أن الحذف المكتمل نهائي."
   },
@@ -262,7 +262,7 @@ export const dotShredzillaDeletionCopy = {
     "draft": "Ihre E-Mail-App öffnet einen Entwurf. Prüfen Sie ihn und tippen Sie dort auf Senden. Das Öffnen des Entwurfs sendet keine Anfrage und löscht Ihr Konto nicht.",
     "preview": "Text der Anfrage — Sie können ihn in jede E-Mail-App kopieren",
     "subject": "DotShredzilla — Anfrage zur Löschung von Konto und zugehörigen Daten",
-    "body": "Bitte löschen Sie mein DotShredzilla-Konto und alle zugehörigen Daten: Profil und Einstellungen, Übungsbibliothek und Trainingslisten, erfasste Sätze, Trainings, persönliche Rekorde und Körpermaße.\nE-Mail des Kontos: ",
+    "body": "Bitte löschen Sie mein DotShredzilla-Konto und alle zugehörigen Daten: Profil und Einstellungen, Übungsbibliothek und Trainingslisten, erfasste Sätze, Trainings, persönliche Rekorde, Körpermaße und Supplement-Planer-Daten.\nE-Mail des Kontos: ",
     "id": "\nKonto-ID: ",
     "ending": "\nBitte erklären Sie die Schritte zur Bestätigung der Kontoinhaberschaft und bestätigen Sie den Abschluss per E-Mail. Mir ist bewusst, dass eine abgeschlossene Löschung endgültig ist."
   },
@@ -292,7 +292,7 @@ export const dotShredzillaDeletionCopy = {
     "draft": "Votre application de messagerie ouvrira un brouillon. Vérifiez-le puis appuyez sur Envoyer. Ouvrir ce brouillon n'envoie aucune demande et ne supprime pas votre compte.",
     "preview": "Texte de la demande — vous pouvez le copier dans n'importe quelle messagerie",
     "subject": "DotShredzilla — demande de suppression du compte et des données associées",
-    "body": "Merci de supprimer mon compte DotShredzilla et toutes les données associées : profil et réglages, bibliothèque d'exercices et listes d'entraînement, séries enregistrées, séances, records personnels et mensurations.\nE-mail du compte : ",
+    "body": "Merci de supprimer mon compte DotShredzilla et toutes les données associées : profil et réglages, bibliothèque d'exercices et listes d'entraînement, séries enregistrées, séances, records personnels, mensurations et données de suivi des compléments.\nE-mail du compte : ",
     "id": "\nIdentifiant du compte : ",
     "ending": "\nMerci d'expliquer les étapes de vérification de la propriété du compte et de confirmer la suppression par e-mail. Je comprends qu'une suppression terminée est définitive."
   },
@@ -322,7 +322,7 @@ export const dotShredzillaDeletionCopy = {
     "draft": "Почтовое приложение откроет черновик. Проверьте его и нажмите «Отправить». Открытие черновика не отправляет запрос и не удаляет аккаунт.",
     "preview": "Текст запроса — его можно скопировать в любое почтовое приложение",
     "subject": "DotShredzilla — запрос на удаление аккаунта и связанных данных",
-    "body": "Прошу удалить мой аккаунт DotShredzilla и все связанные данные: профиль и настройки, библиотеку упражнений и списки тренировок, записанные подходы, тренировки, личные рекорды и замеры тела.\nПочта аккаунта: ",
+    "body": "Прошу удалить мой аккаунт DotShredzilla и все связанные данные: профиль и настройки, библиотеку упражнений и списки тренировок, записанные подходы, тренировки, личные рекорды, замеры тела и данные планировщика добавок.\nПочта аккаунта: ",
     "id": "\nИдентификатор аккаунта: ",
     "ending": "\nПожалуйста, объясните порядок проверки владельца аккаунта и подтвердите удаление по электронной почте. Я понимаю, что завершённое удаление необратимо."
   }
