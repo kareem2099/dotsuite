@@ -7,6 +7,7 @@ import { mobileAppCopy } from "@/config/mobile-app-copy";
 import { toolCategories } from "@/config/tool-categories";
 import { getPrivacyLanguage } from "@/components/privacy/privacy-language";
 import MobileCatalog from "@/components/mobile/MobileCatalog";
+import DotShareCatalogFeature from "@/components/dotshare/landing/DotShareCatalogFeature";
 import ProductsCatalogClient from "./ProductsCatalogClient";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -101,9 +102,11 @@ export default async function ProductsPage({ params }: Props) {
 
       <MobileCatalog locale={locale} />
 
+      <DotShareCatalogFeature locale={locale} />
+
       <Suspense fallback={null}>
         <ProductsCatalogClient
-          initialProducts={sortedProducts}
+          initialProducts={sortedProducts.filter((p) => p.slug !== "dotshare")}
           locale={locale}
           toolsHeading={catalogCopy.tools}
         />

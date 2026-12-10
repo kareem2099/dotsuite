@@ -21,9 +21,12 @@ import {
   type RealReviewSchemaInput,
 } from "@/lib/seo";
 
+// Products with their own landing page under /product/<slug>/page.tsx.
+const DEDICATED_PAGES = new Set(["dotshare"]);
+
 // ─── generateStaticParams — pre-render all product+locale combos ──────────────
 export async function generateStaticParams() {
-  return staticProducts.flatMap((product) =>
+  return staticProducts.filter((product) => !DEDICATED_PAGES.has(product.slug)).flatMap((product) =>
     LOCALES.map((locale) => ({
       locale,
       slug: product.slug,
