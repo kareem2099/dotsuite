@@ -5,19 +5,9 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import PlatformBadge from "@/components/dotshare/PlatformBadge";
 import PostStatusIcon from "@/components/dotshare/PostStatusIcon";
+import { PostFailure, postsFrom, type ScheduledPost } from "@/components/dotshare/scheduledPost";
 
-type PostStatus = "pending" | "dispatched" | "published" | "failed";
-
-interface Post {
-  _id: string;
-  text: string;
-  platforms: string[];
-  status: PostStatus;
-  scheduled_at: string;
-  last_error?: string;
-  has_video?: boolean;
-  media_urls?: string[];
-}
+const PAGE_SIZE = 15;
 
 const STATUS_FILTERS: { label: string; value: string }[] = [
   { label: "All", value: "" },
@@ -31,7 +21,7 @@ export default function PostsPage() {
   const params = useParams();
   const locale = (params.locale as string) || "en";
 
-  const [posts, setPosts] = useState<Post[]>([]);
+  const [posts, setPosts] = useState<ScheduledPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -41,13 +31,15 @@ export default function PostsPage() {
   const fetchPosts = useCallback(async () => {
     setLoading(true);
     try {
-      const qs = new URLSearchParams({ page: page.toString(), limit: "15" });
+      const qs = new URLSearchParams({ page: page.toString(), limit: String(PAGE_SIZE) });
       if (statusFilter) qs.set("status", statusFilter);
 
       const res = await fetch(`/api/posts?${qs}`);
       const data = await res.json();
-      setPosts(Array.isArray(data.posts) ? data.posts : Array.isArray(data) ? data : []);
-      setTotalPages(data.pagination?.totalPages ?? 1);
+      setPosts(postsFrom(data));
+      // Core answers with `total`; `pagination.totalPages` is the older shape.
+      const total = typeof data?.total === "number" ? data.total : undefined;
+      setTotalPages(total !== undefined ? Math.max(1, Math.ceil(total / PAGE_SIZE)) : data?.pagination?.totalPages ?? 1);
     } catch (err) {
       console.error("Failed to fetch posts:", err);
       setPosts([]);
@@ -68,7 +60,7 @@ export default function PostsPage() {
     try {
       const res = await fetch(`/api/posts/${postId}`, { method: "DELETE" });
       if (res.ok || res.status === 204) {
-        setPosts((prev) => prev.filter((p) => p._id !== postId));
+        setPosts((prev) => prev.filter((p) => p.id !== postId));
       }
     } finally {
       setCancellingId(null);
@@ -144,7 +136,7 @@ export default function PostsPage() {
           ) : (
             <ul className="divide-y divide-(--card-border)">
               {posts.map((post, index) => (
-                <li key={post._id || `post-${index}`} className="p-5 hover:bg-(--card-border)/20 transition-colors">
+                <li key={post.id || `post-${index}`} className="p-5 hover:bg-(--card-border)/20 transition-colors">
                   <div className="flex gap-3 items-start">
                     <div className="mt-1">
                       <PostStatusIcon status={post.status} showLabel />
@@ -155,31 +147,24 @@ export default function PostsPage() {
                         {post.platforms.map((p) => (
                           <PlatformBadge key={p} platform={p as Parameters<typeof PlatformBadge>[0]["platform"]} />
                         ))}
-                        {post.has_video && (
-                          <span className="px-2 py-0.5 text-xs bg-purple-500/15 text-purple-400 border border-purple-500/20 rounded-md">
-                            🎥 Video
-                          </span>
-                        )}
-                        {post.media_urls && post.media_urls.length > 0 && !post.has_video && (
+                        {post.has_media && (
                           <span className="px-2 py-0.5 text-xs bg-blue-500/15 text-blue-400 border border-blue-500/20 rounded-md">
-                            🖼 {post.media_urls.length} image{post.media_urls.length > 1 ? "s" : ""}
+                            🖼 Media
                           </span>
                         )}
                       </div>
                       <div className="flex items-center gap-4 text-xs text-(--text-muted)">
                         <span>{new Date(post.scheduled_at).toLocaleString()}</span>
-                        {post.last_error && (
-                          <span className="text-red-400">Error: {post.last_error}</span>
-                        )}
                       </div>
+                      <PostFailure post={post} />
                     </div>
                     {post.status === "pending" && (
                       <button
-                        onClick={() => handleCancel(post._id)}
-                        disabled={cancellingId === post._id}
+                        onClick={() => handleCancel(post.id)}
+                        disabled={cancellingId === post.id}
                         className="shrink-0 px-3 py-1.5 text-xs border border-red-500/30 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors disabled:opacity-50"
                       >
-                        {cancellingId === post._id ? "Cancelling…" : "Cancel"}
+                        {cancellingId === post.id ? "Cancelling…" : "Cancel"}
                       </button>
                     )}
                   </div>

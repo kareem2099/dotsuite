@@ -10,6 +10,7 @@ import TierBadge from "@/components/dotshare/TierBadge";
 import PlatformBadge from "@/components/dotshare/PlatformBadge";
 import PostStatusIcon from "@/components/dotshare/PostStatusIcon";
 import ConnectedAccounts from "@/components/dotshare/ConnectedAccounts";
+import { PostFailure, postsFrom, type ScheduledPost } from "@/components/dotshare/scheduledPost";
 import XBudget from "@/components/dotshare/XBudget";
 import { UNLIMITED_QUOTA } from "@/lib/billing-display";
 
@@ -25,15 +26,6 @@ interface BillingStatus {
   products?: { dotshare?: { payment_type: string | null; ends_at: number | null } };
 }
 
-interface Post {
-  _id: string;
-  text: string;
-  platforms: string[];
-  status: "pending" | "dispatched" | "published" | "failed";
-  scheduled_at: string;
-  last_error?: string;
-}
-
 export default function DotSharePage() {
   const params = useParams();
   const locale = (params.locale as string) || "en";
@@ -41,7 +33,7 @@ export default function DotSharePage() {
   const { status: authStatus } = useSession();
 
   const [billing, setBilling] = useState<BillingStatus | null>(null);
-  const [posts, setPosts] = useState<Post[]>([]);
+  const [posts, setPosts] = useState<ScheduledPost[]>([]);
   const [billingLoading, setBillingLoading] = useState(true);
   const [postsLoading, setPostsLoading] = useState(true);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
@@ -59,7 +51,7 @@ export default function DotSharePage() {
     // Fetch recent posts
     fetch("/api/posts?limit=5")
       .then((r) => r.json())
-      .then((d) => setPosts(Array.isArray(d.posts) ? d.posts : Array.isArray(d) ? d : []))
+      .then((d) => setPosts(postsFrom(d)))
       .catch(console.error)
       .finally(() => setPostsLoading(false));
   }, [authStatus]);
@@ -69,7 +61,7 @@ export default function DotSharePage() {
     setCancellingId(postId);
     try {
       await fetch(`/api/posts/${postId}`, { method: "DELETE" });
-      setPosts((prev) => prev.filter((p) => p._id !== postId));
+      setPosts((prev) => prev.filter((p) => p.id !== postId));
     } finally {
       setCancellingId(null);
     }
@@ -259,7 +251,7 @@ export default function DotSharePage() {
           ) : (
             <ul className="divide-y divide-(--card-border)">
               {posts.map((post, index) => (
-                <li key={post._id || `post-${index}`} className="p-5 flex gap-4 items-start hover:bg-(--card-border)/20 transition-colors">
+                <li key={post.id || `post-${index}`} className="p-5 flex gap-4 items-start hover:bg-(--card-border)/20 transition-colors">
                   <div className="mt-0.5">
                     <PostStatusIcon status={post.status} />
                   </div>
@@ -270,22 +262,18 @@ export default function DotSharePage() {
                         <PlatformBadge key={p} platform={p as Parameters<typeof PlatformBadge>[0]["platform"]} />
                       ))}
                     </div>
-                    <div className="flex items-center justify-between">
-                      <p className="text-xs text-(--text-muted)">
-                        {new Date(post.scheduled_at).toLocaleString()}
-                      </p>
-                      {post.last_error && (
-                        <p className="text-xs text-red-400 truncate max-w-xs">{post.last_error}</p>
-                      )}
-                    </div>
+                    <p className="text-xs text-(--text-muted)">
+                      {new Date(post.scheduled_at).toLocaleString()}
+                    </p>
+                    <PostFailure post={post} compact />
                   </div>
                   {post.status === "pending" && (
                     <button
-                      onClick={() => handleCancelPost(post._id)}
-                      disabled={cancellingId === post._id}
+                      onClick={() => handleCancelPost(post.id)}
+                      disabled={cancellingId === post.id}
                       className="shrink-0 text-xs text-red-400 hover:text-red-300 transition-colors disabled:opacity-50"
                     >
-                      {cancellingId === post._id ? "…" : t("cancel")}
+                      {cancellingId === post.id ? "…" : t("cancel")}
                     </button>
                   )}
                 </li>
