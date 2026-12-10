@@ -65,6 +65,9 @@ export type DotShareLandingCopy = {
   dashboardShot: { alt: string; caption: string };
   whatsNewLink: string;
 
+  catalogTitle: string;
+  catalogCta: string;
+
   pricingEyebrow: string;
   pricingTitle: string;
   pricingSub: string;
@@ -256,6 +259,9 @@ const en: DotShareLandingCopy = {
     caption: "Connected accounts on the DotSuite dashboard, with where each key came from and when it was last checked.",
   },
   whatsNewLink: "Full changelog",
+
+  catalogTitle: "Publishing from your AI agent",
+  catalogCta: "Explore DotShare",
 
   pricingEyebrow: "Pricing",
   pricingTitle: "Free to publish. Pay only for DotSuite's cloud.",
@@ -484,6 +490,9 @@ const ar: DotShareLandingCopy = {
   },
   whatsNewLink: "سجل التغييرات كاملًا",
 
+  catalogTitle: "النشر من الـ AI agent",
+  catalogCta: "استكشف DotShare",
+
   pricingEyebrow: "الأسعار",
   pricingTitle: "النشر مجاني. تدفع فقط مقابل سحابة DotSuite.",
   pricingSub:
@@ -710,6 +719,9 @@ const de: DotShareLandingCopy = {
     caption: "Verbundene Konten im DotSuite-Dashboard, mit der Herkunft jedes Schlüssels und seiner letzten Prüfung.",
   },
   whatsNewLink: "Vollständiges Changelog",
+
+  catalogTitle: "Veröffentlichen aus deinem KI-Agenten",
+  catalogCta: "DotShare entdecken",
 
   pricingEyebrow: "Preise",
   pricingTitle: "Veröffentlichen ist kostenlos. Du zahlst nur für die DotSuite-Cloud.",
@@ -938,6 +950,9 @@ const fr: DotShareLandingCopy = {
   },
   whatsNewLink: "Journal des modifications complet",
 
+  catalogTitle: "Publier depuis votre agent IA",
+  catalogCta: "Découvrir DotShare",
+
   pricingEyebrow: "Tarifs",
   pricingTitle: "Publier est gratuit. Vous ne payez que le cloud DotSuite.",
   pricingSub:
@@ -1164,6 +1179,9 @@ const ru: DotShareLandingCopy = {
     caption: "Подключённые аккаунты в панели DotSuite: откуда взят каждый ключ и когда он проверялся.",
   },
   whatsNewLink: "Полный список изменений",
+
+  catalogTitle: "Публикация из ИИ-агента",
+  catalogCta: "Подробнее о DotShare",
 
   pricingEyebrow: "Цены",
   pricingTitle: "Публикация бесплатна. Платите только за облако DotSuite.",
