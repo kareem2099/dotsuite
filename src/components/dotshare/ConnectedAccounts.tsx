@@ -7,6 +7,43 @@ import { useParams } from "next/navigation";
 
 type PlatformId = "telegram" | "x" | "linkedin" | "devto" | "bluesky" | "mastodon";
 
+/** One connection's state from DotSuite Core. Never contains a secret. */
+interface ConnectionDetail {
+  platform: string;
+  kind?: "oauth" | "credential";
+  account?: string | null;
+  source?: string | null;
+  verified_at?: string | null;
+  last_result?: "published" | "failed" | null;
+  last_error?: string | null;
+  last_result_at?: string | null;
+}
+
+const day = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : null);
+const SOURCES: Record<string, string> = { extension: "VS Code", cli: "the CLI", dashboard: "Connect" };
+
+/** Is this connection working, and what to do when it isn't. */
+function ConnectionLine({ detail, oauth }: { detail: ConnectionDetail; oauth: boolean }) {
+  if (detail.last_result === "failed") {
+    return (
+      <p className="text-xs text-red-400 mt-1 break-words">
+        Last scheduled post failed{detail.last_result_at ? ` (${day(detail.last_result_at)})` : ""}
+        {detail.last_error ? `: ${detail.last_error}` : "."}{" "}
+        <span className="text-zinc-400">
+          {oauth ? "Reconnect it here." : "Update the key in DotShare, then open scheduling in VS Code, or run dotshare-agent cloud status and sync the account it names."}
+        </span>
+      </p>
+    );
+  }
+  const parts = [
+    detail.account,
+    detail.verified_at ? `checked ${day(detail.verified_at)}` : null,
+    detail.source ? `from ${SOURCES[detail.source] ?? detail.source}` : null,
+    detail.last_result === "published" ? `last post published ${day(detail.last_result_at)}` : null,
+  ].filter(Boolean);
+  return parts.length ? <p className="text-xs text-zinc-500 mt-1">{parts.join(" · ")}</p> : null;
+}
+
 interface PlatformConfig {
   id: PlatformId;
   label: string;
@@ -159,6 +196,8 @@ interface PlatformCardProps {
   connectHref?: string;
   /** Deletes the stored credential from DotSuite. */
   onDisconnect?: () => void;
+  /** Account, last check and last result, when Core reports them. */
+  detail?: ConnectionDetail;
 }
 
 function ConnectButton({ href, connected, label }: { href: string; connected: boolean; label: string }) {
@@ -176,7 +215,7 @@ function ConnectButton({ href, connected, label }: { href: string; connected: bo
   );
 }
 
-function PlatformCard({ platform, connected, authMethod, isLoading, connectHref, onDisconnect }: PlatformCardProps) {
+function PlatformCard({ platform, connected, authMethod, isLoading, connectHref, onDisconnect, detail }: PlatformCardProps) {
   return (
     <div
       className="relative flex items-center gap-4 p-4 rounded-xl border transition-all duration-300"
@@ -220,6 +259,7 @@ function PlatformCard({ platform, connected, authMethod, isLoading, connectHref,
           {connected && authMethod && <AuthBadge method={authMethod} />}
         </div>
         <p className="text-xs text-zinc-500 mt-0.5">{platform.description}</p>
+        {connected && detail && <ConnectionLine detail={detail} oauth={detail.kind === "oauth"} />}
       </div>
 
       {/* Status, plus a one-click sign-in where DotSuite can connect the account itself */}
@@ -300,6 +340,7 @@ export default function ConnectedAccounts() {
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const [connections, setConnections] = useState<ConnectionState>({});
   const [authMethods, setAuthMethods] = useState<AuthMethodState>({});
+  const [details, setDetails] = useState<Record<string, ConnectionDetail>>({});
   const [syncing, setSyncing] = useState(false);
   const [busy, setBusy] = useState<PlatformId | null>(null);
 
@@ -312,7 +353,9 @@ export default function ConnectedAccounts() {
         const data: {
           connected_platforms: string[];
           auth_methods?: Record<string, string>;
+          connections?: ConnectionDetail[];
         } = await res.json();
+        setDetails(Object.fromEntries((data.connections ?? []).map((c) => [c.platform, c])));
 
         const state: ConnectionState = {};
         const methods: AuthMethodState = {};
@@ -454,6 +497,7 @@ export default function ConnectedAccounts() {
             isLoading={busy === platform.id}
             connectHref={platform.oauthSupported ? connectHref(platform.id) : undefined}
             onDisconnect={() => disconnect(platform)}
+            detail={details[platform.id]}
           />
         ))}
       </div>
