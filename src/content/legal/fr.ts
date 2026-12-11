@@ -8,7 +8,7 @@ const fr: LegalTexts = {
   pricingLabel: "Tarifs",
   terms: {
     title: "Conditions d'utilisation",
-    description: "Les conditions de votre compte DotSuite, des forfaits payants, des paiements via notre revendeur (Paddle ou Creem), de l'usage acceptable et de la responsabilité.",
+    description: "Les conditions de votre compte DotSuite, des forfaits payants, des paiements via notre revendeur (Lemon Squeezy, en transition vers Paddle), de l'usage acceptable et de la responsabilité.",
     body: `
 En créant un compte DotSuite, en achetant un forfait DotSuite ou en utilisant un service DotSuite, vous acceptez les présentes Conditions. Si vous ne les acceptez pas, n'utilisez pas les services.
 
@@ -45,9 +45,9 @@ Les forfaits et tarifs actuels figurent sur la [page Tarifs](/{locale}/pricing).
 
 ## 5. Paiements via notre revendeur
 
-Notre processus de commande est assuré par notre revendeur en ligne, Paddle.com ou Creem (creem.io) ; la page de paiement et votre reçu indiquent lequel traite votre commande. Ce revendeur est le Merchant of Record (vendeur officiel) de la commande : il traite toutes les demandes du service client et gère les retours, traite votre paiement, perçoit et reverse la taxe de vente ou la TVA, et émet votre facture. Ses conditions acheteur s'appliquent à l'achat : les [Conditions acheteur de Paddle](https://www.paddle.com/legal/buyer-terms) ou les [Conditions de Creem](https://www.creem.io/terms). DotSuite ne reçoit jamais vos données de carte complètes.
+Notre processus de commande est actuellement assuré par notre revendeur en ligne Lemon Squeezy (lemonsqueezy.com), qui est le Merchant of Record (vendeur officiel) de nos commandes. Nous transférons nos ventes vers Paddle.com : les commandes passées via une page de paiement Paddle sont assurées par Paddle.com, qui est le Merchant of Record de ces commandes. La page de paiement et votre reçu indiquent quel revendeur traite votre commande. Ce revendeur traite toutes les demandes du service client et gère les retours, traite votre paiement, perçoit et reverse la taxe de vente ou la TVA, et émet votre facture ; ses conditions acheteur s'appliquent à l'achat : les [Conditions acheteur de Lemon Squeezy](https://www.lemonsqueezy.com/buyer-terms) ou les [Conditions acheteur de Paddle](https://www.paddle.com/legal/buyer-terms). DotSuite ne reçoit jamais vos données de carte complètes.
 
-Jusqu'au 31 mars 2027, certaines commandes peuvent encore être traitées par Lemon Squeezy, qui est alors le Merchant of Record de ces commandes. Tout le reste des présentes Conditions et de la Politique de remboursement s'applique de la même manière, quel que soit le revendeur qui a traité votre paiement.
+Lemon Squeezy cesse de traiter les paiements le 31 mars 2027. Tout le reste des présentes Conditions et de la Politique de remboursement s'applique de la même manière, quel que soit le revendeur qui a traité votre paiement.
 
 ## 6. Achats via Google Play
 
@@ -125,7 +125,7 @@ Si vous n'avez pas utilisé un forfait, vous êtes intégralement remboursé : d
 
 ## 1. Comment faire une demande
 
-Utilisez **Demander un remboursement** lors de la suppression de votre compte dans Tableau de bord → Paramètres, ou écrivez à [support@dotsuite.dev](mailto:support@dotsuite.dev) depuis l'adresse de votre compte DotSuite, avec la date et le montant du paiement ou votre numéro de commande. Une fois le compte supprimé, les remboursements ne peuvent plus être demandés depuis le tableau de bord. Vous pouvez aussi contacter directement le revendeur qui a traité votre commande (Paddle, Creem ou Lemon Squeezy) via le lien de votre reçu. Nous répondons sous 3 jours ouvrés.
+Utilisez **Demander un remboursement** lors de la suppression de votre compte dans Tableau de bord → Paramètres, ou écrivez à [support@dotsuite.dev](mailto:support@dotsuite.dev) depuis l'adresse de votre compte DotSuite, avec la date et le montant du paiement ou votre numéro de commande. Une fois le compte supprimé, les remboursements ne peuvent plus être demandés depuis le tableau de bord. Vous pouvez aussi contacter directement le revendeur qui a traité votre commande (Lemon Squeezy ou Paddle) via le lien de votre reçu. Nous répondons sous 3 jours ouvrés.
 
 ## 2. Ce qui est remboursé
 
@@ -148,7 +148,7 @@ Exemples : DotShare Pro mensuel (15 $), utilisé 10 jours avec 0,80 $ de publica
 
 ## 3. Après un remboursement
 
-- Le revendeur qui a traité votre commande (Paddle, Creem ou Lemon Squeezy) rembourse le moyen de paiement d'origine. Les banques mettent généralement 5 à 10 jours ouvrés à l'afficher.
+- Le revendeur qui a traité votre commande (Lemon Squeezy ou Paddle) rembourse le moyen de paiement d'origine. Les banques mettent généralement 5 à 10 jours ouvrés à l'afficher.
 - Tout remboursement selon cette politique met fin immédiatement à l'accès payant pour la période remboursée. Pour arrêter les renouvellements futurs, résiliez aussi l'abonnement depuis votre tableau de bord.
 - Pour DotShare, les publications X déjà publiées pendant la période remboursée restent publiées.
 
@@ -195,7 +195,7 @@ DotScramble traite vos photos sur votre ordinateur. Les photos, les noms de fich
 
 ## 3. Paiements
 
-Notre revendeur en ligne, Paddle.com ou Creem (creem.io), est le Merchant of Record des achats sur dotsuite.dev ; jusqu'au 31 mars 2027, certaines commandes peuvent encore être traitées par Lemon Squeezy dans le même rôle, et votre reçu indique qui a traité votre paiement. Le prestataire collecte directement vos données de paiement, votre adresse de facturation et vos informations fiscales, selon sa propre politique de confidentialité. DotSuite ne reçoit que ce dont il a besoin pour gérer votre forfait : votre e-mail, le produit et le forfait, les montants, les dates, le statut, le pays et les identifiants du prestataire. DotSuite ne reçoit jamais votre numéro de carte complet. Les achats dans les applications Android sont traités par Google Play.
+Notre revendeur en ligne est le Merchant of Record des achats sur dotsuite.dev : actuellement Lemon Squeezy, et Paddle.com à mesure que nous y transférons nos ventes ; votre reçu indique qui a traité votre paiement. Le prestataire collecte directement vos données de paiement, votre adresse de facturation et vos informations fiscales, selon sa propre politique de confidentialité. DotSuite ne reçoit que ce dont il a besoin pour gérer votre forfait : votre e-mail, le produit et le forfait, les montants, les dates, le statut, le pays et les identifiants du prestataire. DotSuite ne reçoit jamais votre numéro de carte complet. Les achats dans les applications Android sont traités par Google Play.
 
 ## 4. Prestataires
 
@@ -203,7 +203,7 @@ Nous ne partageons des données qu'avec les prestataires qui aident à faire fon
 
 | Prestataire | Finalité |
 | --- | --- |
-| Paddle, Creem (et Lemon Squeezy jusqu'au 31 mars 2027) | Paiements, taxes, factures, remboursements |
+| Lemon Squeezy (et Paddle pendant la transition) | Paiements, taxes, factures, remboursements |
 | Vercel | Hébergement du site, statistiques respectueuses de la vie privée et mesure des performances |
 | Railway | Hébergement de l'API DotSuite et de sa base de données PostgreSQL |
 | Cloudflare | Stockage des médias (R2), réception des e-mails envoyés aux adresses @dotsuite.dev |
@@ -228,7 +228,7 @@ Pour les e-mails de compte, nous conservons un bref journal de distribution : le
 
 - **Supprimé immédiatement lorsque vous supprimez votre compte :** votre profil, les comptes sociaux connectés et leurs jetons, les publications planifiées et leurs images, les médias téléversés, les clés API, les activations et compteurs d'utilisation DotScramble, les relevés du budget X de DotShare, votre forfait et votre historique de facturation chez DotSuite, et les journaux de distribution des e-mails.
 - **Conservé après suppression :** les journaux d'audit de sécurité, les demandes de remboursement et les enregistrements de bannissement de comptes, pendant 2 ans, pour protéger le service et traiter les litiges.
-- **Conservé par le prestataire de paiement :** les factures et enregistrements de transactions, que Paddle, Creem ou Lemon Squeezy conserve en tant que Merchant of Record pendant la durée exigée par le droit fiscal.
+- **Conservé par le prestataire de paiement :** les factures et enregistrements de transactions, que Lemon Squeezy ou Paddle conserve en tant que Merchant of Record pendant la durée exigée par le droit fiscal.
 - **Journaux de distribution des e-mails :** 90 jours.
 
 ## 7. Sécurité
