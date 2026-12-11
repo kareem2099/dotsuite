@@ -9,7 +9,7 @@ const en: LegalTexts = {
   pricingLabel: "Pricing",
   terms: {
     title: "Terms of Service",
-    description: "The terms for your DotSuite account, paid plans, payments through our reseller (Paddle or Creem), acceptable use and liability.",
+    description: "The terms for your DotSuite account, paid plans, payments through our reseller (Lemon Squeezy, moving to Paddle), acceptable use and liability.",
     body: `
 By creating a DotSuite account, buying a DotSuite plan, or using any DotSuite service, you agree to these Terms. If you do not agree, do not use the services.
 
@@ -46,9 +46,9 @@ Current plans and prices are listed on the [Pricing page](/{locale}/pricing). Pr
 
 ## 5. Payments through our reseller
 
-Our order process is conducted by our online reseller, Paddle.com or Creem (creem.io); the checkout and your receipt show which one handles your order. That reseller is the Merchant of Record for the order: it provides all customer service inquiries and handles returns, processes your payment, charges and remits sales tax or VAT, and issues your invoice. Its buyer terms apply to the purchase: [Paddle's Buyer Terms](https://www.paddle.com/legal/buyer-terms) or [Creem's Terms](https://www.creem.io/terms). DotSuite never receives your full card details.
+Our order process is currently conducted by our online reseller Lemon Squeezy (lemonsqueezy.com), which is the Merchant of Record for our orders. We are moving our sales to Paddle.com: orders placed through a Paddle checkout are conducted by Paddle.com, which is the Merchant of Record for those orders. The checkout and your receipt show which reseller handles your order. That reseller provides all customer service inquiries and handles returns, processes your payment, charges and remits sales tax or VAT, and issues your invoice, and its buyer terms apply to the purchase: [Lemon Squeezy's Buyer Terms](https://www.lemonsqueezy.com/buyer-terms) or [Paddle's Buyer Terms](https://www.paddle.com/legal/buyer-terms). DotSuite never receives your full card details.
 
-Until 31 March 2027, some orders may still be processed by Lemon Squeezy, which is then the Merchant of Record for those orders. Everything else in these Terms and the Refund Policy applies the same way, whichever reseller handled your payment.
+Lemon Squeezy stops processing payments on 31 March 2027. Everything else in these Terms and the Refund Policy applies the same way, whichever reseller handled your payment.
 
 ## 6. Purchases through Google Play
 
@@ -126,7 +126,7 @@ If you haven't used a plan, you get all your money back: within 14 days of a mon
 
 ## 1. How to ask
 
-Use **Request refund** when deleting your account in Dashboard → Settings, or email [support@dotsuite.dev](mailto:support@dotsuite.dev) from the address on your DotSuite account, with the date and amount of the payment or your order number. Refunds can't be requested from the dashboard after an account is deleted. You can also contact the reseller that processed your order (Paddle, Creem or Lemon Squeezy) directly through the link in your receipt. We reply within 3 business days.
+Use **Request refund** when deleting your account in Dashboard → Settings, or email [support@dotsuite.dev](mailto:support@dotsuite.dev) from the address on your DotSuite account, with the date and amount of the payment or your order number. Refunds can't be requested from the dashboard after an account is deleted. You can also contact the reseller that processed your order (Lemon Squeezy or Paddle) directly through the link in your receipt. We reply within 3 business days.
 
 ## 2. What is refunded
 
@@ -149,7 +149,7 @@ Examples: DotShare Pro monthly ($15), used for 10 days with $0.80 of X posts: $1
 
 ## 3. What happens after a refund
 
-- The reseller that processed your order (Paddle, Creem or Lemon Squeezy) returns the money to the original payment method. Banks usually take 5–10 business days to show it.
+- The reseller that processed your order (Lemon Squeezy or Paddle) returns the money to the original payment method. Banks usually take 5–10 business days to show it.
 - Any refund under this policy ends paid access for the refunded period right away. To stop future renewals, also cancel the subscription from your dashboard.
 - For DotShare, X posts already published during the refunded period stay published.
 
@@ -196,7 +196,7 @@ DotScramble processes your photos on your computer. Photos, file names and their
 
 ## 3. Payments
 
-Our online reseller, Paddle.com or Creem (creem.io), is the Merchant of Record for purchases on dotsuite.dev; until 31 March 2027 some orders may still be processed by Lemon Squeezy in the same role, and your receipt shows which one handled your payment. The provider collects your payment details, billing address and tax information directly, under its own privacy policy. DotSuite receives only what it needs to manage your plan: your email, the product and plan, amounts, dates, status, country, and the provider's IDs. DotSuite never receives your full card number. Purchases in Android apps are processed by Google Play.
+Our online reseller is the Merchant of Record for purchases on dotsuite.dev: currently Lemon Squeezy, and Paddle.com as we move our sales to it; your receipt shows which one handled your payment. The provider collects your payment details, billing address and tax information directly, under its own privacy policy. DotSuite receives only what it needs to manage your plan: your email, the product and plan, amounts, dates, status, country, and the provider's IDs. DotSuite never receives your full card number. Purchases in Android apps are processed by Google Play.
 
 ## 4. Service providers
 
@@ -204,7 +204,7 @@ We share data only with providers that help run DotSuite, and only what each nee
 
 | Provider | Purpose |
 | --- | --- |
-| Paddle, Creem (and Lemon Squeezy until 31 March 2027) | Payments, tax, invoices, refunds |
+| Lemon Squeezy (and Paddle as we move to it) | Payments, tax, invoices, refunds |
 | Vercel | Website hosting, privacy-friendly analytics and performance measurement |
 | Railway | Hosting of the DotSuite API and its PostgreSQL database |
 | Cloudflare | Media storage (R2), receiving email sent to @dotsuite.dev addresses |
@@ -229,7 +229,7 @@ For account emails we keep a short delivery record: the type, language and time,
 
 - **Deleted right away when you delete your account:** your profile, connected social accounts and their tokens, scheduled posts and their images, uploaded media, API keys, DotScramble activations and usage counts, DotShare X budget records, your plan and billing history on DotSuite, and email delivery records.
 - **Kept after deletion:** security audit logs, refund requests and records of account bans, for 2 years, to protect the service and handle disputes.
-- **Kept by the payment provider:** invoices and transaction records, which Paddle, Creem or Lemon Squeezy keeps as Merchant of Record for the period tax law requires.
+- **Kept by the payment provider:** invoices and transaction records, which Lemon Squeezy or Paddle keeps as Merchant of Record for the period tax law requires.
 - **Email delivery records:** 90 days.
 
 ## 7. Security
