@@ -8,7 +8,7 @@ const de: LegalTexts = {
   pricingLabel: "Preise",
   terms: {
     title: "Nutzungsbedingungen",
-    description: "Die Bedingungen für dein DotSuite-Konto, kostenpflichtige Pläne, Zahlungen über Paddle, zulässige Nutzung und Haftung.",
+    description: "Die Bedingungen für dein DotSuite-Konto, kostenpflichtige Pläne, Zahlungen über unseren Wiederverkäufer (Paddle oder Creem), zulässige Nutzung und Haftung.",
     body: `
 Mit dem Erstellen eines DotSuite-Kontos, dem Kauf eines DotSuite-Plans oder der Nutzung eines DotSuite-Dienstes stimmst du diesen Bedingungen zu. Wenn du nicht zustimmst, nutze die Dienste nicht.
 
@@ -43,11 +43,11 @@ Aktuelle Pläne und Preise stehen auf der [Preisseite](/{locale}/pricing). Die P
 - DotShare-Pläne enthalten ein monatliches X-Budget und tägliche Limits für X-Posts, wie in der [DotShare-Datenschutzerklärung](/{locale}/dotshare/privacy) beschrieben. Das Budget wird am 1. jedes Monats (UTC) zurückgesetzt und hat keinen Geldwert.
 - Wir können Preise ändern. Änderungen betreffen nie einen bereits bezahlten Zeitraum, und bestehende Abonnenten werden mindestens 30 Tage vorher informiert, bevor ein neuer Preis für ihre Verlängerung gilt.
 
-## 5. Zahlungen über Paddle
+## 5. Zahlungen über unseren Wiederverkäufer
 
-Unser Bestellprozess wird von unserem Online-Wiederverkäufer Paddle.com abgewickelt. Paddle.com ist der Merchant of Record für alle unsere Bestellungen. Paddle bearbeitet alle Kundenanfragen und wickelt Rückgaben ab. Paddle verarbeitet deine Zahlung, berechnet und führt Umsatzsteuer ab und stellt deine Rechnung aus. Für den Kauf gelten die [Paddle-Käuferbedingungen](https://www.paddle.com/legal/buyer-terms). DotSuite erhält nie deine vollständigen Kartendaten.
+Unser Bestellprozess wird von unserem Online-Wiederverkäufer Paddle.com oder Creem (creem.io) abgewickelt; der Checkout und deine Quittung zeigen, welcher deine Bestellung abwickelt. Dieser Wiederverkäufer ist der Merchant of Record für die Bestellung: Er bearbeitet alle Kundenanfragen und wickelt Rückgaben ab, verarbeitet deine Zahlung, berechnet und führt Umsatzsteuer ab und stellt deine Rechnung aus. Für den Kauf gelten seine Käuferbedingungen: die [Paddle-Käuferbedingungen](https://www.paddle.com/legal/buyer-terms) oder die [Creem-Bedingungen](https://www.creem.io/terms). DotSuite erhält nie deine vollständigen Kartendaten.
 
-Während unseres Wechsels zu Paddle können einige Bestellungen noch über Lemon Squeezy abgewickelt werden, das dann der Merchant of Record für diese Bestellungen ist; deine Quittung zeigt, wer deine Zahlung abgewickelt hat. Alles andere in diesen Bedingungen und der Erstattungsrichtlinie gilt gleichermaßen.
+Bis zum 31. März 2027 können einige Bestellungen noch über Lemon Squeezy abgewickelt werden, das dann der Merchant of Record für diese Bestellungen ist. Alles andere in diesen Bedingungen und der Erstattungsrichtlinie gilt gleichermaßen, egal welcher Wiederverkäufer deine Zahlung abgewickelt hat.
 
 ## 6. Käufe über Google Play
 
@@ -125,7 +125,7 @@ Wenn du einen Plan nicht genutzt hast, bekommst du dein ganzes Geld zurück: inn
 
 ## 1. So beantragst du eine Erstattung
 
-Nutze **Erstattung beantragen** beim Löschen deines Kontos unter Dashboard → Einstellungen, oder schreib an [support@dotsuite.dev](mailto:support@dotsuite.dev) von der Adresse deines DotSuite-Kontos, mit Datum und Betrag der Zahlung oder deiner Bestellnummer. Nach dem Löschen eines Kontos kann keine Erstattung mehr über das Dashboard beantragt werden. Du kannst Paddle auch direkt über den Link in deiner Quittung kontaktieren. Wir antworten innerhalb von 3 Werktagen.
+Nutze **Erstattung beantragen** beim Löschen deines Kontos unter Dashboard → Einstellungen, oder schreib an [support@dotsuite.dev](mailto:support@dotsuite.dev) von der Adresse deines DotSuite-Kontos, mit Datum und Betrag der Zahlung oder deiner Bestellnummer. Nach dem Löschen eines Kontos kann keine Erstattung mehr über das Dashboard beantragt werden. Du kannst den Wiederverkäufer, der deine Bestellung abgewickelt hat (Paddle, Creem oder Lemon Squeezy), auch direkt über den Link in deiner Quittung kontaktieren. Wir antworten innerhalb von 3 Werktagen.
 
 ## 2. Was erstattet wird
 
@@ -148,7 +148,7 @@ Beispiele: DotShare Pro monatlich (15 $), 10 Tage genutzt mit X-Posts für 0,80 
 
 ## 3. Nach der Erstattung
 
-- Paddle (oder der Anbieter, der deine Bestellung abgewickelt hat) überweist das Geld auf das ursprüngliche Zahlungsmittel. Banken brauchen meist 5–10 Werktage, bis es sichtbar ist.
+- Der Wiederverkäufer, der deine Bestellung abgewickelt hat (Paddle, Creem oder Lemon Squeezy), überweist das Geld auf das ursprüngliche Zahlungsmittel. Banken brauchen meist 5–10 Werktage, bis es sichtbar ist.
 - Jede Erstattung nach dieser Richtlinie beendet den bezahlten Zugang für den erstatteten Zeitraum sofort. Um künftige Verlängerungen zu stoppen, kündige das Abo zusätzlich in deinem Dashboard.
 - Bei DotShare bleiben X-Posts, die im erstatteten Zeitraum veröffentlicht wurden, veröffentlicht.
 
@@ -195,7 +195,7 @@ DotScramble verarbeitet deine Fotos auf deinem Computer. Fotos, Dateinamen und i
 
 ## 3. Zahlungen
 
-Paddle.com ist der Merchant of Record für Käufe auf dotsuite.dev; während unseres Wechsels zu Paddle können einige Bestellungen noch von Lemon Squeezy in derselben Rolle abgewickelt werden. Der Anbieter erhebt deine Zahlungsdaten, Rechnungsadresse und Steuerinformationen direkt nach seiner eigenen Datenschutzerklärung. DotSuite erhält nur, was zur Verwaltung deines Plans nötig ist: deine E-Mail-Adresse, Produkt und Plan, Beträge, Daten, Status, Land und die IDs des Anbieters. DotSuite erhält nie deine vollständige Kartennummer. Käufe in Android-Apps wickelt Google Play ab.
+Unser Online-Wiederverkäufer Paddle.com oder Creem (creem.io) ist der Merchant of Record für Käufe auf dotsuite.dev; bis zum 31. März 2027 können einige Bestellungen noch von Lemon Squeezy in derselben Rolle abgewickelt werden, und deine Quittung zeigt, wer deine Zahlung abgewickelt hat. Der Anbieter erhebt deine Zahlungsdaten, Rechnungsadresse und Steuerinformationen direkt nach seiner eigenen Datenschutzerklärung. DotSuite erhält nur, was zur Verwaltung deines Plans nötig ist: deine E-Mail-Adresse, Produkt und Plan, Beträge, Daten, Status, Land und die IDs des Anbieters. DotSuite erhält nie deine vollständige Kartennummer. Käufe in Android-Apps wickelt Google Play ab.
 
 ## 4. Dienstleister
 
@@ -203,7 +203,7 @@ Wir geben Daten nur an Dienstleister weiter, die beim Betrieb von DotSuite helfe
 
 | Anbieter | Zweck |
 | --- | --- |
-| Paddle (und Lemon Squeezy während des Wechsels) | Zahlungen, Steuern, Rechnungen, Erstattungen |
+| Paddle, Creem (und Lemon Squeezy bis zum 31. März 2027) | Zahlungen, Steuern, Rechnungen, Erstattungen |
 | Vercel | Website-Hosting, datenschutzfreundliche Analyse und Leistungsmessung |
 | Railway | Hosting der DotSuite-API und ihrer PostgreSQL-Datenbank |
 | Cloudflare | Medienspeicher (R2), Empfang von E-Mails an @dotsuite.dev-Adressen |
@@ -228,7 +228,7 @@ Für Konto-E-Mails speichern wir ein kurzes Zustellprotokoll: Art, Sprache und Z
 
 - **Sofort gelöscht, wenn du dein Konto löschst:** dein Profil, verbundene Social-Media-Konten und ihre Tokens, geplante Posts und ihre Bilder, hochgeladene Medien, API-Schlüssel, DotScramble-Aktivierungen und Nutzungszähler, DotShare-X-Budget-Einträge, dein Plan und deine Abrechnungshistorie bei DotSuite sowie E-Mail-Zustellprotokolle.
 - **Nach dem Löschen aufbewahrt:** Sicherheits-Auditprotokolle, Erstattungsanträge und Aufzeichnungen über Kontosperrungen, für 2 Jahre, um den Dienst zu schützen und Streitfälle zu klären.
-- **Vom Zahlungsanbieter aufbewahrt:** Rechnungen und Transaktionsdaten, die Paddle (oder Lemon Squeezy) als Merchant of Record so lange aufbewahrt, wie das Steuerrecht es verlangt.
+- **Vom Zahlungsanbieter aufbewahrt:** Rechnungen und Transaktionsdaten, die Paddle, Creem oder Lemon Squeezy als Merchant of Record so lange aufbewahrt, wie das Steuerrecht es verlangt.
 - **E-Mail-Zustellprotokolle:** 90 Tage.
 
 ## 7. Sicherheit
