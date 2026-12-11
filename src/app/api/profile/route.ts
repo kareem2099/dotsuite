@@ -8,7 +8,7 @@ import { z } from "zod";
 import { nameSchema } from "@/lib/validation";
 import { routing } from "@/i18n/routing";
 import { checkRateLimit } from "@/lib/rateLimit"; 
-import { rustInternal } from "@/lib/rust-api";
+import { parseRustError, rustInternal } from "@/lib/rust-api";
 
 // Zod Schema for profile update
 const profileUpdateSchema = z.object({
@@ -22,9 +22,10 @@ const profileUpdateSchema = z.object({
   locale: z.enum(routing.locales).optional(),
 });
 
-// Zod Schema for account deletion (requires password confirmation)
+// Zod Schema for account deletion. Accounts with a password must confirm it (checked
+// below); accounts made with Google or GitHub have none and send an empty string.
 const deleteAccountSchema = z.object({
-  password: z.string().min(1, "Password is required to confirm account deletion"),
+  password: z.string().max(1024),
 });
 
 // 🛡️ Explicit allowlist of fields returned to the client — never expose sensitive fields by accident
@@ -144,6 +145,9 @@ export async function DELETE(req: Request) {
 
     // OAuth-only accounts have no password — skip password check
     if (user.password) {
+      if (!validation.data.password) {
+        return NextResponse.json({ error: "Password is required to confirm account deletion" }, { status: 400 });
+      }
       const isValid = await user.comparePassword(validation.data.password);
       if (!isValid) {
         return NextResponse.json(
@@ -158,6 +162,13 @@ export async function DELETE(req: Request) {
     // licence data. If that fails, keep the account so the user can retry
     // instead of leaving data behind that no account can reach.
     const cleanup = await rustInternal("/internal/users/data", { method: "DELETE" }, String(user._id)).catch(() => null);
+    // Core refuses while a subscription can still renew or a refund isn't settled
+    if (cleanup?.status === 409) {
+      return NextResponse.json(
+        { error: parseRustError(await cleanup.text(), "Cancel your subscriptions and wait for your refund requests to finish before deleting your account."), code: "NOT_SETTLED" },
+        { status: 409 }
+      );
+    }
     if (!cleanup?.ok) {
       console.error(`[Account] core data deletion failed: ${cleanup?.status ?? "unreachable"}`);
       return NextResponse.json(
