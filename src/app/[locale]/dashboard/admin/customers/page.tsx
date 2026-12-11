@@ -7,7 +7,7 @@ import StatusPill from "@/components/admin/StatusPill";
 import { day, money, useStaffRole } from "@/components/admin/useStaffRole";
 
 type Customer = { id: string; email: string; username: string; created_at: string; is_active: boolean; dotscramble: { tier: string; payment_type: string | null } };
-type RefundRequest = { id: string; user_id: string; user_email: string; payment_kind: string; payment_id: string; product: string | null; amount_cents: number; reason: string; status: string; created_by: string; created_at: string; provider_error: string | null };
+type RefundRequest = { id: string; user_id: string; user_email: string; payment_kind: string; payment_id: string; product: string | null; amount_cents: number; refund_cents?: number; reason: string; status: string; created_by: string; created_at: string; provider_error: string | null };
 
 /** Support & refunds: find a customer, see open refund requests. */
 export default function CustomersPage() {
@@ -92,7 +92,7 @@ export default function CustomersPage() {
                 {requests.map((r) => (
                   <tr key={r.id}>
                     <td className="p-3"><Link className="text-(--primary) hover:underline" href={`/${locale}/dashboard/admin/customers/${r.user_id}`}>{r.user_email}</Link></td>
-                    <td className="p-3 whitespace-nowrap">{r.product ?? "?"} · {r.payment_kind} {r.payment_id} · {money(r.amount_cents)}</td>
+                    <td className="p-3 whitespace-nowrap">{r.product ?? "?"} · {r.payment_kind} {r.payment_id} · {money(r.refund_cents ?? r.amount_cents)}{(r.refund_cents ?? r.amount_cents) < r.amount_cents && <span className="text-xs text-(--text-muted)"> of {money(r.amount_cents)}</span>}</td>
                     <td className="p-3 max-w-xs truncate" title={r.reason}>{r.reason}</td>
                     <td className="p-3 whitespace-nowrap">{day(r.created_at)}<br /><span className="text-xs text-(--text-muted)">{r.created_by}</span></td>
                     <td className="p-3"><StatusPill status={r.status} /></td>

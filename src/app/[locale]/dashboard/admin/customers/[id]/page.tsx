@@ -11,7 +11,8 @@ type Payment = { kind: "order" | "invoice"; id: string; subscription_id: string 
 type Device = { machine_id: string; name: string | null; app_version: string | null; activated_at: string | null; last_seen_at: string | null; in_slot: boolean; key: { prefix: string; source: string; label: string; active: boolean } | null };
 type UsageRow = { day: string; machine_id: string; pro_saves: number; batch_images: number; metadata_cleaned: number; ai_runs: number };
 type Counts = Partial<Record<"pro_saves" | "batch_images" | "metadata_cleaned" | "ai_runs", number>>;
-type RefundRequest = { id: string; payment_kind: string; payment_id: string; product: string | null; amount_cents: number; reason: string; status: string; created_by: string; created_at: string; decided_by: string | null; decided_at: string | null; decision_note: string | null; provider_error: string | null };
+type Deduction = { reason: string; cents: number; months?: number };
+type RefundRequest = { id: string; payment_kind: string; payment_id: string; product: string | null; amount_cents: number; refund_cents?: number; deductions?: Deduction[]; reason: string; status: string; created_by: string; created_at: string; decided_by: string | null; decided_at: string | null; decision_note: string | null; provider_error: string | null };
 type Evidence = {
   customer: { id: string; email: string; username: string; created_at: string; is_active: boolean };
   access: { tier: string; payment_type: string | null; ends_at: number | null; renews_at: number | null };
@@ -122,7 +123,7 @@ export default function CustomerPage() {
     if (!note) { setError("Write why before deciding; it is kept with the decision."); return; }
     const ok = await confirm(
       decision === "approve"
-        ? `Refund ${money(request.amount_cents)} for ${request.payment_kind} ${request.payment_id} through Lemon Squeezy? A subscription is also cancelled. Paid access ends when Lemon Squeezy confirms the refund.`
+        ? `Refund ${money(request.refund_cents ?? request.amount_cents)}${(request.refund_cents ?? request.amount_cents) < request.amount_cents ? ` of ${money(request.amount_cents)}` : ""} for ${request.payment_kind} ${request.payment_id} through Lemon Squeezy? A subscription is also cancelled. Paid access ends when Lemon Squeezy confirms the refund.`
         : `Deny this refund request? The customer is not charged or refunded; your reason is kept.`,
       { title: decision === "approve" ? "Issue refund" : "Deny refund", confirmLabel: decision === "approve" ? "Refund" : "Deny", variant: decision === "approve" ? "danger" : "warning" },
     );
@@ -232,10 +233,15 @@ export default function CustomerPage() {
                       <div key={r.id} className="p-4 rounded-lg border border-(--card-border)">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
                           <StatusPill status={r.status} />
-                          <span className="text-sm font-medium">{r.product ?? "?"} · {r.payment_kind} {r.payment_id} · {money(r.amount_cents)}</span>
+                          <span className="text-sm font-medium">{r.product ?? "?"} · {r.payment_kind} {r.payment_id} · {money(r.refund_cents ?? r.amount_cents)}{(r.refund_cents ?? r.amount_cents) < r.amount_cents && ` of ${money(r.amount_cents)}`}</span>
                           <span className="text-xs text-(--text-muted)">logged {day(r.created_at)} by {r.created_by}</span>
                         </div>
                         <p className="text-sm">Customer: {r.reason}</p>
+                        {(r.deductions ?? []).length > 0 && (
+                          <p className="text-sm text-(--text-muted)">
+                            Refund Policy deductions: {(r.deductions ?? []).map((d) => `${d.reason === "months_used" ? `${d.months ?? "?"} month(s) used` : d.reason === "third_party_costs" ? "X post costs" : d.reason} −${money(d.cents)}`).join(", ")}
+                          </p>
+                        )}
                         {r.decision_note && <p className="text-sm text-(--text-muted)">Decision by {r.decided_by} on {day(r.decided_at)}: {r.decision_note}</p>}
                         {r.provider_error && <p className="text-sm text-red-500">{r.provider_error}</p>}
                         {isAdmin && open && (
