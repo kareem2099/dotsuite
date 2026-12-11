@@ -79,6 +79,7 @@ export default async function PricingPage({ params }: Props) {
           <li>
             {t.rich("noteTerms", {
               terms: (chunks) => <Link className="text-(--primary)! underline! underline-offset-4" href={`/${locale}/terms`}>{chunks}</Link>,
+              refund: (chunks) => <Link className="text-(--primary)! underline! underline-offset-4" href={`/${locale}/refund-policy`}>{chunks}</Link>,
             })}
           </li>
           <li>

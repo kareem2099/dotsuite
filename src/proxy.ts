@@ -18,6 +18,7 @@ const publicPages = [
   "/contact",
   "/pricing",
   "/terms",
+  "/refund-policy",
   ...mobileAppIds.flatMap(app => appDocuments.map(document => `/${app}/${document}`)),
   "/privacy",
   "/dotshare/privacy",

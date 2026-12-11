@@ -15,7 +15,7 @@ import {
 export const revalidate = 3600;
 
 const SITE_LAST_MODIFIED = "2026-12-08";
-const LEGAL_LAST_MODIFIED = "2026-12-08";
+const LEGAL_LAST_MODIFIED = "2026-12-11";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
@@ -35,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/pricing", priority: 0.8, changeFrequency: "monthly", lastModified: SITE_LAST_MODIFIED },
     { path: "/contact", priority: 0.6, changeFrequency: "monthly", lastModified: SITE_LAST_MODIFIED },
     { path: "/terms", priority: 0.4, changeFrequency: "yearly", lastModified: LEGAL_LAST_MODIFIED },
+    { path: "/refund-policy", priority: 0.4, changeFrequency: "yearly", lastModified: LEGAL_LAST_MODIFIED },
     { path: "/privacy", priority: 0.4, changeFrequency: "yearly", lastModified: LEGAL_LAST_MODIFIED },
     { path: "/dotshare/privacy", priority: 0.45, changeFrequency: "yearly", lastModified: LEGAL_LAST_MODIFIED },
     ...mobileAppIds.flatMap((app) =>
