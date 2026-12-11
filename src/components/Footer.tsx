@@ -94,6 +94,11 @@ export default function Footer() {
                   {t("terms")}
                 </Link>
               </li>
+              <li>
+                <Link href={`/${locale}/refund-policy`} className="hover:text-(--primary) transition-colors">
+                  {t("refundPolicy")}
+                </Link>
+              </li>
               {!session && (
                 <>
                   <li>
