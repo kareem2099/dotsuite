@@ -256,7 +256,8 @@
     "copyright": "© 2026 dotsuite.",
     "privacy": "Datenschutz",
     "deleteDotReminder": "DotReminder-Konto löschen",
-    "terms": "Nutzungsbedingungen"
+    "terms": "Nutzungsbedingungen",
+    "pricing": "Preise"
   },
   "Common": {
     "loading": "Laden...",
@@ -820,5 +821,36 @@
     "lockedHeading": "Konto vorübergehend gesperrt 🔒",
     "lockedBody": "Es gab zu viele fehlgeschlagene Anmeldeversuche für Ihr dotsuite-Konto, daher haben wir es für {duration} gesperrt. Danach können Sie sich wieder anmelden.",
     "lockedWarning": "Falls Sie das nicht waren, versucht möglicherweise jemand, Ihr Passwort zu erraten. Setzen Sie es am besten jetzt zurück."
+  },
+  "PricingPage": {
+    "pageTitle": "Preise",
+    "intro": "Die meisten DotSuite-Tools sind kostenlos und Open Source. DotShare und DotScramble haben kostenpflichtige Pläne für mehr Cloud-Funktionen; alle Preise stehen hier.",
+    "productPricing": "{product} – Preise",
+    "free": "Kostenlos",
+    "perMonth": "/ Monat",
+    "once": "einmalig",
+    "orYearly": "oder {price} pro Jahr",
+    "orLifetime": "oder einmalig {price}, lebenslang",
+    "renews": "Monats- oder Jahresabo, jederzeit kündbar",
+    "payOnce": "Oder einmal für einen Monat oder ein Jahr zahlen, ohne Verlängerung",
+    "choose": "{tier} wählen",
+    "dotshare": {
+      "intro": "Erweiterung, CLI und MCP-Server sind kostenlos. Die Pläne fügen geplantes Posten aus der DotSuite-Cloud hinzu.",
+      "free": "Direkt aus Editor, Terminal oder KI-Agent veröffentlichen und Planung ausprobieren.",
+      "pro": "Unbegrenzte Posts und Bilder, Video und bevorzugte Planung.",
+      "max": "Unbegrenztes Veröffentlichen, sofortige Planung und eigener Schlüssel."
+    },
+    "dotscramble": {
+      "intro": "Bild-Datenschutz für Linux. Die Grundwerkzeuge sind kostenlos; Max fügt die Premium-Werkzeuge hinzu.",
+      "free": "Die grundlegenden Datenschutzwerkzeuge, kostenlos und Open Source.",
+      "max": "Premium-Datenschutzwerkzeuge, Stapelverarbeitung und bis zu 2 Geräte."
+    },
+    "freeTitle": "Kostenlose Produkte",
+    "freeIntro": "Diese Tools kosten nichts. Für die Nutzung brauchst du weder Konto noch Zahlung.",
+    "notesTitle": "Gut zu wissen",
+    "noteCurrency": "Preise in US-Dollar. Je nach Wohnort kann beim Bezahlen Umsatzsteuer hinzukommen.",
+    "noteCancel": "Abos verlängern sich, bis du sie im Dashboard kündigst; der Zugang bleibt bis zum Ende des bezahlten Zeitraums.",
+    "noteTerms": "Käufe unterliegen unseren <terms>Nutzungsbedingungen</terms>, einschließlich Erstattungen.",
+    "noteContact": "Fragen zu einem Plan oder einer Zahlung? Schreib an <email></email>."
   }
 }

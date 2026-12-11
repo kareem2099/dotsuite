@@ -256,7 +256,8 @@
     "copyright": "© 2026 dotsuite.",
     "privacy": "Confidentialité",
     "deleteDotReminder": "Supprimer le compte DotReminder",
-    "terms": "Conditions"
+    "terms": "Conditions",
+    "pricing": "Tarifs"
   },
   "Common": {
     "loading": "Chargement...",
@@ -820,5 +821,36 @@
     "lockedHeading": "Compte temporairement verrouillé 🔒",
     "lockedBody": "Il y a eu trop de tentatives de connexion échouées sur votre compte dotsuite, nous l'avons donc verrouillé pendant {duration}. Vous pourrez vous reconnecter ensuite.",
     "lockedWarning": "Si ce n'était pas vous, quelqu'un essaie peut-être de deviner votre mot de passe. Il est conseillé de le réinitialiser maintenant."
+  },
+  "PricingPage": {
+    "pageTitle": "Tarifs",
+    "intro": "La plupart des outils DotSuite sont gratuits et open source. DotShare et DotScramble proposent des forfaits payants pour plus de fonctions cloud ; tous les prix sont ici.",
+    "productPricing": "Tarifs {product}",
+    "free": "Gratuit",
+    "perMonth": "/ mois",
+    "once": "une fois",
+    "orYearly": "ou {price} par an",
+    "orLifetime": "ou {price} une seule fois, à vie",
+    "renews": "Abonnement mensuel ou annuel, résiliable à tout moment",
+    "payOnce": "Ou payez une fois pour un mois ou un an, sans renouvellement",
+    "choose": "Choisir {tier}",
+    "dotshare": {
+      "intro": "L'extension, la CLI et le serveur MCP sont gratuits. Les forfaits ajoutent la publication planifiée depuis le cloud DotSuite.",
+      "free": "Publiez depuis votre éditeur, votre terminal ou un agent IA, et essayez la planification.",
+      "pro": "Publications et images illimitées, vidéo et planification prioritaire.",
+      "max": "Publication illimitée, planification instantanée et votre propre clé."
+    },
+    "dotscramble": {
+      "intro": "Confidentialité des images sous Linux. Les outils de base sont gratuits ; Max ajoute les outils premium.",
+      "free": "Les outils de confidentialité de base, gratuits et open source.",
+      "max": "Outils de confidentialité premium, traitement par lots et jusqu'à 2 appareils."
+    },
+    "freeTitle": "Produits gratuits",
+    "freeIntro": "Ces outils ne coûtent rien. Aucun compte ni paiement n'est nécessaire.",
+    "notesTitle": "Bon à savoir",
+    "noteCurrency": "Prix en dollars américains. Une taxe de vente ou TVA peut s'ajouter au paiement selon votre pays.",
+    "noteCancel": "Les abonnements se renouvellent jusqu'à leur résiliation depuis votre tableau de bord ; l'accès reste actif jusqu'à la fin de la période payée.",
+    "noteTerms": "Les achats suivent nos <terms>Conditions d'utilisation</terms>, y compris les remboursements.",
+    "noteContact": "Une question sur un forfait ou un paiement ? Écrivez à <email></email>."
   }
 }

@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { products as staticProducts } from "@/config/products";
 import { getProductDetails } from "@/lib/productData";
 import ProductClient from "./ProductClient";
+import ProductPricing, { PRICED_PRODUCTS } from "@/components/pricing/ProductPricing";
+import { getPublicCatalog } from "@/lib/pricing-catalog";
 import JsonLd from "@/components/JsonLd";
 import {
   LOCALES,
@@ -253,6 +255,11 @@ export default async function ProductDetailPage({
         locale={locale}
         slug={slug}
       />
+      {slug in PRICED_PRODUCTS && (
+        <div className="max-w-6xl mx-auto px-6 pb-16">
+          <ProductPricing product={slug} plans={await getPublicCatalog()} locale={locale} />
+        </div>
+      )}
     </>
   );
 }

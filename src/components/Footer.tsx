@@ -80,6 +80,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href={`/${locale}/pricing`} className="hover:text-(--primary) transition-colors">
+                  {t("pricing")}
+                </Link>
+              </li>
+              <li>
                 <Link href={`/${locale}/privacy`} className="hover:text-(--primary) transition-colors">
                   {t("privacy")}
                 </Link>

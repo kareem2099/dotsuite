@@ -155,7 +155,7 @@ export const products: IProduct[] = [
     githubRepo: "kareem2099/DotScramble",
     openDesktopUrl: "https://www.opendesktop.org/p/2362477/",
     hasLicense: true,
-    price: 5,
+    price: 10, // from $10 a month (DotScramble Max); the catalog in Core sets the real prices
     order: 8,
     translations: {
       en: { title: "DotScramble", description: "Powerful image privacy protection tool" },
