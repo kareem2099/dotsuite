@@ -16,6 +16,7 @@ const publicPages = [
   "/resend-verification",
   "/about",
   "/contact",
+  "/pricing",
   "/terms",
   ...mobileAppIds.flatMap(app => appDocuments.map(document => `/${app}/${document}`)),
   "/privacy",

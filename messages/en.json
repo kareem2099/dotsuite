@@ -256,7 +256,8 @@
     "copyright": "© 2026 dotsuite.",
     "privacy": "Privacy policy",
     "deleteDotReminder": "Delete DotReminder account",
-    "terms": "Terms"
+    "terms": "Terms",
+    "pricing": "Pricing"
   },
   "Common": {
     "loading": "Loading...",
@@ -820,5 +821,36 @@
     "lockedHeading": "Account temporarily locked 🔒",
     "lockedBody": "There were too many failed sign-in attempts on your dotsuite account, so we locked it for {duration}. You can sign in again after that.",
     "lockedWarning": "If this wasn't you, someone may be trying to guess your password. Resetting it now is a good idea."
+  },
+  "PricingPage": {
+    "pageTitle": "Pricing",
+    "intro": "Most DotSuite tools are free and open source. DotShare and DotScramble have paid plans for more cloud features; every price is listed here.",
+    "productPricing": "{product} pricing",
+    "free": "Free",
+    "perMonth": "/ month",
+    "once": "once",
+    "orYearly": "or {price} a year",
+    "orLifetime": "or {price} once, for life",
+    "renews": "Monthly or yearly subscription, cancel any time",
+    "payOnce": "Or pay once for a month or a year, with no renewal",
+    "choose": "Choose {tier}",
+    "dotshare": {
+      "intro": "The extension, CLI and MCP server are free. Plans add scheduled posting from DotSuite's cloud.",
+      "free": "Publish directly from your editor, terminal or AI agent, and try scheduling.",
+      "pro": "Unlimited posts and images, video, and priority scheduling.",
+      "max": "Unlimited publishing, instant scheduling, and your own key."
+    },
+    "dotscramble": {
+      "intro": "Image privacy for Linux. The core tools are free; Max adds the premium tools.",
+      "free": "The core privacy tools, free and open source.",
+      "max": "Premium privacy tools, batch processing, and up to 2 devices."
+    },
+    "freeTitle": "Free products",
+    "freeIntro": "These tools cost nothing. No account or payment is needed to use them.",
+    "notesTitle": "Good to know",
+    "noteCurrency": "Prices are in US dollars. Sales tax or VAT may be added at checkout, depending on where you live.",
+    "noteCancel": "Subscriptions renew until you cancel them from your dashboard; you keep access until the end of the period you paid for.",
+    "noteTerms": "Purchases follow our <terms>Terms of Service</terms>, including refunds.",
+    "noteContact": "Questions about a plan or a payment? Email <email></email>."
   }
 }
