@@ -63,15 +63,43 @@ export const products: IProduct[] = [
     extensionId: "dotenvy",
     category: "vscode",
     githubRepo: "kareem2099/dotenvy",
+    keywords: [
+      "dotenvy VS Code extension",
+      ".env manager VS Code",
+      "env file syntax highlighting VS Code",
+      "mask secrets .env VS Code",
+      "hide .env values screen share",
+      "dotenv autocomplete VS Code",
+    ],
     hasLicense: false,
     price: 0,
     order: 3,
     translations: {
-      en: { title: "DotEnvy", description: "Manage your .env files easily in VS Code" },
-      ar: { title: "DotEnvy", description: "إدارة ملفات .env بسهولة في VS Code" },
-      fr: { title: "DotEnvy", description: "Gérez vos fichiers .env dans VS Code" },
-      ru: { title: "DotEnvy", description: "Управление .env файлами в VS Code" },
-      de: { title: "DotEnvy", description: ".env Dateien in VS Code verwalten" },
+      en: {
+        title: "DotEnvy",
+        description:
+          "Free VS Code extension to manage .env files: mask sensitive secrets while screen sharing, validate keys, and edit environment variables safely",
+      },
+      ar: {
+        title: "DotEnvy",
+        description:
+          "إضافة VS Code مجانية لإدارة ملفات .env: إخفاء المفاتيح الحساسة أثناء مشاركة الشاشة والتحقق من متغيرات البيئة وتعديلها بأمان",
+      },
+      fr: {
+        title: "DotEnvy",
+        description:
+          "Extension VS Code gratuite pour gérer vos fichiers .env : masquez vos secrets en partage d'écran, validez les clés et éditez vos variables",
+      },
+      ru: {
+        title: "DotEnvy",
+        description:
+          "Бесплатное расширение VS Code для работы с .env: скрытие секретов при демонстрации экрана, проверка ключей и безопасное редактирование",
+      },
+      de: {
+        title: "DotEnvy",
+        description:
+          "Kostenlose VS Code-Erweiterung für .env-Dateien: Secrets beim Screen-Sharing maskieren, Schlüssel prüfen und Umgebungsvariablen sicher bearbeiten",
+      },
     },
   },
   {

@@ -147,6 +147,33 @@ export default async function BlogIndexPage({ params }: Props) {
           ))}
         </div>
 
+        {/* Cross-link to Personal Blog on freerave.dev */}
+        <aside className="mb-14 p-6 rounded-2xl border border-(--primary)/30 bg-(--card-bg) flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-(--primary) mb-1">
+              {locale === "ar" ? "مدونة المؤسّس الشخصية" : "Founder's Personal Blog"}
+            </p>
+            <h2 className="text-lg font-bold mb-1">
+              {locale === "ar"
+                ? "عايز تقرأ باقي المقالات التقنية ومقالات Dev.to؟"
+                : "Looking for 60+ general dev articles & Dev.to posts?"}
+            </h2>
+            <p className="text-sm text-(--text-muted)">
+              {locale === "ar"
+                ? "هنا بننشر أدلة استخدام منتجات DotSuite فقط — وباقي المقالات والشروحات الشخصية موجودة كاملة على freerave.dev."
+                : "This hub focuses exclusively on DotSuite product workflows. Read the full personal engineering blog and Dev.to archive on freerave.dev."}
+            </p>
+          </div>
+          <a
+            href="https://freerave.dev"
+            target="_blank"
+            rel="noopener"
+            className="px-5 py-2.5 rounded-xl bg-(--primary) text-(--background) text-sm font-semibold hover:bg-(--primary-hover) transition-colors shrink-0"
+          >
+            {locale === "ar" ? "زيارة freerave.dev ↗" : "Visit freerave.dev ↗"}
+          </a>
+        </aside>
+
         {/* Cross-link to Comparisons */}
         <section className="pt-10 border-t border-(--card-border)">
           <div className="flex items-center justify-between mb-5">

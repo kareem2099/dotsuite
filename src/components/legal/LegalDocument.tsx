@@ -6,7 +6,14 @@ import remarkGfm from "remark-gfm";
 import JsonLd from "@/components/JsonLd";
 import { getPrivacyLanguage, privacyLanguages, privacyLanguageNames } from "@/components/privacy/privacy-language";
 import { legalPaths, legalTexts, type LegalDoc } from "@/content/legal";
-import { SITE_URL, LOCALIZED_HOME_LABEL, buildAlternates, buildBreadcrumbSchema } from "@/lib/seo";
+import {
+  SITE_URL,
+  TWITTER_HANDLE,
+  LOCALIZED_HOME_LABEL,
+  buildAlternates,
+  buildOgImageUrl,
+  buildBreadcrumbSchema,
+} from "@/lib/seo";
 
 /**
  * The general Terms, Refund Policy and Privacy Policy: Markdown from content/legal, one
@@ -17,11 +24,32 @@ import { SITE_URL, LOCALIZED_HOME_LABEL, buildAlternates, buildBreadcrumbSchema 
 export function legalMetadata(doc: LegalDoc, locale: string): Metadata {
   const language = getPrivacyLanguage(locale);
   const { title, description } = legalTexts[language][doc];
+  const url = `${SITE_URL}/${language}${legalPaths[doc]}`;
+  const ogImage = buildOgImageUrl({
+    title,
+    subtitle: description,
+    brand: "dotsuite.dev",
+    locale: language,
+  });
   return {
     title,
     description,
     alternates: buildAlternates(language, legalPaths[doc]),
-    openGraph: { type: "article", title, description, url: `${SITE_URL}/${language}${legalPaths[doc]}` },
+    openGraph: {
+      type: "article",
+      title: `${title} | dotsuite`,
+      description,
+      url,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | dotsuite`,
+      description,
+      creator: TWITTER_HANDLE,
+      site: TWITTER_HANDLE,
+      images: [ogImage],
+    },
   };
 }
 
