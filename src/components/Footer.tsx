@@ -311,6 +311,15 @@ export default function Footer() {
               </a>
             </div>
             <div className="mt-4 flex flex-wrap gap-3 text-xs text-(--text-muted)">
+              <a
+                href="https://freerave.dev"
+                target="_blank"
+                rel="noopener"
+                className="hover:text-(--primary) transition-colors"
+              >
+                freerave.dev
+              </a>
+              <span aria-hidden="true">·</span>
               <a href="/rss.xml" className="hover:text-(--primary) transition-colors">
                 RSS Feed
               </a>

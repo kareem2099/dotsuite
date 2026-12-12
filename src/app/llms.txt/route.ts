@@ -22,6 +22,7 @@ export async function GET() {
     `- Full Context: ${SITE_URL}/llms-full.txt`,
     `- Sitemap: ${SITE_URL}/sitemap.xml`,
     `- RSS Feed: ${SITE_URL}/rss.xml`,
+    `- Founder & Portfolio: https://freerave.dev`,
     `- GitHub: https://github.com/kareem2099`,
     `- Support: ${SUPPORT_EMAIL}`,
     "- Languages: English (en), Arabic (ar), French (fr), German (de), Russian (ru)",

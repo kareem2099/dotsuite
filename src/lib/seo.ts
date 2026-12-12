@@ -34,6 +34,7 @@ export const OG_LOCALE_MAP: Record<SiteLocale, string> = {
 };
 
 export const SOCIAL_PROFILES = [
+  "https://freerave.dev",
   "https://github.com/kareem2099",
   "https://dev.to/freerave",
   "https://x.com/FreeRave2",
@@ -245,7 +246,8 @@ export function buildOrganizationSchema() {
       "@type": "Person",
       name: "Kareem",
       alternateName: "FreeRave",
-      url: "https://github.com/kareem2099",
+      url: "https://freerave.dev",
+      sameAs: ["https://github.com/kareem2099", "https://x.com/FreeRave2", "https://www.linkedin.com/in/freerave/"],
     },
     sameAs: [...SOCIAL_PROFILES],
     contactPoint: {
