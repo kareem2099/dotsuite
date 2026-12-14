@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { products as staticProducts } from "@/config/products";
+import { getFreeToolForProduct } from "@/config/free-tools";
 import { getProductDetails } from "@/lib/productData";
 import ProductClient from "./ProductClient";
 import ProductPricing, { PRICED_PRODUCTS } from "@/components/pricing/ProductPricing";
@@ -55,13 +56,10 @@ export async function generateMetadata({
   const isExtension = product.category === "vscode";
 
   // Root layout template appends `| dotsuite` automatically — do NOT duplicate it here
-  const pageTitle = `${title} — ${categoryLabel}`;
-  const seoDescription = buildLocalizedProductSeoDescription(
-    locale,
-    description,
-    product.category,
-    product.price > 0
-  );
+  const pageTitle = translation.seoTitle ?? `${title} — ${categoryLabel}`;
+  const seoDescription =
+    translation.seoDescription ??
+    buildLocalizedProductSeoDescription(locale, description, product.category, product.price > 0);
 
   const keywords = (
     isExtension
@@ -84,7 +82,7 @@ export async function generateMetadata({
     title,
     subtitle: description,
     category: product.category,
-    brand: "dotsuite",
+    brand: "dotsuite.dev",
     locale,
   });
 
@@ -201,7 +199,7 @@ export default async function ProductDetailPage({
     title: translation.title,
     subtitle: translation.description,
     category: product.category,
-    brand: "dotsuite",
+    brand: "dotsuite.dev",
     locale,
   });
 
@@ -234,16 +232,35 @@ export default async function ProductDetailPage({
   const relatedProducts = staticProducts
     .filter((p) => p.category === product.category && p._id !== product._id)
     .slice(0, 3);
+  const companionTool = getFreeToolForProduct(slug);
 
   return (
     <>
       <JsonLd data={[softwareAppSchema, breadcrumbSchema]} />
 
-      {slug === "dotghostboard" && (
-        <nav className="mx-auto max-w-6xl px-6 pt-4 text-sm">
-          <Link className="underline" href={`/${locale}/product/dotghostboard-android`}>
-            {locale === "ar" ? "نسخة DotGhostBoard لأندرويد" : "DotGhostBoard for Android"}
-          </Link>
+      {(slug === "dotghostboard" || companionTool) && (
+        <nav className="mx-auto max-w-5xl px-6 pt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
+          {slug === "dotghostboard" ? (
+            <Link className="underline hover:text-(--primary)" href={`/${locale}/product/dotghostboard-android`}>
+              {locale === "ar" ? "نسخة DotGhostBoard لأندرويد" : "DotGhostBoard for Android"}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {companionTool && (
+            <Link
+              href={`/${locale}/free-tools/${companionTool.slug}`}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-(--primary)/35 bg-(--primary)/10 text-(--primary) font-semibold text-xs hover:bg-(--primary) hover:text-(--background) transition-colors"
+            >
+              <span aria-hidden="true">{companionTool.icon}</span>
+              <span>
+                {locale === "ar"
+                  ? `جرّب الأداة المجانية: ${companionTool.shortName.ar}`
+                  : `Try Free Online Tool: ${companionTool.shortName[locale] ?? companionTool.shortName.en}`}
+              </span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
         </nav>
       )}
       <ProductClient

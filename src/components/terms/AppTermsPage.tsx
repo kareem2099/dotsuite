@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildOgImageUrl, fitMetaDescription, TWITTER_HANDLE } from "@/lib/seo";
 import ReactMarkdown from "react-markdown";
 import { privacyLanguages } from "@/components/privacy/privacy-language";
 import AppLegalNav from "@/components/mobile/AppLegalNav";
@@ -10,8 +11,10 @@ const ORIGIN = "https://dotsuite.dev";
 export function appTermsMetadata(app: AppTerms, locale: string): Metadata {
   const { language, title, labels } = getAppTerms(app, locale);
   const url = `${ORIGIN}${appTermsPath(app, language)}`;
+  const description = fitMetaDescription(labels.description);
+  const ogImage = buildOgImageUrl({ title, subtitle: description, category: "android", brand: "dotsuite.dev", locale: language });
   return {
-    title, description: labels.description,
+    title, description,
     alternates: {
       canonical: url,
       languages: {
@@ -19,7 +22,8 @@ export function appTermsMetadata(app: AppTerms, locale: string): Metadata {
         "x-default": `${ORIGIN}${appTermsPath(app, "en")}`,
       },
     },
-    openGraph: { title, description: labels.description, url, type: "article" },
+    openGraph: { title, description, url, type: "article", images: [{ url: ogImage, width: 1200, height: 630, alt: title }] },
+    twitter: { card: "summary_large_image", title, description, creator: TWITTER_HANDLE, site: TWITTER_HANDLE, images: [ogImage] },
   };
 }
 

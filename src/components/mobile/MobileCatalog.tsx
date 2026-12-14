@@ -18,7 +18,7 @@ export default function MobileCatalog({ locale }: { locale: string }) {
           return (
             <Link key={appId} href={mobileProductPath(language, appId)} className={styles.catalogCard} data-app={appId}>
               <div className={styles.catalogText}>
-                <Image src={mobileAsset(appId, "icon")} alt="" width={52} height={52} />
+                <Image src={mobileAsset(appId, "icon")} alt={`${app.name} icon`} width={52} height={52} />
                 <p>{t.apps[appId].category}</p>
                 <h3>{app.name}</h3>
                 <span>{t.details}<ArrowUpRight size={15} aria-hidden /></span>
@@ -26,7 +26,7 @@ export default function MobileCatalog({ locale }: { locale: string }) {
               <div className={styles.catalogArt} aria-hidden="true">
                 <Image
                   src={mobileAsset(appId, "home")}
-                  alt=""
+                  alt={`${app.name} home screen`}
                   width={720}
                   height={1490}
                   sizes="(max-width: 768px) 45vw, 220px"

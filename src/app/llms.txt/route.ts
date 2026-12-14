@@ -4,6 +4,8 @@ import { mobileAppCopy } from "@/config/mobile-app-copy";
 import { toolCategories } from "@/config/tool-categories";
 import { comparisons } from "@/config/comparisons";
 import { blogPosts } from "@/config/blog-posts";
+import { freeTools } from "@/config/free-tools";
+import { linuxConversions } from "@/config/linux-conversions";
 import { SITE_URL, TOTAL_PRODUCTS_COUNT } from "@/lib/seo";
 import { SUPPORT_EMAIL } from "@/lib/support";
 
@@ -16,7 +18,7 @@ export async function GET() {
   const lines: string[] = [
     "# dotsuite",
     "",
-    `> dotsuite builds ${TOTAL_PRODUCTS_COUNT} open-source VS Code extensions, privacy-first Linux & Python utilities, and offline-first Android apps trusted by 13,000+ developers worldwide.`,
+    `> dotsuite builds ${TOTAL_PRODUCTS_COUNT} open-source VS Code extensions, privacy-first Linux & Python utilities, and offline-first Android apps, downloaded 13,000+ times worldwide.`,
     "",
     `- Website: ${SITE_URL}`,
     `- Full Context: ${SITE_URL}/llms-full.txt`,
@@ -51,6 +53,13 @@ export async function GET() {
       const copy = mobileAppCopy.en.apps[id];
       return `- [${app.name}](${SITE_URL}${mobileProductPath("en", id)}): ${copy.intro}`;
     }),
+    "",
+    "## Free Online Developer & Privacy Tools (100% Client-Side)",
+    `- [Free Tools Hub](${SITE_URL}/en/free-tools): Zero-upload browser utilities for developers & Linux users`,
+    ...freeTools.map(
+      (t) => `- [${t.shortName.en}](${SITE_URL}/en/free-tools/${t.slug}): ${t.description.en}`
+    ),
+    `- [24 Linux Offline File Conversion Guides](${SITE_URL}/en/free-tools/linux-converter): ${linuxConversions.map((c) => `${c.from} to ${c.to}`).join(", ")}`,
     "",
     "## Comparisons & Alternatives",
     ...comparisons.map((c) => `- [${c.title}](${SITE_URL}/en/compare/${c.slug}): ${c.description}`),

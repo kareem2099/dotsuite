@@ -5,6 +5,9 @@ import { products as staticProducts } from "@/config/products";
 import { mobileApps, mobileProductPath } from "@/config/mobile-apps";
 import { mobileAppCopy } from "@/config/mobile-app-copy";
 import { toolCategories } from "@/config/tool-categories";
+import { freeTools } from "@/config/free-tools";
+import { blogPosts } from "@/config/blog-posts";
+import { DOTSHARE_RELEASE } from "@/components/dotshare/landing/dotshare-landing-copy";
 import JsonLd from "@/components/JsonLd";
 import {
   SITE_URL,
@@ -27,16 +30,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const titles: Record<string, string> = {
     en: "dotsuite — Open-Source VS Code Extensions, Linux Tools & Android Apps",
     ar: "dotsuite — إضافات VS Code وأدوات لينكس وتطبيقات أندرويد مفتوحة المصدر",
-    fr: "dotsuite — Extensions VS Code, Outils Linux & Apps Android Open Source",
-    de: "dotsuite — Open-Source VS Code-Erweiterungen, Linux-Tools & Android-Apps",
-    ru: "dotsuite — Open-Source расширения VS Code, утилиты Linux и приложения Android",
+    fr: "dotsuite — Extensions VS Code, Outils Linux & Apps Android",
+    de: "dotsuite — VS Code-Erweiterungen, Linux-Tools & Android-Apps",
+    ru: "dotsuite — Расширения VS Code, утилиты Linux и приложения Android",
   };
 
   const descriptions: Record<string, string> = {
-    en: `dotsuite builds the developer tools you wish existed. ${TOTAL_PRODUCTS_COUNT} VS Code extensions, Linux & Python utilities, and offline Android apps — downloaded 13,000+ times worldwide.`,
+    en: `dotsuite builds the developer tools you wish existed. ${TOTAL_PRODUCTS_COUNT} VS Code extensions, Linux & Python utilities, and offline Android apps, downloaded 13,000+ times.`,
     ar: `dotsuite تبني أدوات المطورين التي طالما تمنيتها. ${TOTAL_PRODUCTS_COUNT} أداة وتطبيق تشمل إضافات VS Code وأدوات لينكس و Python وتطبيقات أندرويد — حُمّلت أكثر من 13,000 مرة.`,
-    fr: `dotsuite crée les outils développeurs que vous souhaitiez avoir. ${TOTAL_PRODUCTS_COUNT} extensions VS Code, utilitaires Linux/Python et apps Android — téléchargées plus de 13 000 fois.`,
-    de: `dotsuite entwickelt die Entwickler-Tools, die Sie sich immer gewünscht haben. ${TOTAL_PRODUCTS_COUNT} VS Code-Erweiterungen, Linux-/Python-Tools und Android-Apps — über 13.000 Downloads.`,
+    fr: `dotsuite crée les outils dont les développeurs rêvaient. ${TOTAL_PRODUCTS_COUNT} extensions VS Code, utilitaires Linux/Python et apps Android — téléchargées plus de 13 000 fois.`,
+    de: `dotsuite baut die Entwickler-Tools, die Sie sich gewünscht haben. ${TOTAL_PRODUCTS_COUNT} VS Code-Erweiterungen, Linux-/Python-Tools und Android-Apps — über 13.000 Downloads.`,
     ru: `dotsuite создаёт инструменты разработчика, о которых вы мечтали. ${TOTAL_PRODUCTS_COUNT} расширений VS Code, утилит Linux/Python и Android-приложений — более 13 000 загрузок.`,
   };
 
@@ -77,13 +80,42 @@ const STATS = [
   { value: "62+", labelKey: "statArticles" },
 ] as const;
 
-const TRUST_BADGE_COPY: Record<string, { before: string; after: string }> = {
-  en: { before: "Trusted by", after: "developers worldwide" },
-  ar: { before: "موثوق من أكثر من", after: "مطور حول العالم" },
-  fr: { before: "Utilisé par", after: "développeurs dans le monde" },
-  de: { before: "Vertraut von", after: "Entwicklern weltweit" },
-  ru: { before: "Нам доверяют", after: "разработчиков по всему миру" },
+// The hero badge announces the latest flagship release (the download count lives in the stats bar)
+const RELEASE_BADGE_COPY: Record<string, { label: string; text: string }> = {
+  en: { label: "New", text: "publish from your AI agent" },
+  ar: { label: "جديد", text: "انشر مباشرة من الـ AI agent" },
+  fr: { label: "Nouveau", text: "publiez depuis votre agent IA" },
+  de: { label: "Neu", text: "direkt aus deinem KI-Agenten posten" },
+  ru: { label: "Новое", text: "публикуйте прямо из ИИ-агента" },
 };
+
+const HOME_SECTIONS_COPY: Record<string, {
+  toolsLabel: string; toolsTitle: string; toolsSubtitle: string; allTools: string;
+  guidesLabel: string; guidesTitle: string; guidesSubtitle: string; allGuides: string;
+}> = {
+  en: {
+    toolsLabel: "Free tools", toolsTitle: "Free developer tools in your browser", toolsSubtitle: "No sign-up and no uploads: everything runs locally on your device.", allTools: "All free tools",
+    guidesLabel: "Guides", guidesTitle: "Latest engineering guides", guidesSubtitle: "Hands-on articles on VS Code, MCP and AI agents, Linux and security.", allGuides: "All guides",
+  },
+  ar: {
+    toolsLabel: "أدوات مجانية", toolsTitle: "أدوات مجانية للمطورين في المتصفح", toolsSubtitle: "بدون تسجيل وبدون رفع ملفات: كل شيء يعمل محلياً على جهازك.", allTools: "كل الأدوات المجانية",
+    guidesLabel: "أدلة", guidesTitle: "أحدث الأدلة الهندسية", guidesSubtitle: "مقالات عملية عن VS Code وMCP والـ AI agents ولينكس والأمان (بالإنجليزية).", allGuides: "كل الأدلة",
+  },
+  fr: {
+    toolsLabel: "Outils gratuits", toolsTitle: "Outils gratuits pour développeurs, dans le navigateur", toolsSubtitle: "Sans inscription ni envoi de fichiers : tout s'exécute sur votre appareil.", allTools: "Tous les outils gratuits",
+    guidesLabel: "Guides", guidesTitle: "Derniers guides techniques", guidesSubtitle: "Articles pratiques sur VS Code, MCP et les agents IA, Linux et la sécurité (en anglais).", allGuides: "Tous les guides",
+  },
+  de: {
+    toolsLabel: "Kostenlose Tools", toolsTitle: "Kostenlose Entwickler-Tools im Browser", toolsSubtitle: "Ohne Anmeldung und ohne Uploads: alles läuft lokal auf Ihrem Gerät.", allTools: "Alle kostenlosen Tools",
+    guidesLabel: "Guides", guidesTitle: "Neueste Engineering-Guides", guidesSubtitle: "Praxisartikel zu VS Code, MCP und KI-Agenten, Linux und Sicherheit (auf Englisch).", allGuides: "Alle Guides",
+  },
+  ru: {
+    toolsLabel: "Бесплатные инструменты", toolsTitle: "Бесплатные инструменты разработчика в браузере", toolsSubtitle: "Без регистрации и загрузки файлов: всё работает локально на вашем устройстве.", allTools: "Все бесплатные инструменты",
+    guidesLabel: "Гайды", guidesTitle: "Свежие инженерные гайды", guidesSubtitle: "Практические статьи о VS Code, MCP и ИИ-агентах, Linux и безопасности (на английском).", allGuides: "Все гайды",
+  },
+};
+
+const HOME_FREE_TOOL_SLUGS = ["social-post-checker", "env-validator", "curl-converter", "linux-converter"] as const;
 
 const WHY_FEATURES = [
   {
@@ -134,7 +166,10 @@ export default async function HomePage({ params }: Props) {
   const { locale: rawLocale } = await params;
   const locale = normalizeLocale(rawLocale);
   const t = await getTranslations({ locale, namespace: "Home" });
-  const trustBadge = TRUST_BADGE_COPY[locale] ?? TRUST_BADGE_COPY.en;
+  const releaseBadge = RELEASE_BADGE_COPY[locale] ?? RELEASE_BADGE_COPY.en;
+  const sections = HOME_SECTIONS_COPY[locale] ?? HOME_SECTIONS_COPY.en;
+  const homeFreeTools = HOME_FREE_TOOL_SLUGS.flatMap((slug) => freeTools.filter((tool) => tool.slug === slug));
+  const latestGuides = [...blogPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3);
 
   // Curated flagship mix across VS Code, Linux/Python, AI/MCP, and Android (100% SSR HTML)
   const featuredCards = [
@@ -243,13 +278,21 @@ export default async function HomePage({ params }: Props) {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-(--primary)/10 rounded-full blur-[100px] pointer-events-none" />
 
           <div className="relative max-w-6xl mx-auto px-6 py-28 text-center">
-            {/* Trust badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 mb-8 text-sm font-medium
-                            bg-(--card-bg) border border-(--card-border) rounded-full
-                            text-(--text-muted) shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-(--primary) animate-pulse" />
-              {trustBadge.before} <strong className="text-(--foreground) mx-1">13,000+</strong> {trustBadge.after}
-            </div>
+            {/* Release badge */}
+            <Link
+              href={`/${locale}/product/dotshare`}
+              id="hero-release-badge"
+              className="inline-flex items-center gap-2 px-4 py-2 mb-8 text-sm font-medium
+                         bg-(--card-bg) border border-(--card-border) rounded-full
+                         text-(--text-muted) shadow-sm hover:border-(--primary) transition-colors"
+            >
+              <span className="w-2 h-2 shrink-0 rounded-full bg-(--primary) animate-pulse" />
+              <strong className="text-(--foreground) whitespace-nowrap">{releaseBadge.label}:</strong>
+              <span dir="ltr" className="whitespace-nowrap">DotShare {DOTSHARE_RELEASE.version}</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
+              <span className="hidden sm:inline">{releaseBadge.text}</span>
+              <span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span>
+            </Link>
 
             <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-[1.12] tracking-tight">
               {t("heroLine1")}{" "}
@@ -403,6 +446,68 @@ export default async function HomePage({ params }: Props) {
                 </Link>
               );
             })}
+          </div>
+        </section>
+
+        {/* ═══════════════════════════════════════════════════════════════════
+            FREE TOOLS + LATEST GUIDES (crawlable links to tools and articles)
+        ═══════════════════════════════════════════════════════════════════ */}
+        <section className="max-w-6xl mx-auto px-6 pb-24" aria-labelledby="free-tools-heading">
+          <div className="text-center mb-10">
+            <span className="text-xs font-semibold uppercase tracking-widest text-(--primary) mb-3 block">
+              {sections.toolsLabel}
+            </span>
+            <h2 id="free-tools-heading" className="text-3xl md:text-4xl font-bold mb-4">{sections.toolsTitle}</h2>
+            <p className="text-(--text-muted) max-w-xl mx-auto">{sections.toolsSubtitle}</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {homeFreeTools.map((tool) => (
+              <Link
+                key={tool.slug}
+                href={`/${locale}/free-tools/${tool.slug}`}
+                className="p-5 rounded-xl border border-(--card-border) bg-(--card-bg) hover:border-(--primary) transition-colors"
+              >
+                <div className="text-2xl mb-3" aria-hidden="true">{tool.icon}</div>
+                <h3 className="font-semibold text-sm text-(--foreground) mb-1">{tool.shortName[locale] ?? tool.shortName.en}</h3>
+                <p className="text-xs text-(--text-muted) leading-relaxed line-clamp-3">{tool.description[locale] ?? tool.description.en}</p>
+              </Link>
+            ))}
+          </div>
+          <div className="text-center mt-6">
+            <Link href={`/${locale}/free-tools`} className="text-sm font-medium text-(--primary) hover:underline">
+              {sections.allTools} →
+            </Link>
+          </div>
+
+          <div className="text-center mt-20 mb-10">
+            <span className="text-xs font-semibold uppercase tracking-widest text-(--primary) mb-3 block">
+              {sections.guidesLabel}
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">{sections.guidesTitle}</h2>
+            <p className="text-(--text-muted) max-w-xl mx-auto">{sections.guidesSubtitle}</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-4">
+            {latestGuides.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/en/blog/${post.slug}`}
+                lang="en"
+                dir="ltr"
+                className="p-5 rounded-xl border border-(--card-border) bg-(--card-bg) hover:border-(--primary) transition-colors text-left"
+              >
+                <span className="text-[11px] font-semibold uppercase tracking-wide text-(--primary)">{post.category}</span>
+                <h3 className="font-semibold text-base text-(--foreground) mt-2 mb-2 leading-snug">{post.title}</h3>
+                <p className="text-xs text-(--text-muted) leading-relaxed line-clamp-3">{post.description}</p>
+                <span className="block mt-3 text-[11px] text-(--text-muted)">
+                  {post.readingTimeMinutes} min read
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="text-center mt-6">
+            <Link href={`/${locale}/blog`} className="text-sm font-medium text-(--primary) hover:underline">
+              {sections.allGuides} →
+            </Link>
           </div>
         </section>
 

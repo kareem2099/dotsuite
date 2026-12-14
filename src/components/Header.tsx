@@ -20,12 +20,32 @@ export default function Header() {
   const tNav = useTranslations("Navigation");
 
   const blogLabel = locale === "ar" ? "المدونة" : locale === "ru" ? "Блог" : "Blog";
+  const freeToolsLabel =
+    locale === "ar"
+      ? "أدوات مجانية"
+      : locale === "fr"
+        ? "Outils gratuits"
+        : locale === "de"
+          ? "Gratis-Tools"
+          : locale === "ru"
+            ? "Инструменты"
+            : "Free Tools";
+  const pricingLabel =
+    locale === "ar"
+      ? "الأسعار"
+      : locale === "fr"
+        ? "Tarifs"
+        : locale === "de"
+          ? "Preise"
+          : locale === "ru"
+            ? "Цены"
+            : "Pricing";
   const navLinks = [
     { href: `/${locale}`, label: tNav("home") },
     { href: `/${locale}/product`, label: tNav("product") },
+    { href: `/${locale}/free-tools`, label: freeToolsLabel },
     { href: `/${locale}/blog`, label: blogLabel },
-    { href: `/${locale}/about`, label: tNav("about") },
-    { href: `/${locale}/contact`, label: tNav("contact") },
+    { href: `/${locale}/pricing`, label: pricingLabel },
   ];
 
   const handleSearch = (e: React.FormEvent) => {

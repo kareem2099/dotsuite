@@ -15,16 +15,44 @@ import {
 
 type Props = { params: Promise<{ locale: string }> };
 
+const COMPARE_INDEX_COPY: Record<string, Record<"metaTitle" | "heading" | "description" | "subtitle", string>> = {
+  en: {
+    metaTitle: "Developer Tool Comparisons & Alternatives",
+    heading: "Tool Comparisons & Open-Source Alternatives",
+    description: "Honest, feature-by-feature comparisons of dotsuite's open-source tools against Postman, Thunder Client, CloudConvert, TruffleHog, Buffer, and Hevy.",
+    subtitle: "Side-by-side comparisons explaining where dotsuite shines — and when an alternative might fit your team better.",
+  },
+  ar: {
+    metaTitle: "مقارنات وبدائل أدوات المطورين",
+    heading: "مقارنات وبدائل أدوات المطورين",
+    description: "مقارنات شفافة بين أدوات dotsuite مفتوحة المصدر وأشهر البدائل مثل Postman و Buffer و TruffleHog و Hevy.",
+    subtitle: "مقارنات عملية وشفافة تساعدك تختار الأداة الأنسب لشغلك، مع توضيح متى تستخدم أدوات dotsuite ومتى تختار البدائل.",
+  },
+  fr: {
+    metaTitle: "Comparatifs d'outils et alternatives open source",
+    heading: "Comparatifs d'outils et alternatives open source",
+    description: "Comparatifs honnêtes, fonction par fonction, des outils open source de dotsuite face à Postman, Thunder Client, CloudConvert, TruffleHog, Buffer et Hevy.",
+    subtitle: "Des comparatifs côte à côte : où dotsuite excelle, et quand une alternative conviendra mieux à votre équipe (articles en anglais).",
+  },
+  de: {
+    metaTitle: "Tool-Vergleiche & Open-Source-Alternativen",
+    heading: "Tool-Vergleiche & Open-Source-Alternativen",
+    description: "Ehrliche Vergleiche, Funktion für Funktion, der Open-Source-Tools von dotsuite mit Postman, Thunder Client, CloudConvert, TruffleHog, Buffer und Hevy.",
+    subtitle: "Direkte Vergleiche: wo dotsuite glänzt und wann eine Alternative besser zu Ihrem Team passt (Artikel auf Englisch).",
+  },
+  ru: {
+    metaTitle: "Сравнения инструментов и open-source альтернативы",
+    heading: "Сравнения инструментов и open-source альтернативы",
+    description: "Честные сравнения open-source инструментов dotsuite с Postman, Thunder Client, CloudConvert, TruffleHog, Buffer и Hevy по каждой функции.",
+    subtitle: "Сравнения бок о бок: где dotsuite сильнее, а когда вашей команде лучше подойдёт альтернатива (статьи на английском).",
+  },
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = normalizeLocale((await params).locale);
-  const title =
-    locale === "ar"
-      ? "مقارنات وبدائل أدوات المطورين"
-      : "Developer Tool Comparisons & Open-Source Alternatives";
-  const description =
-    locale === "ar"
-      ? "مقارنات شفافة بين أدوات DotSuite مفتوحة المصدر وأشهر البدائل مثل Postman و Buffer و TruffleHog و Hevy."
-      : "Honest, feature-by-feature comparisons of DotSuite's open-source tools against Postman, Thunder Client, CloudConvert, TruffleHog, Buffer, and Hevy.";
+  const copy = COMPARE_INDEX_COPY[locale] ?? COMPARE_INDEX_COPY.en;
+  const title = copy.metaTitle;
+  const description = copy.description;
   const ogImage = buildOgImageUrl({
     title,
     subtitle: description,
@@ -57,10 +85,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ComparisonsIndexPage({ params }: Props) {
   const locale = normalizeLocale((await params).locale);
-  const title =
-    locale === "ar"
-      ? "مقارنات وبدائل أدوات المطورين"
-      : "Tool Comparisons & Open-Source Alternatives";
+  const copy = COMPARE_INDEX_COPY[locale] ?? COMPARE_INDEX_COPY.en;
+  const title = copy.heading;
 
   const listSchema = buildItemListSchema({
     name: title,
@@ -87,9 +113,7 @@ export default async function ComparisonsIndexPage({ params }: Props) {
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">{title}</h1>
           <p className="text-lg text-(--text-muted) leading-relaxed">
-            {locale === "ar"
-              ? "مقارنات عملية وشفافة تساعدك تختار الأداة الأنسب لشغلك، مع توضيح متى تستخدم أدوات DotSuite ومتى تختار البدائل."
-              : "Side-by-side comparisons explaining where DotSuite shines — and when an alternative might fit your team better."}
+            {copy.subtitle}
           </p>
         </header>
 
@@ -97,7 +121,7 @@ export default async function ComparisonsIndexPage({ params }: Props) {
           {comparisons.map((guide) => (
             <Link
               key={guide.slug}
-              href={`/${locale}/compare/${guide.slug}`}
+              href={`/en/compare/${guide.slug}`}
               className="group p-6 rounded-xl border border-(--card-border) bg-(--card-bg) hover:border-(--primary) hover:-translate-y-0.5 transition-all flex flex-col justify-between"
             >
               <div>

@@ -101,7 +101,7 @@ export default function DotShredzillaLanding({ locale }: { locale: string }) {
       <section className={styles.hero} aria-labelledby="sz-hero-title">
         <div className={styles.heroIntro}>
           <div className={styles.brandRow}>
-            <Image src={mobileAsset("dotshredzilla", "icon")} alt="" width={56} height={56} />
+            <Image src={mobileAsset("dotshredzilla", "icon")} alt="DotShredzilla icon" width={56} height={56} />
             <div>
               <p className={styles.brandTag}>{copy.eyebrow}</p>
               <p className={styles.brandName}>{app.name}</p>
@@ -136,7 +136,7 @@ export default function DotShredzillaLanding({ locale }: { locale: string }) {
           <div className={`${styles.phoneFrame} ${styles.heroPhoneBack}`}>
             <Image
               src={mobileAsset("dotshredzilla", "home")}
-              alt=""
+              alt="DotShredzilla home screen"
               width={720}
               height={1584}
               sizes="(max-width: 768px) 45vw, 260px"
@@ -145,7 +145,7 @@ export default function DotShredzillaLanding({ locale }: { locale: string }) {
           <div className={`${styles.phoneFrame} ${styles.heroPhoneFront}`}>
             <Image
               src={mobileAsset("dotshredzilla", "heatmap")}
-              alt=""
+              alt="DotShredzilla muscle heatmap"
               width={720}
               height={1584}
               sizes="(max-width: 768px) 55vw, 300px"

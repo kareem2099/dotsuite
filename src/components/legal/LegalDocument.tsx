@@ -13,6 +13,7 @@ import {
   buildAlternates,
   buildOgImageUrl,
   buildBreadcrumbSchema,
+  fitMetaDescription,
 } from "@/lib/seo";
 
 /**
@@ -23,7 +24,8 @@ import {
 
 export function legalMetadata(doc: LegalDoc, locale: string): Metadata {
   const language = getPrivacyLanguage(locale);
-  const { title, description } = legalTexts[language][doc];
+  const { title } = legalTexts[language][doc];
+  const description = fitMetaDescription(legalTexts[language][doc].description);
   const url = `${SITE_URL}/${language}${legalPaths[doc]}`;
   const ogImage = buildOgImageUrl({
     title,

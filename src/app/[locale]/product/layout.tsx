@@ -9,6 +9,14 @@ import {
   normalizeLocale,
 } from "@/lib/seo";
 
+const CATALOG_SEO_TITLES: Record<string, string> = {
+  en: "All Products: VS Code, Linux & Android Tools",
+  ar: "كل المنتجات: أدوات VS Code ولينكس وأندرويد",
+  de: "Alle Produkte: Tools für VS Code, Linux & Android",
+  fr: "Tous les produits : outils VS Code, Linux et Android",
+  ru: "Все продукты: инструменты для VS Code, Linux и Android",
+};
+
 type Props = {
   params: Promise<{ locale: string }>;
   children: React.ReactNode;
@@ -19,12 +27,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = normalizeLocale(rawLocale);
 
   const copy = mobileAppCopy[getPrivacyLanguage(locale)];
-  const title = copy.catalog;
+  // Search title: names what's in the catalog (copy.catalog stays the on-page label)
+  const title = CATALOG_SEO_TITLES[getPrivacyLanguage(locale)] ?? copy.catalog;
   const description = copy.catalogIntro;
   const ogImageUrl = buildOgImageUrl({
     title,
     subtitle: description,
-    brand: "dotsuite",
+    brand: "dotsuite.dev",
     locale,
   });
 

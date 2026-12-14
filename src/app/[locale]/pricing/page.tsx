@@ -6,7 +6,7 @@ import ProductPricing, { PRICED_PRODUCTS, productTitle } from "@/components/pric
 import { products } from "@/config/products";
 import { getPublicCatalog } from "@/lib/pricing-catalog";
 import { SUPPORT_EMAIL } from "@/lib/support";
-import { SITE_URL, LOCALIZED_HOME_LABEL, normalizeLocale, buildAlternates, buildBreadcrumbSchema } from "@/lib/seo";
+import { SITE_URL, TWITTER_HANDLE, LOCALIZED_HOME_LABEL, normalizeLocale, buildAlternates, buildBreadcrumbSchema, buildOgImageUrl, fitMetaDescription } from "@/lib/seo";
 
 // Every product's prices on one page; each product page shows its own section too.
 export const revalidate = 300;
@@ -16,11 +16,22 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = normalizeLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "PricingPage" });
+  const title = t("metaTitle");
+  const description = fitMetaDescription(t("intro"));
+  const image = buildOgImageUrl({ title: t("pageTitle"), subtitle: description, brand: "dotsuite.dev", locale });
   return {
-    title: t("pageTitle"),
-    description: t("intro"),
+    title,
+    description,
     alternates: buildAlternates(locale, "/pricing"),
-    openGraph: { type: "website", title: t("pageTitle"), description: t("intro"), url: `${SITE_URL}/${locale}/pricing` },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: `${SITE_URL}/${locale}/pricing`,
+      siteName: "dotsuite",
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
+    },
+    twitter: { card: "summary_large_image", title, description, creator: TWITTER_HANDLE, site: TWITTER_HANDLE, images: [image] },
   };
 }
 

@@ -4,6 +4,8 @@ import { appDocuments, mobileApps, mobileAppIds, mobileAsset, mobileProductPath 
 import { toolCategories } from "@/config/tool-categories";
 import { comparisons } from "@/config/comparisons";
 import { blogPosts } from "@/config/blog-posts";
+import { freeTools } from "@/config/free-tools";
+import { LINUX_CONVERSIONS_UPDATED, linuxConversions } from "@/config/linux-conversions";
 import { docsHref, getDocsIndex } from "@/lib/productDocs";
 import {
   LOCALES,
@@ -29,6 +31,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }> = [
     { path: "", priority: 1.0, changeFrequency: "weekly", lastModified: SITE_LAST_MODIFIED },
     { path: "/product", priority: 0.95, changeFrequency: "weekly", lastModified: SITE_LAST_MODIFIED },
+    {
+      path: "/free-tools",
+      priority: 0.92,
+      changeFrequency: "weekly",
+      // The hub changes when any tool does
+      lastModified: freeTools.map((tool) => tool.updatedAt).sort().at(-1) ?? SITE_LAST_MODIFIED,
+    },
+    ...freeTools.map((tool) => ({
+      path: `/free-tools/${tool.slug}`,
+      priority: 0.88,
+      changeFrequency: "monthly" as const,
+      lastModified: tool.updatedAt,
+    })),
     { path: "/compare", priority: 0.85, changeFrequency: "monthly", lastModified: SITE_LAST_MODIFIED },
     { path: "/blog", priority: 0.85, changeFrequency: "weekly", lastModified: SITE_LAST_MODIFIED },
     { path: "/about", priority: 0.7, changeFrequency: "monthly", lastModified: SITE_LAST_MODIFIED },
@@ -84,7 +99,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       title: product.translations.en.title,
       subtitle: product.translations.en.description,
       category: product.category,
-      brand: "dotsuite",
+      brand: "dotsuite.dev",
     }).replaceAll("&", "&amp;");
 
     for (const locale of LOCALES) {
@@ -151,6 +166,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: post.updatedAt,
       changeFrequency: "monthly",
       priority: 0.8,
+    });
+  }
+
+  // ─── 6b. Programmatic Linux conversion guides for DotMorph (canonical EN)
+  for (const conv of linuxConversions) {
+    entries.push({
+      url: `${SITE_URL}/en/free-tools/linux-converter/${conv.slug}`,
+      lastModified: conv.updatedAt ?? LINUX_CONVERSIONS_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.82,
     });
   }
 

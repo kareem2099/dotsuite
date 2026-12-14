@@ -3,6 +3,8 @@ import { mobileApps, mobileAppIds, mobileProductPath } from "@/config/mobile-app
 import { mobileAppCopy } from "@/config/mobile-app-copy";
 import { comparisons } from "@/config/comparisons";
 import { blogPosts } from "@/config/blog-posts";
+import { freeTools } from "@/config/free-tools";
+import { linuxConversions } from "@/config/linux-conversions";
 import { docsHref, getDocsIndex } from "@/lib/productDocs";
 import { SITE_URL, TOTAL_PRODUCTS_COUNT } from "@/lib/seo";
 import { SUPPORT_EMAIL } from "@/lib/support";
@@ -114,6 +116,20 @@ export async function GET() {
     sections.push(`- Summary: ${b.description}`);
     sections.push("");
   }
+
+  sections.push("---", "", "## 5. Free Browser Utilities & Linux Conversion Guides", "");
+  for (const t of freeTools) {
+    sections.push(`### ${t.title.en}`);
+    sections.push(`- URL: ${SITE_URL}/en/free-tools/${t.slug}`);
+    sections.push(`- Companion Product: ${t.productName} (${SITE_URL}/en/product/${t.productSlug})`);
+    sections.push(`- Summary: ${t.description.en}`);
+    sections.push("");
+  }
+  sections.push("### Linux Offline File Conversion Guides (DotMorph)");
+  for (const c of linuxConversions) {
+    sections.push(`- [${c.from} → ${c.to} on Linux](${SITE_URL}/en/free-tools/linux-converter/${c.slug}): \`${c.cliCommand}\``);
+  }
+  sections.push("");
 
   return new Response(sections.join("\n"), {
     headers: {

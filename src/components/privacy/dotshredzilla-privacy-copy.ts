@@ -267,7 +267,7 @@ export const dotShredzillaDeletionCopy = {
     "ending": "\nBitte erklären Sie die Schritte zur Bestätigung der Kontoinhaberschaft und bestätigen Sie den Abschluss per E-Mail. Mir ist bewusst, dass eine abgeschlossene Löschung endgültig ist."
   },
   "fr": {
-    "title": "Supprimer votre compte DotShredzilla et les données associées",
+    "title": "Supprimer le compte et les données DotShredzilla",
     "intro": "Vous pouvez supprimer votre compte et vos données à tout moment, même après avoir désinstallé l'application. Un compte DotSuite n'est pas nécessaire.",
     "inApp": "Le plus rapide : dans l'application, ouvrez Settings, puis Account, puis Delete account. Votre compte et toutes les données listées ci-dessous sont supprimés immédiatement. Il peut vous être demandé de vous reconnecter avant.",
     "scope": "Ce qui est supprimé",

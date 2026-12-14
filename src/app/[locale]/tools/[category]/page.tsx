@@ -19,6 +19,7 @@ import {
   buildOgImageUrl,
   buildBreadcrumbSchema,
   buildItemListSchema,
+  fitMetaDescription,
 } from "@/lib/seo";
 
 type Props = {
@@ -30,6 +31,14 @@ export async function generateStaticParams() {
     LOCALES.map((locale) => ({ locale, category: cat.slug }))
   );
 }
+
+const CATEGORY_HEADINGS: Record<string, { faq: string; others: string }> = {
+  en: { faq: "Frequently Asked Questions", others: "Explore Other Tool Categories" },
+  ar: { faq: "أسئلة شائعة", others: "تصفح فئات أخرى" },
+  fr: { faq: "Questions fréquentes", others: "Explorer les autres catégories" },
+  de: { faq: "Häufige Fragen", others: "Weitere Kategorien entdecken" },
+  ru: { faq: "Частые вопросы", others: "Другие категории инструментов" },
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: rawLocale, category: slug } = await params;
@@ -48,13 +57,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: copy.metaTitle,
-    description: copy.description,
+    description: fitMetaDescription(copy.metaDescription ?? copy.description),
     keywords: copy.keywords,
     alternates: buildAlternates(locale, `/tools/${category.slug}`),
     openGraph: {
       type: "website",
       title: `${copy.metaTitle} | dotsuite`,
-      description: copy.description,
+      description: fitMetaDescription(copy.metaDescription ?? copy.description),
       url: `${SITE_URL}/${locale}/tools/${category.slug}`,
       siteName: "dotsuite",
       images: [{ url: ogImage, width: 1200, height: 630, alt: copy.title }],
@@ -62,7 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: `${copy.metaTitle} | dotsuite`,
-      description: copy.description,
+      description: fitMetaDescription(copy.metaDescription ?? copy.description),
       creator: TWITTER_HANDLE,
       site: TWITTER_HANDLE,
       images: [ogImage],
@@ -225,11 +234,25 @@ export default async function ToolCategoryPage({ params }: Props) {
           </section>
         )}
 
+        {/* Explainer */}
+        {copy.guide && copy.guide.length > 0 && (
+          <section className="max-w-3xl mb-14 space-y-8">
+            {copy.guide.map((part) => (
+              <div key={part.title}>
+                <h2 className="text-2xl font-bold mb-3">{part.title}</h2>
+                {part.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="text-(--text-muted) leading-relaxed mb-3">{paragraph}</p>
+                ))}
+              </div>
+            ))}
+          </section>
+        )}
+
         {/* FAQs */}
         {copy.faqs.length > 0 && (
           <section className="max-w-3xl mb-14" aria-labelledby="cat-faq-heading">
             <h2 id="cat-faq-heading" className="text-2xl font-bold mb-5">
-              {locale === "ar" ? "أسئلة شائعة" : "Frequently Asked Questions"}
+              {CATEGORY_HEADINGS[locale]?.faq ?? CATEGORY_HEADINGS.en.faq}
             </h2>
             <div className="space-y-4">
               {copy.faqs.map((faq) => (
@@ -249,7 +272,7 @@ export default async function ToolCategoryPage({ params }: Props) {
         {/* Cross-category navigation */}
         <section className="pt-10 border-t border-(--card-border)">
           <h2 className="text-lg font-semibold mb-4">
-            {locale === "ar" ? "تصفح فئات أخرى" : "Explore Other Tool Categories"}
+            {CATEGORY_HEADINGS[locale]?.others ?? CATEGORY_HEADINGS.en.others}
           </h2>
           <div className="flex flex-wrap gap-3">
             {toolCategories

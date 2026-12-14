@@ -3,8 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, FileText, Mail, Shield, Trash2 } from "lucide-react";
 import { getPrivacyLanguage } from "@/components/privacy/privacy-language";
+import { appPrivacySummary } from "@/components/privacy/AppPrivacy";
 import { mobileAppCopy } from "@/config/mobile-app-copy";
 import { mobileApps, mobileAsset, mobileDocumentPath, mobileProductPath, type MobileAppId } from "@/config/mobile-apps";
+import { getFreeToolForProduct } from "@/config/free-tools";
 import { SUPPORT_EMAIL } from "@/lib/support";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -16,13 +18,15 @@ import {
   buildOgImageUrl,
   buildMobileApplicationSchema,
   buildBreadcrumbSchema,
+  fitMetaDescription,
 } from "@/lib/seo";
 import styles from "./mobile.module.css";
 
 export function mobileProductMetadata(appId: MobileAppId, locale: string): Metadata {
   const language = getPrivacyLanguage(locale);
   const app = mobileApps[appId];
-  const { category, intro } = mobileAppCopy[language].apps[appId];
+  const { category, intro: fullIntro } = mobileAppCopy[language].apps[appId];
+  const intro = fitMetaDescription(fullIntro);
   const title = `${app.name} — ${category}`;
   const pathWithoutLocale = mobileProductPath("", appId);
   const fullUrl = `${SITE_URL}${mobileProductPath(language, appId)}`;
@@ -73,16 +77,30 @@ export function mobileProductMetadata(appId: MobileAppId, locale: string): Metad
   };
 }
 
+const PRIVACY_SUMMARY_TITLE: Record<string, string> = {
+  en: "Privacy at a glance",
+  ar: "الخصوصية باختصار",
+  de: "Datenschutz auf einen Blick",
+  fr: "La confidentialité en bref",
+  ru: "Конфиденциальность вкратце",
+};
+
 export default function MobileProduct({ appId, locale }: { appId: MobileAppId; locale: string }) {
   const language = getPrivacyLanguage(locale);
   const t = mobileAppCopy[language];
   const app = mobileApps[appId];
   const copy = t.apps[appId];
   const desktopLabel = language === "ar" ? "نسخة Linux بلغة Python" : "Linux · Python";
+  const companionTool = getFreeToolForProduct(appId);
+  const privacy = appPrivacySummary(appId, language);
+  const privacyTitle = PRIVACY_SUMMARY_TITLE[language];
   const resources = [
     { label: t.terms, href: mobileDocumentPath(language, appId, "terms"), icon: FileText },
     { label: t.privacy, href: mobileDocumentPath(language, appId, "privacy"), icon: Shield },
     { label: t.deletion, href: mobileDocumentPath(language, appId, "delete-account"), icon: Trash2 },
+    ...(companionTool
+      ? [{ label: companionTool.shortName[language] ?? companionTool.shortName.en, href: `/${language}/free-tools/${companionTool.slug}`, icon: ArrowUpRight }]
+      : []),
     { label: t.support, href: `mailto:${SUPPORT_EMAIL}?subject=${app.name}`, icon: Mail },
   ];
 
@@ -119,7 +137,7 @@ export default function MobileProduct({ appId, locale }: { appId: MobileAppId; l
           <div className={`${styles.phone} ${styles.phoneBehind}`}>
             <Image
               src={mobileAsset(appId, app.screens[1])}
-              alt=""
+              alt={`${app.name} screenshot`}
               width={720}
               height={1490}
               sizes="(max-width: 768px) 45vw, 260px"
@@ -128,7 +146,7 @@ export default function MobileProduct({ appId, locale }: { appId: MobileAppId; l
           <div className={`${styles.phone} ${styles.phoneFront}`}>
             <Image
               src={mobileAsset(appId, app.screens[0])}
-              alt=""
+              alt={`${app.name} screenshot`}
               width={720}
               height={1490}
               sizes="(max-width: 768px) 55vw, 300px"
@@ -161,6 +179,21 @@ export default function MobileProduct({ appId, locale }: { appId: MobileAppId; l
             </figure>
           ))}
         </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="privacy-summary-title">
+        <p className={styles.eyebrow}>{app.name}</p>
+        <h2 id="privacy-summary-title">{privacyTitle}</h2>
+        <p className={styles.resourceIntro}>{privacy.intro}</p>
+        <ul className="mt-4 space-y-2 list-disc ps-5 text-(--text-muted)">
+          {privacy.headings.map((heading) => (
+            <li key={heading}>{heading}</li>
+          ))}
+        </ul>
+        <Link className={styles.source} href={mobileDocumentPath(language, appId, "privacy")}>
+          {t.privacy}
+          <ArrowUpRight size={16} aria-hidden />
+        </Link>
       </section>
 
       <section id="app-resources" className={`${styles.section} ${styles.resources}`} aria-labelledby="resources-title">

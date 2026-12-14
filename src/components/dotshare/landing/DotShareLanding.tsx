@@ -33,6 +33,20 @@ import DotSharePricing from "./DotSharePricing";
 import InstallTabs, { type InstallTab } from "./InstallTabs";
 import styles from "./dotshare-landing.module.css";
 
+// Guides, comparisons and tools about DotShare elsewhere on the site
+const LEARN_COPY = {
+  en: { title: "Learn more", intro: "Step-by-step guides, an honest comparison and a free tool built on the same counting DotShare uses.",
+    skill: "Agent skill guide", library: "Publishing library guide", compare: "DotShare vs Buffer & Typefully", guide: "Publish release notes from Claude Code via MCP", checker: "Free 7-platform post checker" },
+  ar: { title: "اقرأ أكثر", intro: "أدلة خطوة بخطوة، ومقارنة صريحة، وأداة مجانية تعدّ الحروف بنفس طريقة DotShare.",
+    skill: "دليل الـ agent skill", library: "دليل مكتبة النشر", compare: "DotShare مقابل Buffer وTypefully", guide: "انشر ملاحظات الإصدار من Claude Code عبر MCP", checker: "فاحص البوستات المجاني لـ 7 منصات" },
+  de: { title: "Mehr erfahren", intro: "Schritt-für-Schritt-Anleitungen, ein ehrlicher Vergleich und ein kostenloses Tool mit derselben Zählung wie DotShare.",
+    skill: "Anleitung zum Agent-Skill", library: "Anleitung zur Publishing-Bibliothek", compare: "DotShare vs. Buffer & Typefully", guide: "Release Notes aus Claude Code per MCP veröffentlichen", checker: "Kostenloser Post-Checker für 7 Plattformen" },
+  fr: { title: "En savoir plus", intro: "Des guides pas à pas, une comparaison honnête et un outil gratuit qui compte comme DotShare.",
+    skill: "Guide du skill d'agent", library: "Guide de la bibliothèque de publication", compare: "DotShare vs Buffer et Typefully", guide: "Publier des notes de version depuis Claude Code via MCP", checker: "Vérificateur de posts gratuit pour 7 plateformes" },
+  ru: { title: "Подробнее", intro: "Пошаговые руководства, честное сравнение и бесплатный инструмент с тем же подсчётом, что и в DotShare.",
+    skill: "Руководство по навыку агента", library: "Руководство по библиотеке публикаций", compare: "DotShare против Buffer и Typefully", guide: "Публикация заметок о релизе из Claude Code через MCP", checker: "Бесплатная проверка постов для 7 платформ" },
+} as const;
+
 const REPO = "https://github.com/kareem2099/DotShare";
 const MARKETPLACE = "https://marketplace.visualstudio.com/items?itemName=freerave.dotshare";
 const OPEN_VSX = "https://open-vsx.org/extension/freerave/dotshare";
@@ -102,7 +116,7 @@ function Mark({ on }: { on: boolean }) {
   );
 }
 
-export default function DotShareLanding({ locale }: { locale: string }) {
+export default function DotShareLanding({ locale, version = DOTSHARE_RELEASE.version }: { locale: string; version?: string }) {
   const language = getPrivacyLanguage(locale);
   const copy = dotShareLandingCopy[language];
   const isRtl = language === "ar";
@@ -147,6 +161,15 @@ export default function DotShareLanding({ locale }: { locale: string }) {
     },
   ];
 
+  const learn = LEARN_COPY[language];
+  const learnLinks = [
+    { label: learn.guide, href: "/en/blog/publish-release-notes-from-ai-agents-with-mcp", icon: BookOpen },
+    { label: learn.compare, href: "/en/compare/dotshare-vs-buffer", icon: Scale },
+    { label: learn.checker, href: `/${locale}/free-tools/social-post-checker`, icon: Code2 },
+    { label: learn.skill, href: `/${locale}/product/dotshare/docs/agent-skill`, icon: BookOpen },
+    { label: learn.library, href: `/${locale}/product/dotshare/docs/publishing-library`, icon: BookOpen },
+  ];
+
   const resources = [
     { label: copy.docs, href: `/${locale}/product/dotshare/docs`, icon: BookOpen, external: false },
     { label: copy.changelog, href: `${REPO}/blob/master/CHANGELOG.md`, icon: History, external: true },
@@ -168,12 +191,12 @@ export default function DotShareLanding({ locale }: { locale: string }) {
         <div className={styles.heroIntro}>
           <div className={styles.brandRow}>
             <span className={styles.brandIcon}>
-              <Image src="/products/dotshare/icon.png" alt="" width={36} height={45} priority />
+              <Image src="/products/dotshare/icon.png" alt="DotShare logo" width={36} height={45} priority />
             </span>
             <div>
               <p className={styles.brandTag}>{copy.eyebrow}</p>
               <p className={styles.brandName}>
-                DotShare <span dir="ltr">v{DOTSHARE_RELEASE.version}</span>
+                DotShare <span dir="ltr">v{version}</span>
               </p>
             </div>
           </div>
@@ -421,6 +444,26 @@ export default function DotShareLanding({ locale }: { locale: string }) {
             </details>
           ))}
         </div>
+      </section>
+
+      {/* Learn more: guides, comparison, free tool */}
+      <section className={`${styles.section} ${styles.resources}`} aria-labelledby="ds-learn-title">
+        <div>
+          <p className={styles.eyebrow}>DotShare</p>
+          <h2 id="ds-learn-title">{learn.title}</h2>
+          <p className={styles.resourceIntro}>{learn.intro}</p>
+        </div>
+        <ul className={styles.resourceLinks}>
+          {learnLinks.map(({ label, href, icon: Icon }) => (
+            <li key={href}>
+              <Link href={href}>
+                <Icon size={19} aria-hidden />
+                <span>{label}</span>
+                <ArrowUpRight size={16} aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Resources */}

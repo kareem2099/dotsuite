@@ -62,8 +62,10 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const navLinks = [
     { href: `/${locale}`, label: tNav("home") },
     { href: `/${locale}/product`, label: tNav("product") },
+    { href: `/${locale}/free-tools`, label: locale === "ar" ? "أدوات مجانية" : "Free Tools" },
     { href: `/${locale}/blog`, label: locale === "ar" ? "المدونة" : "Blog" },
     { href: `/${locale}/compare`, label: locale === "ar" ? "المقارنات" : "Compare" },
+    { href: `/${locale}/pricing`, label: locale === "ar" ? "الأسعار" : "Pricing" },
     { href: `/${locale}/about`, label: tNav("about") },
     { href: `/${locale}/contact`, label: tNav("contact") },
   ];

@@ -60,6 +60,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href={`/${locale}/free-tools`} className="hover:text-(--primary) transition-colors">
+                  {locale === "ar" ? "أدوات مجانية أونلاين" : "Free Online Tools"}
+                </Link>
+              </li>
+              <li>
                 <Link href={`/${locale}/blog`} className="hover:text-(--primary) transition-colors">
                   {locale === "ar" ? "المدونة والأدلة" : "Blog & Guides"}
                 </Link>

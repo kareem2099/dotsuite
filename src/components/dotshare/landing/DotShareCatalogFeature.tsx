@@ -24,7 +24,7 @@ export default function DotShareCatalogFeature({ locale }: { locale: string }) {
       <Link href={`/${locale}/product/dotshare`} className={styles.card}>
         <div className={styles.text}>
           <span className={styles.icon}>
-            <Image src="/products/dotshare/icon.png" alt="" width={30} height={37} />
+            <Image src="/products/dotshare/icon.png" alt="DotShare logo" width={30} height={37} />
           </span>
           <p className={styles.eyebrow}>{copy.eyebrow}</p>
           <h3>DotShare</h3>
@@ -43,7 +43,7 @@ export default function DotShareCatalogFeature({ locale }: { locale: string }) {
           <div className={styles.art} aria-hidden="true">
             <Image
               src={dotShareShotSrc("preview-table")}
-              alt=""
+              alt="DotShare preview of one post on each platform"
               width={shot.width}
               height={shot.height}
               sizes="(max-width: 760px) 80vw, 420px"

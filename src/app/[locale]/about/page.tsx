@@ -20,7 +20,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = normalizeLocale(rawLocale);
   const t = await getTranslations({ locale, namespace: "About" });
 
+  const ABOUT_SEO_TITLES: Record<string, string> = {
+    en: "About dotsuite — Developer Tools & Privacy Apps",
+    ar: "من نحن في dotsuite — أدوات مطورين وتطبيقات خصوصية",
+    fr: "À propos de dotsuite — Outils dev & apps vie privée",
+    de: "Über dotsuite — Entwickler-Tools & Datenschutz-Apps",
+    ru: "О dotsuite — Инструменты для разработчиков и приватность",
+  };
   const title = t("title");
+  const seoTitle = ABOUT_SEO_TITLES[locale] ?? title;
   const description = `${t("subtitle")} — ${t("missionDesc1")}`.slice(0, 160);
   const ogImage = buildOgImageUrl({
     title,
@@ -30,19 +38,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 
   return {
-    title: title.toLowerCase().includes("dotsuite") ? { absolute: title } : title,
+    title: { absolute: seoTitle },
     description,
     alternates: buildAlternates(locale, "/about"),
     openGraph: {
       type: "website",
-      title,
+      title: seoTitle,
       description,
       url: `${SITE_URL}/${locale}/about`,
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: seoTitle }],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: seoTitle,
       description,
       images: [ogImage],
     },

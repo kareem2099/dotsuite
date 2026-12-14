@@ -25,10 +25,11 @@ const publicPages = [
   "/banned",
 ];
 
-// Public page prefixes (allow sub-routes, e.g. /product/slug, /tools/vscode-extensions)
+// Public page prefixes (allow sub-routes, e.g. /product/slug, /tools/vscode-extensions, /free-tools/env-validator)
 const publicPrefixes = [
   "/product",
   "/tools",
+  "/free-tools",
   "/compare",
   "/blog",
 ];
@@ -113,6 +114,14 @@ const publicPrefixRegex = RegExp(
   "i"
 );
 
+// Articles written only in English (blog posts, comparisons, Linux conversion guides):
+// another locale's URL would serve English text under that locale's lang/dir, so it
+// redirects to the /en page, which is also the canonical.
+const englishOnlyRegex = RegExp(
+  `^/(${routing.locales.filter((l) => l !== "en").join("|")})/((?:blog|compare)/[^/]+|free-tools/linux-converter/[^/]+)/?$`,
+  "i"
+);
+
 // 5. Main proxy function to route requests
 export default function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -122,6 +131,13 @@ export default function proxy(req: NextRequest) {
     });
   }
   if (pathname === "/api" || pathname.startsWith("/api/")) return NextResponse.next();
+
+  const englishOnly = englishOnlyRegex.exec(pathname);
+  if (englishOnly) {
+    const url = req.nextUrl.clone();
+    url.pathname = `/en/${englishOnly[2]}`;
+    return NextResponse.redirect(url, 308);
+  }
 
   // 1. Check protected pages first (auth required)
   if (protectedPathnameRegex.test(pathname)) {

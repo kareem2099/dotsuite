@@ -8,7 +8,11 @@ export interface BlogSection {
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Shorter <title> for search results; falls back to title */
+  metaTitle?: string;
   description: string;
+  /** Shorter meta description (about 155 characters); falls back to description */
+  metaDescription?: string;
   publishedAt: string;
   updatedAt: string;
   readingTimeMinutes: number;
@@ -27,6 +31,9 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: "test-rest-apis-inside-vscode-without-postman",
+    metaTitle: "Test REST APIs in VS Code Without Postman",
+    metaDescription:
+      "Test REST APIs, chain auth tokens across environments and run assertions inside VS Code with open-source DotFetch, with no Postman or cloud account.",
     title: "How to Test REST APIs Inside VS Code Without Postman or Cloud Accounts",
     description:
       "A practical workflow for testing REST APIs, chaining auth tokens across environments, and running response assertions directly inside VS Code using open-source DotFetch.",
@@ -75,6 +82,9 @@ df.env.set("AUTH_TOKEN", body.accessToken);`,
   },
   {
     slug: "publish-release-notes-from-ai-agents-with-mcp",
+    metaTitle: "Publish Release Notes from Claude Code via MCP",
+    metaDescription:
+      "Turn release tags into posts for X, LinkedIn, Bluesky, Mastodon, Dev.to, Telegram and Discord from Claude Code or Cursor with DotShare's MCP server.",
     title: "Publish Developer Release Notes to 7 Platforms Directly from Claude Code & Cursor via MCP",
     description:
       "Turn git release tags into tailored posts for X, LinkedIn, Bluesky, Mastodon, Dev.to, Telegram, and Discord from inside your IDE or AI coding agent using DotShare's MCP server.",
@@ -113,7 +123,8 @@ df.env.set("AUTH_TOKEN", body.accessToken);`,
   },
   {
     slug: "offline-linux-file-conversion-440-formats-wayland",
-    title: "Offline File Conversion on Linux (GNOME Wayland): 440+ Formats Without Uploading Private Files",
+    metaTitle: "Offline File Conversion on Linux: 440+ Formats",
+    title: "Offline File Conversion on Linux (GNOME Wayland): 440+ Conversions Without Uploading Private Files",
     description:
       "How DotMorph replaces fragile CLI one-liners and privacy-invading web converters with a radial menu, Nautilus integration, and screen-edge dock on Linux.",
     publishedAt: "2026-11-05",
@@ -145,6 +156,9 @@ df.env.set("AUTH_TOKEN", body.accessToken);`,
   },
   {
     slug: "prevent-api-key-leaks-with-ai-secret-detection",
+    metaTitle: "Prevent API Key Leaks in Git with AI Detection",
+    metaDescription:
+      "Why regex-only scanners cause alert fatigue, how DotAegis adds AI context to deterministic rules, and a checklist to keep secrets out of your repos.",
     title: "Preventing API Key & Credential Leaks in Git Repositories with AI Secret Detection",
     description:
       "Why regex-only scanners trigger alert fatigue, how to combine deterministic rules with AI context analysis using DotAegis, and a practical checklist to secure your repositories.",

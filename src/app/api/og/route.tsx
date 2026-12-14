@@ -1,8 +1,6 @@
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 
-export const runtime = "edge";
-
 // ─── Brand palette ────────────────────────────────────────────────────────────
 const COLORS = {
   bg: "#0a0a0a",
@@ -124,13 +122,14 @@ export async function GET(req: NextRequest) {
     let fontFamily = "sans-serif";
 
     if (hasArabic) {
+      // Cairo avoids OpenType GSUB lookupType 5 substFormat 3, which Satori cannot parse in Noto Sans Arabic
       const [arReg, arBold] = await Promise.all([
-        loadGoogleFont("Noto Sans Arabic", 400, fullText),
-        loadGoogleFont("Noto Sans Arabic", 700, fullText),
+        loadGoogleFont("Cairo", 400, fullText),
+        loadGoogleFont("Cairo", 700, fullText),
       ]);
-      if (arReg) fonts.push({ name: "NotoSansArabic", data: arReg, weight: 400, style: "normal" });
-      if (arBold) fonts.push({ name: "NotoSansArabic", data: arBold, weight: 700, style: "normal" });
-      if (fonts.length > 0) fontFamily = "NotoSansArabic, sans-serif";
+      if (arReg) fonts.push({ name: "Cairo", data: arReg, weight: 400, style: "normal" });
+      if (arBold) fonts.push({ name: "Cairo", data: arBold, weight: 700, style: "normal" });
+      if (fonts.length > 0) fontFamily = "Cairo, sans-serif";
     } else if (hasCyrillic) {
       const [ruReg, ruBold] = await Promise.all([
         loadGoogleFont("Noto Sans", 400, fullText),

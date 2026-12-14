@@ -67,7 +67,7 @@ export default async function ProductsPage({ params }: Props) {
     { name: LOCALIZED_PRODUCTS_LABEL[locale], url: `${SITE_URL}/${locale}/product` },
   ]);
 
-  const titleParts = t("title").split(" ");
+  const titleParts = t("heading").split(" ");
 
   return (
     <div className="min-h-screen">
@@ -111,6 +111,33 @@ export default async function ProductsPage({ params }: Props) {
           toolsHeading={catalogCopy.tools}
         />
       </Suspense>
+
+      {/* Cross-link to Free Online Tools Hub */}
+      <section className="max-w-6xl mx-auto px-6 pb-20">
+        <div className="p-6 sm:p-8 rounded-2xl border border-(--primary)/30 bg-(--card-bg) flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-(--primary) mb-1">
+              {locale === "ar" ? "تعمل في المتصفح فوراً · صفر رفع للبيانات" : "Instant Browser Utilities · Zero Uploads"}
+            </p>
+            <h2 className="text-xl sm:text-2xl font-bold mb-1">
+              {locale === "ar"
+                ? "جرّب أدوات DotSuite المجانية أونلاين بدون تثبيت"
+                : "Try DotSuite's Free Online Developer & Privacy Tools"}
+            </h2>
+            <p className="text-sm text-(--text-muted)">
+              {locale === "ar"
+                ? "فاحص .env، محوّل cURL، فاحص بوستات 7 منصات، مسح EXIF للصور، مولّد كلمات سر، اختصارات VS Code، باني Cron، و24 دليل تحويل للينكس."
+                : ".env validator, cURL converter, 7-platform post checker, offline image EXIF stripper, password generator, VS Code keybindings builder, cron builder & 24 Linux conversion guides."}
+            </p>
+          </div>
+          <Link
+            href={`/${locale}/free-tools`}
+            className="px-6 py-3 rounded-xl bg-(--primary) text-(--background) font-semibold hover:bg-(--primary-hover) transition-colors shrink-0 text-sm"
+          >
+            {locale === "ar" ? "افتح الأدوات المجانية ←" : "Open Free Tools →"}
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

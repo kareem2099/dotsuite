@@ -17,6 +17,8 @@ export interface ComparisonGuide {
   title: string;
   metaTitle: string;
   description: string;
+  /** Shorter meta description (about 155 characters); falls back to description */
+  metaDescription?: string;
   summary: string;
   keywords: string[];
   rows: ComparisonRow[];
@@ -35,7 +37,9 @@ export const comparisons: ComparisonGuide[] = [
     publishedAt: "2026-10-15",
     updatedAt: "2026-11-28",
     title: "DotFetch vs Postman & Thunder Client (2026 Comparison)",
-    metaTitle: "DotFetch vs Postman & Thunder Client — Best Free VS Code HTTP Client",
+    metaTitle: "DotFetch vs Postman & Thunder Client (VS Code)",
+    metaDescription:
+      "Compare DotFetch, Postman and Thunder Client for API testing in VS Code: offline collections, scripts, tests, Git-friendly storage and pricing.",
     description:
       "Compare DotFetch, Postman, and Thunder Client for API testing in VS Code: offline collections, pre-request scripts, automated tests, Git-friendly storage, and pricing.",
     summary:
@@ -120,7 +124,9 @@ export const comparisons: ComparisonGuide[] = [
     publishedAt: "2026-10-20",
     updatedAt: "2026-11-28",
     title: "DotMorph vs Online Converters & Manual CLI on Linux",
-    metaTitle: "DotMorph vs Online File Converters & CLI — Best Linux File Converter",
+    metaTitle: "DotMorph vs Online Converters & CLI on Linux",
+    metaDescription:
+      "DotMorph vs web converters and raw ffmpeg/ImageMagick on Linux: 440+ conversions, a radial menu, Nautilus and GNOME Wayland support, fully offline.",
     description:
       "Compare DotMorph against web converters and raw ffmpeg/ImageMagick commands on Linux: 440+ conversions, radial menu UX, Nautilus integration, GNOME Wayland support, and 100% offline privacy.",
     summary:
@@ -200,7 +206,7 @@ export const comparisons: ComparisonGuide[] = [
     publishedAt: "2026-10-25",
     updatedAt: "2026-11-28",
     title: "DotAegis vs TruffleHog & Gitleaks — Secret Detection Compared",
-    metaTitle: "DotAegis vs TruffleHog & Gitleaks — AI Secret Leak Prevention",
+    metaTitle: "DotAegis vs TruffleHog & Gitleaks: Secret Scanning",
     description:
       "Compare DotAegis, TruffleHog, and Gitleaks for detecting leaked API keys, tokens, and credentials with fewer false positives using AI context analysis.",
     summary:
@@ -261,7 +267,9 @@ export const comparisons: ComparisonGuide[] = [
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-28",
     title: "DotShare vs Buffer & Typefully — Developer Social Publishing & MCP",
-    metaTitle: "DotShare vs Buffer & Typefully — Publish from VS Code & AI Agents (MCP)",
+    metaTitle: "DotShare vs Buffer & Typefully for Developers",
+    metaDescription:
+      "Compare DotShare, Buffer and Typefully for building in public: a VS Code extension, an MCP server for Claude Code and Cursor, and 7 platforms.",
     description:
       "Compare DotShare, Buffer, and Typefully for developer marketing and building in public: VS Code integration, MCP server for Claude Code & Cursor, and 7 platforms in one command.",
     summary:
@@ -323,7 +331,9 @@ export const comparisons: ComparisonGuide[] = [
     publishedAt: "2026-11-10",
     updatedAt: "2026-12-08",
     title: "DotShredzilla vs Hevy & Strong — Offline-First Android Workout Tracker",
-    metaTitle: "DotShredzilla vs Hevy & Strong — Best Zero-Subscription Android Gym Tracker",
+    metaTitle: "DotShredzilla vs Hevy & Strong: Android Gym Tracker",
+    metaDescription:
+      "DotShredzilla vs Hevy and Strong on Android: offline logging, unlimited routines, Smart Deload, lock-screen timer, muscle heatmaps, no subscription.",
     description:
       "Compare DotShredzilla, Hevy, and Strong on Android: offline-first logging, unlimited routines, Smart Deload, My Supplements, lock-screen timer, muscle heatmaps, and zero subscriptions.",
     summary:

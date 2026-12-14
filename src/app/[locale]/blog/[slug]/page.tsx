@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
 
   const canonical = `${SITE_URL}/en/blog/${post.slug}`;
+  const metaDescription = post.metaDescription ?? post.description;
   const ogImage = buildOgImageUrl({
     title: post.title,
     subtitle: post.description,
@@ -40,14 +41,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 
   return {
-    title: post.title,
-    description: post.description,
+    title: post.metaTitle ?? post.title,
+    description: metaDescription,
     keywords: post.tags,
     alternates: { canonical },
     openGraph: {
       type: "article",
       title: `${post.title} | dotsuite`,
-      description: post.description,
+      description: metaDescription,
       url: canonical,
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: `${post.title} | dotsuite`,
-      description: post.description,
+      description: metaDescription,
       creator: TWITTER_HANDLE,
       site: TWITTER_HANDLE,
       images: [ogImage],
@@ -194,7 +195,7 @@ export default async function BlogPostPage({ params }: Props) {
             {otherPosts.map((other) => (
               <Link
                 key={other.slug}
-                href={`/${locale}/blog/${other.slug}`}
+                href={`/en/blog/${other.slug}`}
                 className="p-4 rounded-xl border border-(--card-border) bg-(--card-bg) hover:border-(--primary) transition-colors"
               >
                 <p className="text-xs text-(--primary) font-semibold mb-1">{other.category}</p>

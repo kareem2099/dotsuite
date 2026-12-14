@@ -189,7 +189,34 @@ export const LOCALIZED_CATEGORY_LABELS: Record<
   },
 };
 
+/** Search engines cut meta descriptions at about 160 characters */
+const META_DESCRIPTION_MAX = 160;
+
+/** Shortens text to `max` characters at a word boundary, ending with an ellipsis when cut */
+export function fitMetaDescription(text: string, max = META_DESCRIPTION_MAX): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  const head = (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.—–-]+$/u, "");
+  return `${head}…`;
+}
+
 export function buildLocalizedProductSeoDescription(
+  locale: SiteLocale,
+  description: string,
+  category: IProduct["category"],
+  isPaid: boolean
+): string {
+  // Long descriptions stand alone; short ones keep the localized suffix trimmed cleanly to 160 chars
+  const full = buildProductSeoDescriptionWithSuffix(locale, description, category, isPaid);
+  if (full.length <= META_DESCRIPTION_MAX) return full;
+  const sentence = /[.!?。]$/.test(description.trim()) ? description.trim() : `${description.trim()}.`;
+  if (sentence.length >= 80) return fitMetaDescription(sentence);
+  return fitMetaDescription(full);
+}
+
+function buildProductSeoDescriptionWithSuffix(
   locale: SiteLocale,
   description: string,
   category: IProduct["category"],
@@ -200,23 +227,23 @@ export function buildLocalizedProductSeoDescription(
 
   switch (locale) {
     case "ar":
-      return `${description}. ${isPaid ? "أداة" : "أداة مجانية ومفتوحة المصدر"} (${catLabel}) من dotsuite موثوقة من أكثر من 13,000 مطور. ${
+      return `${description}. ${isPaid ? "أداة" : "أداة مجانية ومفتوحة المصدر"} (${catLabel}) من dotsuite، حُمّلت أكثر من 13,000 مرة. ${
         isExt ? "ثبّتها مباشرة من VS Code Marketplace." : "حمّلها مباشرة من GitHub."
       }`;
     case "fr":
-      return `${description}. ${catLabel} ${isPaid ? "" : "gratuit et open source "}par dotsuite, utilisé par plus de 13 000 développeurs. ${
+      return `${description}. ${catLabel} ${isPaid ? "" : "gratuit et open source "}par dotsuite, téléchargé plus de 13 000 fois. ${
         isExt ? "Installez directement depuis le VS Code Marketplace." : "Téléchargez sur GitHub."
       }`;
     case "de":
-      return `${description}. ${isPaid ? "" : "Kostenloses Open-Source-"}${catLabel} von dotsuite, dem über 13.000 Entwickler vertrauen. ${
+      return `${description}. ${isPaid ? "" : "Kostenloses Open-Source-"}${catLabel} von dotsuite, über 13.000 Mal heruntergeladen. ${
         isExt ? "Direkt im VS Code Marketplace installieren." : "Auf GitHub herunterladen."
       }`;
     case "ru":
-      return `${description}. ${isPaid ? "" : "Бесплатный инструмент с открытым исходным кодом — "}${catLabel} от dotsuite, которому доверяют более 13 000 разработчиков. ${
+      return `${description}. ${isPaid ? "" : "Бесплатный инструмент с открытым исходным кодом — "}${catLabel} от dotsuite — более 13 000 загрузок. ${
         isExt ? "Установите прямо из VS Code Marketplace." : "Скачайте на GitHub."
       }`;
     default:
-      return `${description}. ${isPaid ? "Privacy-first" : "Free and open-source"} ${catLabel.toLowerCase()} by dotsuite, trusted by 13,000+ developers. ${
+      return `${description}. ${isPaid ? "Privacy-first" : "Free and open-source"} ${catLabel.toLowerCase()} by dotsuite, downloaded 13,000+ times. ${
         isExt ? "Install directly from VS Code Marketplace." : "Download from GitHub."
       }`;
   }
@@ -240,7 +267,7 @@ export function buildOrganizationSchema() {
     },
     image: `${SITE_URL}/og-image.png`,
     description:
-      "dotsuite builds open-source VS Code extensions, Linux & Python utilities, and offline-first Android apps trusted by 13,000+ developers worldwide.",
+      "dotsuite builds open-source VS Code extensions, Linux & Python utilities, and offline-first Android apps, downloaded 13,000+ times worldwide.",
     foundingDate: "2024",
     founder: {
       "@type": "Person",
@@ -307,6 +334,8 @@ export function buildSoftwareApplicationSchema(opts: {
   locale: string;
   version?: string | null;
   ogImageUrl: string;
+  /** Absolute URLs of real screenshots; the OG card is used when there are none */
+  screenshots?: string[];
   ratingStats?: { avgRating: number; numReviews: number } | null;
   reviews?: RealReviewSchemaInput[];
 }) {
@@ -325,7 +354,7 @@ export function buildSoftwareApplicationSchema(opts: {
     operatingSystem: opts.product.platforms ?? "Windows, macOS, Linux",
     url: `${SITE_URL}/${loc}/product/${opts.product.slug}`,
     image: opts.ogImageUrl,
-    screenshot: opts.ogImageUrl,
+    screenshot: opts.screenshots?.length ? opts.screenshots : opts.ogImageUrl,
     downloadUrl: opts.product.extensionId
       ? `https://marketplace.visualstudio.com/items?itemName=FreeRave.${opts.product.extensionId}`
       : opts.product.openDesktopUrl ?? `https://github.com/${opts.product.githubRepo}`,

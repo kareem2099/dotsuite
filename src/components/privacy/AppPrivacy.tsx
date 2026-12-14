@@ -1,5 +1,6 @@
 import PrivacyArticle from "./PrivacyArticle";
 import type { Metadata } from "next";
+import { buildOgImageUrl, fitMetaDescription, TWITTER_HANDLE } from "@/lib/seo";
 import AppLegalNav from "@/components/mobile/AppLegalNav";
 import { mobileApps, mobileDocumentPath } from "@/config/mobile-apps";
 import { dotReminderTermsLabels } from "@/lib/dotreminder-terms";
@@ -67,10 +68,17 @@ function getCopy(app: keyof typeof appCopy, locale: string, document: PrivacyDoc
   return { language, policy, deletion, labels, title, providers: copy.providers };
 }
 
+// A short, localized summary of an app's privacy policy for its product page
+export function appPrivacySummary(app: keyof typeof appCopy, locale: string) {
+  const { policy } = getCopy(app, locale, "privacy");
+  return { intro: policy.intro, headings: policy.sections.map((section) => section[0]) };
+}
+
 export function appPrivacyMetadata(app: keyof typeof appCopy, locale: string, document: PrivacyDocument): Metadata {
   const { language, policy, deletion, title } = getCopy(app, locale, document);
-  const description = document === "privacy" ? policy.intro : deletion.intro;
+  const description = fitMetaDescription(document === "privacy" ? policy.intro : deletion.intro);
   const path = mobileDocumentPath(language, app, document);
+  const ogImage = buildOgImageUrl({ title, subtitle: description, category: "android", brand: "dotsuite.dev", locale: language });
   return {
     title, description,
     alternates: {
@@ -80,8 +88,8 @@ export function appPrivacyMetadata(app: keyof typeof appCopy, locale: string, do
         "x-default": mobileDocumentPath("en", app, document),
       },
     },
-    openGraph: { type: "article", title, description, url: path, images: [] },
-    twitter: { card: "summary", title, description, images: [] },
+    openGraph: { type: "article", title, description, url: path, images: [{ url: ogImage, width: 1200, height: 630, alt: title }] },
+    twitter: { card: "summary_large_image", title, description, creator: TWITTER_HANDLE, site: TWITTER_HANDLE, images: [ogImage] },
   };
 }
 

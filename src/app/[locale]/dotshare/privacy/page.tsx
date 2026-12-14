@@ -5,7 +5,7 @@ import { dotSharePrivacyCopy, type DotShareBlock } from "@/components/privacy/do
 import { getPrivacyLanguage, privacyLanguageNames, privacyLanguages } from "@/components/privacy/privacy-language";
 import { SUPPORT_EMAIL } from "@/lib/support";
 
-import { SITE_URL, TWITTER_HANDLE, buildAlternates, buildOgImageUrl } from "@/lib/seo";
+import { SITE_URL, TWITTER_HANDLE, buildAlternates, buildOgImageUrl, fitMetaDescription } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -14,28 +14,29 @@ const path = (locale: string) => `/${locale}/dotshare/privacy`;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const language = getPrivacyLanguage((await params).locale);
   const t = dotSharePrivacyCopy[language];
+  const description = fitMetaDescription(t.description);
   const ogImage = buildOgImageUrl({
     title: t.title,
-    subtitle: t.description,
+    subtitle: description,
     brand: "dotsuite.dev",
     locale: language,
   });
 
   return {
     title: t.title,
-    description: t.description,
+    description,
     alternates: buildAlternates(language, "/dotshare/privacy"),
     openGraph: {
       type: "article",
       title: `${t.title} | dotsuite`,
-      description: t.description,
+      description,
       url: `${SITE_URL}${path(language)}`,
       images: [{ url: ogImage, width: 1200, height: 630, alt: t.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${t.title} | dotsuite`,
-      description: t.description,
+      description,
       creator: TWITTER_HANDLE,
       site: TWITTER_HANDLE,
       images: [ogImage],

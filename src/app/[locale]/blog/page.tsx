@@ -16,16 +16,68 @@ import {
 
 type Props = { params: Promise<{ locale: string }> };
 
+const BLOG_INDEX_COPY: Record<string, Record<"title" | "description" | "subtitle" | "founderLabel" | "founderTitle" | "founderBody" | "visit" | "comparisons" | "viewAll", string>> = {
+  en: {
+    title: "Engineering Blog & Developer Guides",
+    description: "Practical engineering guides on VS Code API testing, MCP servers for AI agents, offline Linux utilities, and secret leak prevention by dotsuite.",
+    subtitle: "Deep dives, tutorials, and practical workflows for VS Code, Linux, security, and AI coding agents.",
+    founderLabel: "Founder's Personal Blog",
+    founderTitle: "Looking for 60+ general dev articles & Dev.to posts?",
+    founderBody: "This hub focuses exclusively on dotsuite product workflows. Read the full personal engineering blog and Dev.to archive on freerave.dev.",
+    visit: "Visit freerave.dev ↗",
+    comparisons: "Tool Comparisons",
+    viewAll: "View all →",
+  },
+  ar: {
+    title: "المدونة والأدلة الهندسية",
+    description: "مقالات وأدلة عملية حول إضافات VS Code، أدوات لينكس و Python، سيرفرات MCP للذكاء الاصطناعي، وأمن الكود من فريق dotsuite.",
+    subtitle: "أدلة عملية ومقالات تقنية حول أدوات المطورين، VS Code، لينكس، والذكاء الاصطناعي.",
+    founderLabel: "مدونة المؤسّس الشخصية",
+    founderTitle: "عايز تقرأ باقي المقالات التقنية ومقالات Dev.to؟",
+    founderBody: "هنا بننشر أدلة استخدام منتجات dotsuite فقط — وباقي المقالات والشروحات الشخصية موجودة كاملة على freerave.dev.",
+    visit: "زيارة freerave.dev ↗",
+    comparisons: "أدلة المقارنة",
+    viewAll: "عرض الكل ←",
+  },
+  fr: {
+    title: "Blog technique et guides pour développeurs",
+    description: "Guides pratiques de dotsuite : tests d'API dans VS Code, serveurs MCP pour agents IA, outils Linux hors ligne et prévention des fuites de secrets.",
+    subtitle: "Analyses, tutoriels et workflows pratiques pour VS Code, Linux, la sécurité et les agents IA (articles en anglais).",
+    founderLabel: "Blog personnel du fondateur",
+    founderTitle: "Plus de 60 articles et posts Dev.to ?",
+    founderBody: "Ce hub couvre uniquement les workflows des produits dotsuite. Le blog personnel complet et l'archive Dev.to sont sur freerave.dev.",
+    visit: "Visiter freerave.dev ↗",
+    comparisons: "Comparatifs d'outils",
+    viewAll: "Tout voir →",
+  },
+  de: {
+    title: "Engineering-Blog & Entwickler-Guides",
+    description: "Praxis-Guides zu API-Tests in VS Code, MCP-Servern für KI-Agenten, Offline-Linux-Tools und dem Schutz vor Secret-Leaks, von dotsuite.",
+    subtitle: "Deep Dives, Tutorials und praktische Workflows für VS Code, Linux, Sicherheit und KI-Agenten (Artikel auf Englisch).",
+    founderLabel: "Persönlicher Blog des Gründers",
+    founderTitle: "Über 60 weitere Artikel und Dev.to-Posts?",
+    founderBody: "Dieser Bereich behandelt nur Workflows mit dotsuite-Produkten. Der vollständige persönliche Blog und das Dev.to-Archiv liegen auf freerave.dev.",
+    visit: "freerave.dev besuchen ↗",
+    comparisons: "Tool-Vergleiche",
+    viewAll: "Alle ansehen →",
+  },
+  ru: {
+    title: "Инженерный блог и гайды для разработчиков",
+    description: "Практические гайды по тестированию API в VS Code, MCP-серверам для ИИ-агентов, офлайн-утилитам Linux и защите от утечек секретов от dotsuite.",
+    subtitle: "Разборы, туториалы и практические сценарии для VS Code, Linux, безопасности и ИИ-агентов (статьи на английском).",
+    founderLabel: "Личный блог основателя",
+    founderTitle: "Ищете 60+ статей и постов с Dev.to?",
+    founderBody: "Здесь только сценарии работы с продуктами dotsuite. Полный личный блог и архив Dev.to — на freerave.dev.",
+    visit: "Открыть freerave.dev ↗",
+    comparisons: "Сравнения инструментов",
+    viewAll: "Смотреть все →",
+  },
+};
+
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = normalizeLocale((await params).locale);
-  const title =
-    locale === "ar"
-      ? "المدونة والأدلة الهندسية"
-      : "Engineering Blog & Developer Guides";
-  const description =
-    locale === "ar"
-      ? "مقالات وأدلة عملية حول إضافات VS Code، أدوات لينكس و Python، سيرفرات MCP للذكاء الاصطناعي، وأمن الكود من فريق DotSuite."
-      : "Practical engineering guides on VS Code API testing, MCP servers for AI agents, offline Linux utilities, and secret leak prevention by DotSuite.";
+  const { title, description } = BLOG_INDEX_COPY[locale] ?? BLOG_INDEX_COPY.en;
   const ogImage = buildOgImageUrl({
     title,
     subtitle: description,
@@ -58,10 +110,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogIndexPage({ params }: Props) {
   const locale = normalizeLocale((await params).locale);
-  const title =
-    locale === "ar"
-      ? "المدونة والأدلة الهندسية"
-      : "Engineering Blog & Developer Guides";
+  const copy = BLOG_INDEX_COPY[locale] ?? BLOG_INDEX_COPY.en;
+  const title = copy.title;
 
   const blogSchema = {
     "@context": "https://schema.org",
@@ -91,15 +141,13 @@ export default async function BlogIndexPage({ params }: Props) {
         <header className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="max-w-2xl">
             <span className="text-xs font-semibold uppercase tracking-widest text-(--primary) block mb-3">
-              DotSuite Engineering
+              dotsuite engineering
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
               {title}
             </h1>
             <p className="text-lg text-(--text-muted) leading-relaxed">
-              {locale === "ar"
-                ? "أدلة عملية ومقالات تقنية حول أدوات المطورين، VS Code، لينكس، والذكاء الاصطناعي."
-                : "Deep dives, tutorials, and practical workflows for VS Code, Linux, security, and AI coding agents."}
+              {copy.subtitle}
             </p>
           </div>
           <a
@@ -114,7 +162,7 @@ export default async function BlogIndexPage({ params }: Props) {
           {blogPosts.map((post) => (
             <Link
               key={post.slug}
-              href={`/${locale}/blog/${post.slug}`}
+              href={`/en/blog/${post.slug}`}
               className="group p-6 rounded-xl border border-(--card-border) bg-(--card-bg) hover:border-(--primary) hover:-translate-y-0.5 transition-all flex flex-col justify-between"
             >
               <div>
@@ -151,17 +199,13 @@ export default async function BlogIndexPage({ params }: Props) {
         <aside className="mb-14 p-6 rounded-2xl border border-(--primary)/30 bg-(--card-bg) flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-(--primary) mb-1">
-              {locale === "ar" ? "مدونة المؤسّس الشخصية" : "Founder's Personal Blog"}
+              {copy.founderLabel}
             </p>
             <h2 className="text-lg font-bold mb-1">
-              {locale === "ar"
-                ? "عايز تقرأ باقي المقالات التقنية ومقالات Dev.to؟"
-                : "Looking for 60+ general dev articles & Dev.to posts?"}
+              {copy.founderTitle}
             </h2>
             <p className="text-sm text-(--text-muted)">
-              {locale === "ar"
-                ? "هنا بننشر أدلة استخدام منتجات DotSuite فقط — وباقي المقالات والشروحات الشخصية موجودة كاملة على freerave.dev."
-                : "This hub focuses exclusively on DotSuite product workflows. Read the full personal engineering blog and Dev.to archive on freerave.dev."}
+              {copy.founderBody}
             </p>
           </div>
           <a
@@ -170,7 +214,7 @@ export default async function BlogIndexPage({ params }: Props) {
             rel="noopener"
             className="px-5 py-2.5 rounded-xl bg-(--primary) text-(--background) text-sm font-semibold hover:bg-(--primary-hover) transition-colors shrink-0"
           >
-            {locale === "ar" ? "زيارة freerave.dev ↗" : "Visit freerave.dev ↗"}
+            {copy.visit}
           </a>
         </aside>
 
@@ -178,20 +222,20 @@ export default async function BlogIndexPage({ params }: Props) {
         <section className="pt-10 border-t border-(--card-border)">
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-2xl font-bold">
-              {locale === "ar" ? "أدلة المقارنة" : "Tool Comparisons"}
+              {copy.comparisons}
             </h2>
             <Link
               href={`/${locale}/compare`}
               className="text-sm text-(--primary) hover:underline font-medium"
             >
-              {locale === "ar" ? "عرض الكل ←" : "View all →"}
+              {copy.viewAll}
             </Link>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {comparisons.slice(0, 3).map((guide) => (
               <Link
                 key={guide.slug}
-                href={`/${locale}/compare/${guide.slug}`}
+                href={`/en/compare/${guide.slug}`}
                 className="p-4 rounded-xl border border-(--card-border) bg-(--card-bg) hover:border-(--primary) transition-colors"
               >
                 <p className="text-xs font-semibold text-(--primary) mb-1">

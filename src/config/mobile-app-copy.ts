@@ -12,7 +12,7 @@ type Copy = {
 
 export const mobileAppCopy = {
   en: {
-    catalog: "All products", catalogIntro: "Explore DotSuite’s Android apps and tools for VS Code, Linux and the web.", android: "Android apps", tools: "Developer tools", details: "Explore app",
+    catalog: "All products", catalogIntro: "Explore dotsuite’s Android apps and tools for VS Code, Linux and the web.", android: "Android apps", tools: "Developer tools", details: "Explore app",
     install: "Get it on Google Play", screenshots: "A look inside", resources: "Support & legal",
     resourceIntro: "Find the app’s terms, see how your data is handled, or request account deletion.",
     terms: "Terms of use", privacy: "Privacy policy", deletion: "Delete account & data",
@@ -46,7 +46,7 @@ export const mobileAppCopy = {
     },
   },
   ar: {
-    catalog: "كل المنتجات", catalogIntro: "استكشف تطبيقات أندرويد وأدوات DotSuite لـ VS Code ولينكس والويب.", android: "تطبيقات أندرويد", tools: "أدوات المطورين", details: "استكشف التطبيق",
+    catalog: "كل المنتجات", catalogIntro: "استكشف تطبيقات أندرويد وأدوات dotsuite لـ VS Code ولينكس والويب.", android: "تطبيقات أندرويد", tools: "أدوات المطورين", details: "استكشف التطبيق",
     install: "حمّله من Google Play", screenshots: "جولة داخل التطبيق", resources: "الدعم والوثائق القانونية",
     resourceIntro: "اطّلع على شروط التطبيق، واعرف كيف نتعامل مع بياناتك، أو اطلب حذف حسابك.",
     terms: "شروط الاستخدام", privacy: "سياسة الخصوصية", deletion: "حذف الحساب والبيانات",
@@ -80,7 +80,7 @@ export const mobileAppCopy = {
     },
   },
   de: {
-    catalog: "Alle Produkte", catalogIntro: "Entdecken Sie die Android-Apps und Werkzeuge von DotSuite für VS Code, Linux und das Web.", android: "Android-Apps", tools: "Entwicklerwerkzeuge", details: "App entdecken",
+    catalog: "Alle Produkte", catalogIntro: "Entdecken Sie die Android-Apps und Werkzeuge von dotsuite für VS Code, Linux und das Web.", android: "Android-Apps", tools: "Entwicklerwerkzeuge", details: "App entdecken",
     install: "Bei Google Play herunterladen", screenshots: "Ein Blick in die App", resources: "Support und Rechtliches",
     resourceIntro: "Hier finden Sie die Nutzungsbedingungen, Informationen zum Datenschutz und die Kontolöschung.",
     terms: "Nutzungsbedingungen", privacy: "Datenschutzerklärung", deletion: "Konto und Daten löschen",
@@ -114,7 +114,7 @@ export const mobileAppCopy = {
     },
   },
   fr: {
-    catalog: "Tous les produits", catalogIntro: "Découvrez les applications Android et les outils DotSuite pour VS Code, Linux et le Web.", android: "Applications Android", tools: "Outils de développement", details: "Découvrir l’application",
+    catalog: "Tous les produits", catalogIntro: "Découvrez les applications Android et les outils dotsuite pour VS Code, Linux et le Web.", android: "Applications Android", tools: "Outils de développement", details: "Découvrir l’application",
     install: "Télécharger sur Google Play", screenshots: "L’application en images", resources: "Assistance et mentions légales",
     resourceIntro: "Consultez les conditions, découvrez comment vos données sont traitées ou demandez la suppression de votre compte.",
     terms: "Conditions d’utilisation", privacy: "Politique de confidentialité", deletion: "Supprimer le compte et les données",
@@ -148,7 +148,7 @@ export const mobileAppCopy = {
     },
   },
   ru: {
-    catalog: "Все продукты", catalogIntro: "Откройте приложения DotSuite для Android и инструменты для VS Code, Linux и веба.", android: "Приложения для Android", tools: "Инструменты разработчика", details: "Обзор приложения",
+    catalog: "Все продукты", catalogIntro: "Откройте приложения dotsuite для Android и инструменты для VS Code, Linux и веба.", android: "Приложения для Android", tools: "Инструменты разработчика", details: "Обзор приложения",
     install: "Скачать в Google Play", screenshots: "Внутри приложения", resources: "Поддержка и документы",
     resourceIntro: "Ознакомьтесь с условиями, узнайте, как обрабатываются данные, или запросите удаление аккаунта.",
     terms: "Условия использования", privacy: "Политика конфиденциальности", deletion: "Удалить аккаунт и данные",

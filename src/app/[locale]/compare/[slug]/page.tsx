@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // Comparisons are written in English: point canonical to /en/compare/[slug]
   const canonical = `${SITE_URL}/en/compare/${guide.slug}`;
+  const metaDescription = guide.metaDescription ?? guide.description;
   const ogImage = buildOgImageUrl({
     title: guide.title,
     subtitle: guide.description,
@@ -41,13 +42,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: guide.metaTitle,
-    description: guide.description,
+    description: metaDescription,
     keywords: guide.keywords,
     alternates: { canonical },
     openGraph: {
       type: "article",
       title: `${guide.metaTitle} | dotsuite`,
-      description: guide.description,
+      description: metaDescription,
       url: canonical,
       publishedTime: guide.publishedAt,
       modifiedTime: guide.updatedAt,
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: `${guide.metaTitle} | dotsuite`,
-      description: guide.description,
+      description: metaDescription,
       creator: TWITTER_HANDLE,
       site: TWITTER_HANDLE,
       images: [ogImage],

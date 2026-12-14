@@ -58,11 +58,11 @@ export async function generateMetadata({
   };
 
   const descriptions: Record<string, string> = {
-    en: `dotsuite builds ${TOTAL_PRODUCTS_COUNT}+ open-source VS Code extensions, Python & Linux utilities, and offline-first Android apps trusted by 13,000+ developers worldwide.`,
-    ar: `dotsuite تبني أكثر من ${TOTAL_PRODUCTS_COUNT} إضافة VS Code وأدوات Python ولينكس وتطبيقات أندرويد مفتوحة المصدر وموثوقة من أكثر من 13,000 مطور حول العالم.`,
-    fr: `dotsuite crée plus de ${TOTAL_PRODUCTS_COUNT} extensions VS Code, outils Python & Linux et applications Android open source utilisés par plus de 13 000 développeurs.`,
-    de: `dotsuite entwickelt über ${TOTAL_PRODUCTS_COUNT} Open-Source VS Code-Erweiterungen, Python- & Linux-Tools sowie Offline-first Android-Apps für über 13.000 Entwickler.`,
-    ru: `dotsuite создаёт более ${TOTAL_PRODUCTS_COUNT} расширений VS Code, утилит Python и Linux и Android-приложений с открытым исходным кодом для 13 000+ разработчиков.`,
+    en: `dotsuite builds ${TOTAL_PRODUCTS_COUNT}+ open-source VS Code extensions, Python & Linux utilities, and offline-first Android apps, downloaded 13,000+ times worldwide.`,
+    ar: `dotsuite تبني أكثر من ${TOTAL_PRODUCTS_COUNT} إضافة VS Code وأدوات Python ولينكس وتطبيقات أندرويد مفتوحة المصدر، حُمّلت أكثر من 13,000 مرة حول العالم.`,
+    fr: `dotsuite crée plus de ${TOTAL_PRODUCTS_COUNT} extensions VS Code, outils Python & Linux et applications Android open source, téléchargés plus de 13 000 fois.`,
+    de: `dotsuite entwickelt über ${TOTAL_PRODUCTS_COUNT} Open-Source VS Code-Erweiterungen, Python- & Linux-Tools sowie Offline-first Android-Apps, über 13.000 Mal heruntergeladen.`,
+    ru: `dotsuite создаёт более ${TOTAL_PRODUCTS_COUNT} расширений VS Code, утилит Python и Linux и Android-приложений с открытым исходным кодом — более 13 000 загрузок.`,
   };
 
   const title = titles[locale] ?? titles.en;

@@ -19,6 +19,7 @@ import {
   buildOgImageUrl,
   buildTechArticleSchema,
   buildBreadcrumbSchema,
+  fitMetaDescription,
 } from "@/lib/seo";
 
 type Params = Promise<{ locale: string; slug: string; page?: string[] }>;
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const productTitle = data.product.translations.en.title;
   // Root layout template appends `| dotsuite` automatically
   const title = `${data.page.title} · ${productTitle} Docs`;
-  const description = data.description || `${productTitle} documentation and guides`;
+  const description = fitMetaDescription(data.description || `${productTitle} documentation and guides`);
   // Docs are written in English: every locale points search engines at the English URL
   const canonical = `${SITE_URL}${docsHref("en", slug, data.index, data.page.slug)}`;
   const ogImage = buildOgImageUrl({

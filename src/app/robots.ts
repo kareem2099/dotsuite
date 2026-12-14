@@ -69,7 +69,7 @@ export default function robots(): MetadataRoute.Robots {
       },
       // Block bulk model-training scrapers (separate from live AI search bots above)
       {
-        userAgent: ["GPTBot", "CCBot", "Google-Extended", "Bytespider"],
+        userAgent: ["GPTBot", "CCBot", "Google-Extended", "Bytespider", "ClaudeBot", "anthropic-ai"],
         disallow: "/",
       },
     ],

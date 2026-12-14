@@ -83,7 +83,7 @@ export const deletionRequestCopy = {
     "ending": "\nBitte erläutern Sie die Schritte zur Prüfung der Kontoinhaberschaft und bestätigen Sie die Löschung per E-Mail. Mir ist bekannt, dass die abgeschlossene Löschung endgültig ist."
   },
   "fr": {
-    "title": "Supprimer votre compte DotReminder et les données associées",
+    "title": "Supprimer le compte et les données DotReminder",
     "intro": "Vous pouvez demander la suppression à tout moment, même après avoir désinstallé l’application. Aucun compte DotSuite ni installation de l’application n’est requis. Les demandes sont traitées par l’équipe d’assistance DotReminder.",
     "scope": "Éléments supprimés",
     "items": [

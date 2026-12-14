@@ -36,7 +36,7 @@ export async function GET() {
   <channel>
     <title>${escapeXml(SITE_NAME)} — Developer Tools, Guides &amp; Comparisons</title>
     <link>${SITE_URL}/en/blog</link>
-    <description>Open-source VS Code extensions, Linux &amp; Python utilities, MCP servers, and engineering guides from DotSuite.</description>
+    <description>Open-source VS Code extensions, Linux &amp; Python utilities, MCP servers, and engineering guides from dotsuite.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>

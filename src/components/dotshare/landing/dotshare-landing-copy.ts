@@ -5,8 +5,8 @@ import type { PrivacyLanguage } from "@/components/privacy/privacy-language";
 // they come from /api/pricing, the same source as components/pricing/PricingTiers.
 
 export const DOTSHARE_RELEASE = {
-  version: "3.8.4",
-  cliVersion: "3.2.4",
+  version: "3.8.5",
+  cliVersion: "3.2.5",
   date: "2026-12-10",
 } as const;
 
@@ -116,7 +116,7 @@ export type DotShareLandingCopy = {
 const en: DotShareLandingCopy = {
   metaTitle: "DotShare — Publish from your AI agent, terminal or VS Code",
   metaDescription:
-    "Draft posts for X, LinkedIn, Bluesky, Mastodon, Telegram, Discord and Dev.to from an AI agent (MCP), the terminal or VS Code. Nothing goes out until you approve the exact preview. Free and open source.",
+    "Post to X, LinkedIn, Bluesky, Mastodon, Telegram, Discord and Dev.to from an AI agent (MCP), the terminal or VS Code. You approve every preview. Open source.",
 
   eyebrow: "MCP server · CLI · VS Code extension",
   headline: "Your agent writes the post. You approve the exact preview.",
@@ -574,7 +574,7 @@ const ar: DotShareLandingCopy = {
 };
 
 const de: DotShareLandingCopy = {
-  metaTitle: "DotShare — Veröffentlichen aus KI-Agent, Terminal oder VS Code",
+  metaTitle: "DotShare — Aus KI-Agent, Terminal oder VS Code posten",
   metaDescription:
     "Beiträge für X, LinkedIn, Bluesky, Mastodon, Telegram, Discord und Dev.to aus einem KI-Agenten (MCP), dem Terminal oder VS Code. Nichts geht raus, bevor du die genaue Vorschau freigibst. Kostenlos und Open Source.",
 
@@ -804,7 +804,7 @@ const de: DotShareLandingCopy = {
 };
 
 const fr: DotShareLandingCopy = {
-  metaTitle: "DotShare — Publiez depuis votre agent IA, le terminal ou VS Code",
+  metaTitle: "DotShare — Publiez depuis agent IA, terminal ou VS Code",
   metaDescription:
     "Rédigez des publications pour X, LinkedIn, Bluesky, Mastodon, Telegram, Discord et Dev.to depuis un agent IA (MCP), le terminal ou VS Code. Rien ne part avant que vous approuviez l'aperçu exact. Gratuit et open source.",
 

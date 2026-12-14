@@ -2,7 +2,7 @@ import { SUPPORT_EMAIL } from "@/lib/support";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Account Terminated — DotSuite",
+  title: "Account Terminated",
   robots: { index: false, follow: false },
 };
 

@@ -14,12 +14,21 @@ export interface IProduct {
   price: number;
   order: number;
   translations: {
-    en: { title: string; description: string };
-    ar: { title: string; description: string };
-    fr: { title: string; description: string };
-    ru: { title: string; description: string };
-    de: { title: string; description: string };
+    en: ProductText;
+    ar: ProductText;
+    fr: ProductText;
+    ru: ProductText;
+    de: ProductText;
   };
+}
+
+export interface ProductText {
+  title: string;
+  description: string;
+  // Optional search-result overrides for the product page. Without them the page title is
+  // "<title> — <category>" and the description gets the generic dotsuite suffix.
+  seoTitle?: string; // the layout appends " | dotsuite"
+  seoDescription?: string; // ~155 characters, shown as-is
 }
 
 export const products: IProduct[] = [
@@ -272,22 +281,37 @@ export const products: IProduct[] = [
       en: {
         title: "DotMorph",
         description: "Radial-menu file converter for Linux: 440+ conversions for images, PDF, SVG, video, audio and Office files from your file manager, a hotkey or a screen-edge dock",
+        seoTitle: "DotMorph: Free Offline File Converter for Linux",
+        seoDescription:
+          "Free, offline file converter for Linux: 440+ conversions across 53 formats from a right-click radial menu in Nautilus, Dolphin, Thunar or Nemo.",
       },
       ar: {
         title: "DotMorph",
         description: "محوّل ملفات لنظام لينكس بقائمة دائرية: أكثر من 440 تحويلاً للصور وPDF وSVG والفيديو والصوت وملفات Office من مدير الملفات أو اختصار لوحة المفاتيح أو شريط جانبي على حافة الشاشة",
+        seoTitle: "DotMorph: محوّل ملفات مجاني يعمل دون إنترنت على لينكس",
+        seoDescription:
+          "محوّل ملفات مجاني لنظام لينكس يعمل دون إنترنت: أكثر من 440 تحويلاً بين 53 صيغة من قائمة دائرية بالزر الأيمن في Nautilus وDolphin وThunar وNemo.",
       },
       fr: {
         title: "DotMorph",
         description: "Convertisseur de fichiers pour Linux avec menu radial : plus de 440 conversions d'images, PDF, SVG, vidéo, audio et documents Office depuis le gestionnaire de fichiers, un raccourci ou un dock en bord d'écran",
+        seoTitle: "DotMorph : convertisseur de fichiers hors ligne pour Linux",
+        seoDescription:
+          "Convertisseur de fichiers gratuit et hors ligne pour Linux : plus de 440 conversions entre 53 formats, au clic droit dans Nautilus, Dolphin, Thunar ou Nemo.",
       },
       ru: {
         title: "DotMorph",
         description: "Конвертер файлов для Linux с радиальным меню: более 440 преобразований изображений, PDF, SVG, видео, аудио и документов Office из файлового менеджера, по горячей клавише или с края экрана",
+        seoTitle: "DotMorph: бесплатный офлайн-конвертер файлов для Linux",
+        seoDescription:
+          "Бесплатный офлайн-конвертер файлов для Linux: более 440 преобразований между 53 форматами по правому клику в Nautilus, Dolphin, Thunar или Nemo.",
       },
       de: {
         title: "DotMorph",
         description: "Dateikonverter für Linux mit Radialmenü: über 440 Konvertierungen für Bilder, PDF, SVG, Video, Audio und Office-Dateien aus dem Dateimanager, per Tastenkürzel oder über ein Dock am Bildschirmrand",
+        seoTitle: "DotMorph: Kostenloser Offline-Dateikonverter für Linux",
+        seoDescription:
+          "Kostenloser Offline-Dateikonverter für Linux: über 440 Konvertierungen zwischen 53 Formaten per Rechtsklick-Radialmenü in Nautilus, Dolphin, Thunar oder Nemo.",
       },
     },
   },
