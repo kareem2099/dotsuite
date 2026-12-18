@@ -1,0 +1,193 @@
+/* DotGhostBoard for Android: additions to the Shredzilla landing layout. */
+
+/* --- Ghost Keyboard showcase --- */
+.kbFrame {
+  width: 100%;
+  border-radius: 1.4rem;
+  overflow: hidden;
+  border: 1px solid #ffffff24;
+  background: #0b0f0c;
+  box-shadow: 0 1.4rem 3rem #0007;
+}
+
+.kbFrame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kbCaption {
+  font-size: 0.8rem;
+  color: #cfdcd5;
+  text-align: center;
+}
+
+.kbCard {
+  text-align: start;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.kbCard:hover {
+  transform: translateY(-1px);
+}
+
+.kbCard[aria-pressed="true"] {
+  border-color: var(--sz-accent);
+  background: color-mix(in srgb, var(--sz-accent) 12%, transparent);
+}
+
+/* --- Six-screen gallery --- */
+.gallery3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* --- Beta card --- */
+.betaCard {
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border-radius: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: #f8fafc;
+  border: 1.5px solid color-mix(in srgb, var(--sz-accent) 60%, transparent);
+  background:
+    radial-gradient(ellipse 65% 55% at 90% 10%, color-mix(in srgb, var(--sz-accent) 18%, transparent), transparent 65%),
+    linear-gradient(155deg, var(--sz-surface), var(--sz-base));
+}
+
+.betaHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.betaHeader h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.betaPrice {
+  flex-shrink: 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: linear-gradient(120deg, var(--sz-accent), var(--sz-accent-2));
+  color: var(--sz-on-accent);
+}
+
+.betaSub {
+  color: #cfdcd5;
+  line-height: 1.6;
+}
+
+.betaList {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.betaList li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.betaList svg {
+  flex-shrink: 0;
+  margin-block-start: 0.15rem;
+  color: var(--sz-accent);
+}
+
+.betaNote {
+  font-size: 0.85rem;
+  color: #aebfb5;
+}
+
+.betaButton {
+  align-self: flex-start;
+  margin-block-start: auto;
+}
+
+/* --- FAQ --- */
+.faq {
+  margin-block-start: 1.6rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.faq details {
+  padding: 1rem 1.2rem;
+  border-radius: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.faq details[open] summary {
+  color: var(--sz-accent);
+}
+
+.faq p {
+  margin-block-start: 0.6rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* --- Linux companion --- */
+.linuxBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1.8rem;
+  align-items: center;
+  padding: clamp(1.3rem, 3.5vw, 2.4rem);
+  border-radius: 1.8rem;
+  border: 1px solid color-mix(in srgb, var(--sz-accent) 26%, transparent);
+  background: var(--card-bg);
+}
+
+.linuxBand p {
+  margin-block: 0.7rem 1.2rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.linuxBand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  border: 1px solid var(--card-border);
+}
+
+@media (max-width: 1080px) {
+  .gallery3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .linuxBand {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .gallery3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.faqEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}

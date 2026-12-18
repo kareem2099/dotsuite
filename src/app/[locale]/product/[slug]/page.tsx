@@ -25,7 +25,7 @@ import {
 } from "@/lib/seo";
 
 // Products with their own landing page under /product/<slug>/page.tsx.
-const DEDICATED_PAGES = new Set(["dotshare"]);
+const DEDICATED_PAGES = new Set(["dotshare", "dotghostboard"]);
 
 // ─── generateStaticParams — pre-render all product+locale combos ──────────────
 export async function generateStaticParams() {

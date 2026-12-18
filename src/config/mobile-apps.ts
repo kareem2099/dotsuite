@@ -14,8 +14,8 @@ export const mobileApps = {
   dotghostboard: {
     name: "DotGhostBoard",
     packageId: null,
-    repository: null,
-    screens: ["home", "vault", "lock"],
+    repository: "kareem2099/DotGhostBoard-Android",
+    screens: ["android-history", "android-vault-detail", "android-vault-editor", "android-setup", "android-settings", "android-history-arabic"],
   },
   dotglide: {
     name: "dotglide",
