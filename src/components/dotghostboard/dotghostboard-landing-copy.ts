@@ -1,7 +1,7 @@
 import type { PrivacyLanguage } from "@/components/privacy/privacy-language";
 
 // Released Linux version used when GitHub can't be reached.
-export const DGB_LINUX_FALLBACK_VERSION = "2.1.4";
+export const DGB_LINUX_FALLBACK_VERSION = "2.1.5";
 export const DGB_REPO = "https://github.com/kareem2099/DotGhostBoard";
 
 type Item = { title: string; text: string };
@@ -11,6 +11,10 @@ type Faq = { q: string; a: string };
 export type GhostLinuxCopy = {
   metaTitle: string;
   metaDescription: string;
+  catalogTitle: string;
+  catalogEyebrow: string;
+  catalogDescription: string;
+  catalogCta: string;
   eyebrow: string;
   headline: string;
   subheadline: string;
@@ -120,6 +124,10 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     metaTitle: "DotGhostBoard — Encrypted Clipboard Manager & Password Vault for Linux",
     metaDescription:
       "Free, open-source clipboard manager for Linux with an encrypted password Vault, Media Vault, smart tags and session lock. AES-256-GCM, works offline.",
+    catalogTitle: "Your clipboard, encrypted",
+    catalogEyebrow: "Linux clipboard manager · Android app",
+    catalogDescription: "Every copy kept, every password and token moved to an encrypted Vault. Free, open source, offline — on Linux and Android.",
+    catalogCta: "Explore DotGhostBoard",
     eyebrow: "DotSuite · Linux clipboard manager",
     headline: "Every copy, kept. Every secret, encrypted.",
     subheadline:
@@ -217,6 +225,10 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     metaTitle: "DotGhostBoard — مدير حافظة مشفّر وخزنة كلمات مرور للينكس",
     metaDescription:
       "مدير حافظة مجاني ومفتوح المصدر للينكس مع خزنة مشفّرة وخزنة وسائط ووسوم ذكية وقفل للجلسة ومزامنة عبر الشبكة المحلية. AES-256-GCM وArgon2id ويعمل دون إنترنت.",
+    catalogTitle: "حافظتك، مشفّرة",
+    catalogEyebrow: "مدير حافظة للينكس · تطبيق أندرويد",
+    catalogDescription: "كل ما تنسخه محفوظ، وكل كلمة مرور وتوكن تنتقل إلى خزنة مشفّرة. مجاني ومفتوح المصدر ويعمل دون إنترنت على لينكس وأندرويد.",
+    catalogCta: "استكشف DotGhostBoard",
     eyebrow: "DotSuite · مدير حافظة للينكس",
     headline: "كل نسخة محفوظة. وكل سر مشفّر.",
     subheadline:
@@ -314,6 +326,10 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     metaTitle: "DotGhostBoard — Verschlüsselter Zwischenablage-Manager & Passwort-Tresor für Linux",
     metaDescription:
       "Kostenloser Open-Source-Zwischenablage-Manager für Linux mit verschlüsseltem Passwort-Tresor, Medien-Tresor, Smart Tags und Sitzungssperre. Offline.",
+    catalogTitle: "Deine Zwischenablage, verschlüsselt",
+    catalogEyebrow: "Zwischenablage-Manager für Linux · Android-App",
+    catalogDescription: "Jede Kopie bleibt, jedes Passwort und jeder Token landet im verschlüsselten Tresor. Kostenlos, Open Source, offline – auf Linux und Android.",
+    catalogCta: "DotGhostBoard entdecken",
     eyebrow: "DotSuite · Zwischenablage-Manager für Linux",
     headline: "Jede Kopie bleibt. Jedes Geheimnis verschlüsselt.",
     subheadline:
@@ -411,6 +427,10 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     metaTitle: "DotGhostBoard — Gestionnaire de presse-papiers chiffré et coffre de mots de passe pour Linux",
     metaDescription:
       "Presse-papiers gratuit et open source pour Linux : coffre de mots de passe chiffré, coffre multimédia, tags intelligents et verrouillage. Hors ligne.",
+    catalogTitle: "Votre presse-papiers, chiffré",
+    catalogEyebrow: "Presse-papiers pour Linux · App Android",
+    catalogDescription: "Chaque copie gardée, chaque mot de passe et jeton rangé dans un coffre chiffré. Gratuit, open source, hors ligne, sur Linux et Android.",
+    catalogCta: "Découvrir DotGhostBoard",
     eyebrow: "DotSuite · Presse-papiers pour Linux",
     headline: "Chaque copie gardée. Chaque secret chiffré.",
     subheadline:
@@ -508,6 +528,10 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     metaTitle: "DotGhostBoard — зашифрованный менеджер буфера обмена и хранилище паролей для Linux",
     metaDescription:
       "Бесплатный менеджер буфера обмена для Linux: зашифрованное хранилище паролей, медиахранилище, умные теги и блокировка сессии. Работает офлайн.",
+    catalogTitle: "Ваш буфер обмена — зашифрован",
+    catalogEyebrow: "Буфер обмена для Linux · Приложение для Android",
+    catalogDescription: "Каждая копия сохранена, а пароли и токены уходят в зашифрованное хранилище. Бесплатно, открытый код, офлайн — в Linux и Android.",
+    catalogCta: "Подробнее о DotGhostBoard",
     eyebrow: "DotSuite · Буфер обмена для Linux",
     headline: "Каждая копия сохранена. Каждый секрет зашифрован.",
     subheadline:

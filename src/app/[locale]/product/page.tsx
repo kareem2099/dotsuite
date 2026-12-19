@@ -8,6 +8,7 @@ import { toolCategories } from "@/config/tool-categories";
 import { getPrivacyLanguage } from "@/components/privacy/privacy-language";
 import MobileCatalog from "@/components/mobile/MobileCatalog";
 import DotShareCatalogFeature from "@/components/dotshare/landing/DotShareCatalogFeature";
+import DotGhostBoardCatalogFeature from "@/components/dotghostboard/DotGhostBoardCatalogFeature";
 import ProductsCatalogClient from "./ProductsCatalogClient";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -104,9 +105,11 @@ export default async function ProductsPage({ params }: Props) {
 
       <DotShareCatalogFeature locale={locale} />
 
+      <DotGhostBoardCatalogFeature locale={locale} />
+
       <Suspense fallback={null}>
         <ProductsCatalogClient
-          initialProducts={sortedProducts.filter((p) => p.slug !== "dotshare")}
+          initialProducts={sortedProducts.filter((p) => p.slug !== "dotshare" && p.slug !== "dotghostboard")}
           locale={locale}
           toolsHeading={catalogCopy.tools}
         />
