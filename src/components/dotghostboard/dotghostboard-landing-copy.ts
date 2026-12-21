@@ -123,14 +123,14 @@ export const COMPARE_SUPPORT: readonly (readonly [boolean, boolean])[] = [
 
 export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
   en: {
-    metaTitle: "DotGhostBoard — Encrypted Clipboard Manager & Password Vault for Linux",
+    metaTitle: "DotGhostBoard — Clipboard, Vault & 2FA for Linux",
     metaDescription:
-      "Free, open-source clipboard manager for Linux with an encrypted password Vault, Media Vault, smart tags and session lock. AES-256-GCM, works offline.",
+      "Free, open-source clipboard manager for Linux with an encrypted password Vault and a built-in 2FA authenticator. Smart tags, session lock, AES-256-GCM, offline.",
     catalogTitle: "Your clipboard, encrypted",
-    catalogEyebrow: "Linux clipboard manager · Android app",
+    catalogEyebrow: "Clipboard, Vault & 2FA · Linux and Android",
     catalogDescription: "Every copy kept, every password and token moved to an encrypted Vault. Free, open source, offline — on Linux and Android.",
     catalogCta: "Explore DotGhostBoard",
-    eyebrow: "DotSuite · Linux clipboard manager",
+    eyebrow: "DotSuite · Clipboard, Vault & 2FA for Linux",
     headline: "Every copy, kept. Every secret, encrypted.",
     subheadline:
       "DotGhostBoard remembers everything you copy on Linux, tags it as it arrives, and moves passwords and tokens into an encrypted Vault. No account, no cloud, nothing leaves your machine unless you pair a device.",
@@ -226,14 +226,14 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     support: "Email support",
   },
   ar: {
-    metaTitle: "DotGhostBoard — مدير حافظة مشفّر وخزنة كلمات مرور للينكس",
+    metaTitle: "DotGhostBoard — حافظة وخزنة و2FA للينكس",
     metaDescription:
-      "مدير حافظة مجاني ومفتوح المصدر للينكس مع خزنة مشفّرة وخزنة وسائط ووسوم ذكية وقفل للجلسة ومزامنة عبر الشبكة المحلية. AES-256-GCM وArgon2id ويعمل دون إنترنت.",
+      "مدير حافظة مجاني ومفتوح المصدر للينكس مع خزنة كلمات مرور مشفّرة ومصادقة ثنائية (2FA) مدمجة ووسوم ذكية وقفل للجلسة. AES-256-GCM ويعمل دون إنترنت.",
     catalogTitle: "حافظتك، مشفّرة",
-    catalogEyebrow: "مدير حافظة للينكس · تطبيق أندرويد",
+    catalogEyebrow: "حافظة وخزنة و2FA · لينكس وأندرويد",
     catalogDescription: "كل ما تنسخه محفوظ، وكل كلمة مرور وتوكن تنتقل إلى خزنة مشفّرة. مجاني ومفتوح المصدر ويعمل دون إنترنت على لينكس وأندرويد.",
     catalogCta: "استكشف DotGhostBoard",
-    eyebrow: "DotSuite · مدير حافظة للينكس",
+    eyebrow: "DotSuite · حافظة وخزنة و2FA للينكس",
     headline: "كل نسخة محفوظة. وكل سر مشفّر.",
     subheadline:
       "يتذكر DotGhostBoard كل ما تنسخه على لينكس، ويضع له وسومًا فور وصوله، وينقل كلمات المرور والتوكنات إلى خزنة مشفّرة. بلا حساب ولا سحابة، ولا يخرج شيء من جهازك إلا إذا ربطت جهازًا آخر.",
@@ -329,14 +329,14 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     support: "الدعم بالإيميل",
   },
   de: {
-    metaTitle: "DotGhostBoard — Verschlüsselter Zwischenablage-Manager & Passwort-Tresor für Linux",
+    metaTitle: "DotGhostBoard — Zwischenablage, Tresor & 2FA für Linux",
     metaDescription:
-      "Kostenloser Open-Source-Zwischenablage-Manager für Linux mit verschlüsseltem Passwort-Tresor, Medien-Tresor, Smart Tags und Sitzungssperre. Offline.",
+      "Kostenloser Open-Source-Zwischenablage-Manager für Linux mit verschlüsseltem Tresor, eingebautem 2FA-Authenticator, Smart Tags und Sitzungssperre. Offline.",
     catalogTitle: "Deine Zwischenablage, verschlüsselt",
-    catalogEyebrow: "Zwischenablage-Manager für Linux · Android-App",
+    catalogEyebrow: "Zwischenablage, Tresor & 2FA · Linux und Android",
     catalogDescription: "Jede Kopie bleibt, jedes Passwort und jeder Token landet im verschlüsselten Tresor. Kostenlos, Open Source, offline – auf Linux und Android.",
     catalogCta: "DotGhostBoard entdecken",
-    eyebrow: "DotSuite · Zwischenablage-Manager für Linux",
+    eyebrow: "DotSuite · Zwischenablage, Tresor & 2FA für Linux",
     headline: "Jede Kopie bleibt. Jedes Geheimnis verschlüsselt.",
     subheadline:
       "DotGhostBoard merkt sich alles, was du unter Linux kopierst, versieht es sofort mit Tags und verschiebt Passwörter und Tokens in einen verschlüsselten Tresor. Kein Konto, keine Cloud – nichts verlässt deinen Rechner, außer du koppelst ein Gerät.",
@@ -432,14 +432,14 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     support: "Support per E-Mail",
   },
   fr: {
-    metaTitle: "DotGhostBoard — Gestionnaire de presse-papiers chiffré et coffre de mots de passe pour Linux",
+    metaTitle: "DotGhostBoard — Presse-papiers, coffre et 2FA pour Linux",
     metaDescription:
-      "Presse-papiers gratuit et open source pour Linux : coffre de mots de passe chiffré, coffre multimédia, tags intelligents et verrouillage. Hors ligne.",
+      "Presse-papiers gratuit et open source pour Linux : coffre de mots de passe chiffré, authentificateur 2FA intégré, tags intelligents et verrouillage. Hors ligne.",
     catalogTitle: "Votre presse-papiers, chiffré",
-    catalogEyebrow: "Presse-papiers pour Linux · App Android",
+    catalogEyebrow: "Presse-papiers, coffre et 2FA · Linux et Android",
     catalogDescription: "Chaque copie gardée, chaque mot de passe et jeton rangé dans un coffre chiffré. Gratuit, open source, hors ligne, sur Linux et Android.",
     catalogCta: "Découvrir DotGhostBoard",
-    eyebrow: "DotSuite · Presse-papiers pour Linux",
+    eyebrow: "DotSuite · Presse-papiers, coffre et 2FA pour Linux",
     headline: "Chaque copie gardée. Chaque secret chiffré.",
     subheadline:
       "DotGhostBoard retient tout ce que vous copiez sous Linux, le classe dès son arrivée et range mots de passe et jetons dans un coffre chiffré. Sans compte ni cloud : rien ne quitte votre machine, sauf si vous associez un appareil.",
@@ -535,14 +535,14 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     support: "Support par e-mail",
   },
   ru: {
-    metaTitle: "DotGhostBoard — зашифрованный менеджер буфера обмена и хранилище паролей для Linux",
+    metaTitle: "DotGhostBoard — буфер обмена, хранилище и 2FA для Linux",
     metaDescription:
-      "Бесплатный менеджер буфера обмена для Linux: зашифрованное хранилище паролей, медиахранилище, умные теги и блокировка сессии. Работает офлайн.",
+      "Бесплатный менеджер буфера обмена для Linux: зашифрованное хранилище паролей, встроенный аутентификатор 2FA, умные теги и блокировка сессии. Работает офлайн.",
     catalogTitle: "Ваш буфер обмена — зашифрован",
-    catalogEyebrow: "Буфер обмена для Linux · Приложение для Android",
+    catalogEyebrow: "Буфер обмена, хранилище и 2FA · Linux и Android",
     catalogDescription: "Каждая копия сохранена, а пароли и токены уходят в зашифрованное хранилище. Бесплатно, открытый код, офлайн — в Linux и Android.",
     catalogCta: "Подробнее о DotGhostBoard",
-    eyebrow: "DotSuite · Буфер обмена для Linux",
+    eyebrow: "DotSuite · Буфер обмена, хранилище и 2FA для Linux",
     headline: "Каждая копия сохранена. Каждый секрет зашифрован.",
     subheadline:
       "DotGhostBoard запоминает всё, что вы копируете в Linux, сразу расставляет теги и переносит пароли и токены в зашифрованное хранилище. Без аккаунта и облака: ничего не покидает компьютер, пока вы сами не подключите устройство.",
