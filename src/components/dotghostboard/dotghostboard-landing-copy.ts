@@ -1,7 +1,7 @@
 import type { PrivacyLanguage } from "@/components/privacy/privacy-language";
 
 // Released Linux version used when GitHub can't be reached.
-export const DGB_LINUX_FALLBACK_VERSION = "2.1.5";
+export const DGB_LINUX_FALLBACK_VERSION = "2.2.0";
 export const DGB_REPO = "https://github.com/kareem2099/DotGhostBoard";
 
 type Item = { title: string; text: string };
@@ -112,6 +112,8 @@ export const COMPARE_SUPPORT: readonly (readonly [boolean, boolean])[] = [
   [true, true], // .vault backups
   [true, true], // token reminders
   [true, true], // 2FA backup codes
+  [true, true], // built-in authenticator
+  [true, true], // phone link by QR
   [true, true], // offline, no account
   [true, false], // media vault
   [true, false], // LAN sync
@@ -162,7 +164,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     vaultSub: "Secrets get their own encrypted database, separate from history, with backups you control.",
     vaultFeatures: [
       { title: "Secret detector", text: "Entropy and pattern checks spot API keys and passwords as you copy them and offer to move them to the Vault." },
-      { title: "History, expiry & reminders", text: "Keep the last 3 versions of each secret, set expiry dates, and get reminded before a token expires." },
+      { title: "Built-in authenticator", text: "Live 2FA codes for every account, imports from Google Authenticator, Aegis and 2FAS, and a QR link to your phone with no network." },
       { title: "Media Vault", text: "Encrypt photos and videos, including HEIC, with folders, tags and favorites. Ctrl+Shift+M." },
       { title: "Encrypted .vault backups", text: "Export with Argon2id and AES-256-GCM, import Bitwarden, KeePassXC, 1Password and Chrome CSVs, and restore on Android." },
     ],
@@ -176,6 +178,8 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
       ".vault encrypted backups",
       "Token expiry reminders",
       "2FA backup code import",
+      "Built-in authenticator (2FA codes)",
+      "Phone link by QR, no network",
       "Works offline, no account",
       "Media Vault for photos & videos",
       "Encrypted LAN sync",
@@ -189,7 +193,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
       { title: "Modern encryption", text: "AES-256-GCM with keys from Argon2id (64 MiB, 3 passes). Each database has its own key." },
       { title: "Session lock", text: "Auto-lock after inactivity. Clipboard capture keeps working while locked, sealed until you unlock." },
       { title: "Local-only API", text: "The token-protected API only answers this computer. Device pairing uses a PIN and X25519." },
-      { title: "Open source", text: "Apache-2.0 licensed and tested with more than 900 automated tests." },
+      { title: "Open source", text: "Apache-2.0 licensed and tested with more than 1,100 automated tests." },
     ],
     installEyebrow: "Install",
     installTitle: "Install in under a minute.",
@@ -197,7 +201,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     installTabs: { deb: "Debian / Ubuntu / Kali", appimage: "AppImage", arch: "Arch", source: "From source" },
     installNotes: {
       deb: "Installs to /opt/dotghostboard with a launcher and desktop entry. Remove with sudo apt remove dotghostboard.",
-      appimage: "Portable, no install needed. Packages are built on Kali Rolling and need glibc 2.43 or newer.",
+      appimage: "Portable, no install needed. Packages are built on Ubuntu 22.04 and run on glibc 2.35 or newer.",
       arch: "Installs the same build as the DEB with pacman.",
       source: "Works on any distribution with Python 3.11+ and PyQt6. Run python3 main.py after installing.",
     },
@@ -263,7 +267,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     vaultSub: "للأسرار قاعدة بيانات مشفّرة خاصة بها، منفصلة عن السجل، مع نسخ احتياطية تتحكم فيها.",
     vaultFeatures: [
       { title: "كاشف الأسرار", text: "فحص العشوائية والأنماط يلتقط مفاتيح API وكلمات المرور أثناء نسخها ويقترح نقلها إلى الخزنة." },
-      { title: "السجل والانتهاء والتذكير", text: "يحتفظ بآخر 3 نسخ من كل سر، ويضبط تواريخ الانتهاء، ويذكّرك قبل انتهاء أي توكن." },
+      { title: "مصادقة ثنائية مدمجة", text: "أكواد 2FA حيّة لكل حساب، واستيراد من Google Authenticator وAegis و2FAS، ونقل لموبايلك برموز QR بلا إنترنت." },
       { title: "خزنة الوسائط", text: "شفّر الصور والفيديوهات، ومنها HEIC، مع مجلدات ووسوم ومفضلة. الاختصار Ctrl+Shift+M." },
       { title: "نسخ احتياطية ‎.vault مشفّرة", text: "صدّر بـ Argon2id وAES-256-GCM، واستورد ملفات CSV من Bitwarden وKeePassXC و1Password وChrome، واستعدها على أندرويد." },
     ],
@@ -277,6 +281,8 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
       "نسخ احتياطية ‎.vault مشفّرة",
       "تذكير بانتهاء التوكنات",
       "استيراد أكواد 2FA الاحتياطية",
+      "مصادقة ثنائية مدمجة (أكواد 2FA)",
+      "ربط بالموبايل عبر QR بلا إنترنت",
       "يعمل دون إنترنت وبلا حساب",
       "خزنة الصور والفيديوهات",
       "مزامنة مشفّرة عبر الشبكة المحلية",
@@ -290,7 +296,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
       { title: "تشفير حديث", text: "‏AES-256-GCM بمفاتيح مشتقة بـ Argon2id (‏64 MiB وثلاث تمريرات)، ولكل قاعدة بيانات مفتاحها." },
       { title: "قفل الجلسة", text: "قفل تلقائي بعد فترة خمول، ويستمر التقاط الحافظة أثناء القفل مختومًا حتى تفتحه." },
       { title: "واجهة API محلية فقط", text: "واجهة الـ API المحمية بتوكن تردّ على هذا الجهاز فقط، وربط الأجهزة يتم برمز PIN وX25519." },
-      { title: "مفتوح المصدر", text: "مرخّص بـ Apache-2.0 ومختبر بأكثر من 900 اختبار آلي." },
+      { title: "مفتوح المصدر", text: "مرخّص بـ Apache-2.0 ومختبر بأكثر من 1100 اختبار آلي." },
     ],
     installEyebrow: "التثبيت",
     installTitle: "ثبّته في أقل من دقيقة.",
@@ -298,7 +304,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     installTabs: { deb: "Debian / Ubuntu / Kali", appimage: "AppImage", arch: "Arch", source: "من الكود المصدري" },
     installNotes: {
       deb: "يثبّت في ‎/opt/dotghostboard مع أمر تشغيل واختصار في القائمة. للإزالة: sudo apt remove dotghostboard.",
-      appimage: "نسخة محمولة بلا تثبيت. الحزم مبنية على Kali Rolling وتحتاج glibc 2.43 أو أحدث.",
+      appimage: "نسخة محمولة بلا تثبيت. الحزم مبنية على Ubuntu 22.04 وتعمل مع glibc 2.35 أو أحدث.",
       arch: "يثبّت نفس بناء حزمة DEB باستخدام pacman.",
       source: "يعمل على أي توزيعة فيها Python 3.11 أو أحدث وPyQt6. شغّل python3 main.py بعد التثبيت.",
     },
@@ -364,7 +370,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     vaultSub: "Geheimnisse bekommen eine eigene verschlüsselte Datenbank, getrennt vom Verlauf, mit Backups unter deiner Kontrolle.",
     vaultFeatures: [
       { title: "Geheimnis-Erkennung", text: "Entropie- und Musterprüfungen erkennen API-Schlüssel und Passwörter beim Kopieren und bieten den Tresor an." },
-      { title: "Verlauf, Ablauf & Erinnerungen", text: "Die letzten 3 Versionen jedes Geheimnisses, Ablaufdaten und Erinnerungen, bevor ein Token abläuft." },
+      { title: "Eingebauter Authenticator", text: "Live-2FA-Codes für jedes Konto, Import aus Google Authenticator, Aegis und 2FAS und eine QR-Verbindung zum Handy ohne Netzwerk." },
       { title: "Medien-Tresor", text: "Verschlüssle Fotos und Videos, auch HEIC, mit Ordnern, Tags und Favoriten. Strg+Umschalt+M." },
       { title: "Verschlüsselte .vault-Backups", text: "Export mit Argon2id und AES-256-GCM, Import aus Bitwarden, KeePassXC, 1Password und Chrome, Wiederherstellung auf Android." },
     ],
@@ -378,6 +384,8 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
       "Verschlüsselte .vault-Backups",
       "Token-Ablauferinnerungen",
       "Import von 2FA-Backup-Codes",
+      "Eingebauter Authenticator (2FA-Codes)",
+      "Handy-Verbindung per QR, ohne Netzwerk",
       "Offline, ohne Konto",
       "Medien-Tresor für Fotos & Videos",
       "Verschlüsselter LAN-Sync",
@@ -391,7 +399,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
       { title: "Moderne Verschlüsselung", text: "AES-256-GCM mit Schlüsseln aus Argon2id (64 MiB, 3 Durchläufe). Jede Datenbank hat ihren eigenen Schlüssel." },
       { title: "Sitzungssperre", text: "Automatische Sperre bei Inaktivität. Die Erfassung läuft gesperrt weiter, versiegelt bis zum Entsperren." },
       { title: "Nur lokale API", text: "Die tokengeschützte API antwortet nur diesem Rechner. Geräte werden per PIN und X25519 gekoppelt." },
-      { title: "Open Source", text: "Apache-2.0-lizenziert und mit über 900 automatischen Tests geprüft." },
+      { title: "Open Source", text: "Apache-2.0-lizenziert und mit über 1.100 automatischen Tests geprüft." },
     ],
     installEyebrow: "Installation",
     installTitle: "In unter einer Minute installiert.",
@@ -399,7 +407,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     installTabs: { deb: "Debian / Ubuntu / Kali", appimage: "AppImage", arch: "Arch", source: "Aus dem Quellcode" },
     installNotes: {
       deb: "Installiert nach /opt/dotghostboard mit Starter und Menüeintrag. Entfernen mit sudo apt remove dotghostboard.",
-      appimage: "Portabel, ohne Installation. Die Pakete werden auf Kali Rolling gebaut und brauchen glibc 2.43 oder neuer.",
+      appimage: "Portabel, ohne Installation. Die Pakete werden auf Ubuntu 22.04 gebaut und laufen ab glibc 2.35.",
       arch: "Installiert denselben Build wie das DEB mit pacman.",
       source: "Läuft auf jeder Distribution mit Python 3.11+ und PyQt6. Danach python3 main.py starten.",
     },
@@ -465,7 +473,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     vaultSub: "Les secrets ont leur propre base chiffrée, séparée de l'historique, avec des sauvegardes que vous maîtrisez.",
     vaultFeatures: [
       { title: "Détecteur de secrets", text: "Des contrôles d'entropie et de motifs repèrent clés d'API et mots de passe à la copie et proposent le coffre." },
-      { title: "Historique, expiration et rappels", text: "Les 3 dernières versions de chaque secret, des dates d'expiration et un rappel avant qu'un jeton expire." },
+      { title: "Authentificateur intégré", text: "Des codes 2FA en direct pour chaque compte, l'import depuis Google Authenticator, Aegis et 2FAS, et un lien QR vers votre téléphone sans réseau." },
       { title: "Coffre multimédia", text: "Chiffrez photos et vidéos, HEIC compris, avec dossiers, tags et favoris. Ctrl+Maj+M." },
       { title: "Sauvegardes .vault chiffrées", text: "Export avec Argon2id et AES-256-GCM, import Bitwarden, KeePassXC, 1Password et Chrome, restauration sur Android." },
     ],
@@ -479,6 +487,8 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
       "Sauvegardes .vault chiffrées",
       "Rappels d'expiration des jetons",
       "Import de codes de secours 2FA",
+      "Authentificateur intégré (codes 2FA)",
+      "Lien avec le téléphone par QR, sans réseau",
       "Hors ligne, sans compte",
       "Coffre photos et vidéos",
       "Synchro LAN chiffrée",
@@ -492,7 +502,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
       { title: "Chiffrement moderne", text: "AES-256-GCM avec des clés issues d'Argon2id (64 Mio, 3 passes). Chaque base a sa propre clé." },
       { title: "Verrouillage de session", text: "Verrouillage auto après inactivité. La capture continue, scellée jusqu'au déverrouillage." },
       { title: "API locale uniquement", text: "L'API protégée par jeton ne répond qu'à cet ordinateur. L'association utilise un PIN et X25519." },
-      { title: "Open source", text: "Sous licence Apache-2.0 et vérifié par plus de 900 tests automatisés." },
+      { title: "Open source", text: "Sous licence Apache-2.0 et vérifié par plus de 1 100 tests automatisés." },
     ],
     installEyebrow: "Installation",
     installTitle: "Installé en moins d'une minute.",
@@ -500,7 +510,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     installTabs: { deb: "Debian / Ubuntu / Kali", appimage: "AppImage", arch: "Arch", source: "Depuis les sources" },
     installNotes: {
       deb: "S'installe dans /opt/dotghostboard avec lanceur et entrée de menu. Désinstaller : sudo apt remove dotghostboard.",
-      appimage: "Portable, sans installation. Les paquets sont compilés sur Kali Rolling et demandent glibc 2.43 ou plus récent.",
+      appimage: "Portable, sans installation. Les paquets sont compilés sur Ubuntu 22.04 et fonctionnent avec glibc 2.35 ou plus récent.",
       arch: "Installe la même version que le DEB avec pacman.",
       source: "Fonctionne sur toute distribution avec Python 3.11+ et PyQt6. Lancez ensuite python3 main.py.",
     },
@@ -566,7 +576,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     vaultSub: "У секретов своя зашифрованная база, отдельная от истории, и резервные копии под вашим контролем.",
     vaultFeatures: [
       { title: "Детектор секретов", text: "Проверки энтропии и шаблонов находят ключи API и пароли при копировании и предлагают перенести их в хранилище." },
-      { title: "История, срок и напоминания", text: "Последние 3 версии каждого секрета, сроки действия и напоминание до истечения токена." },
+      { title: "Встроенный аутентификатор", text: "Живые коды 2FA для каждого аккаунта, импорт из Google Authenticator, Aegis и 2FAS и перенос на телефон через QR без сети." },
       { title: "Медиахранилище", text: "Шифруйте фото и видео, включая HEIC, с папками, тегами и избранным. Ctrl+Shift+M." },
       { title: "Зашифрованные копии .vault", text: "Экспорт с Argon2id и AES-256-GCM, импорт из Bitwarden, KeePassXC, 1Password и Chrome, восстановление на Android." },
     ],
@@ -580,6 +590,8 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
       "Зашифрованные копии .vault",
       "Напоминания об истечении токенов",
       "Импорт резервных кодов 2FA",
+      "Встроенный аутентификатор (коды 2FA)",
+      "Связь с телефоном по QR, без сети",
       "Офлайн, без аккаунта",
       "Медиахранилище для фото и видео",
       "Зашифрованная синхронизация по LAN",
@@ -593,7 +605,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
       { title: "Современное шифрование", text: "AES-256-GCM с ключами от Argon2id (64 МиБ, 3 прохода). У каждой базы свой ключ." },
       { title: "Блокировка сессии", text: "Автоблокировка при бездействии. Захват буфера продолжается и остаётся запечатанным до разблокировки." },
       { title: "Только локальный API", text: "API с токеном отвечает только этому компьютеру. Устройства связываются по PIN и X25519." },
-      { title: "Открытый код", text: "Лицензия Apache-2.0 и более 900 автоматических тестов." },
+      { title: "Открытый код", text: "Лицензия Apache-2.0 и более 1100 автоматических тестов." },
     ],
     installEyebrow: "Установка",
     installTitle: "Установка меньше чем за минуту.",
@@ -601,7 +613,7 @@ export const ghostLinuxCopy: Record<PrivacyLanguage, GhostLinuxCopy> = {
     installTabs: { deb: "Debian / Ubuntu / Kali", appimage: "AppImage", arch: "Arch", source: "Из исходников" },
     installNotes: {
       deb: "Устанавливается в /opt/dotghostboard с ярлыком и пунктом меню. Удаление: sudo apt remove dotghostboard.",
-      appimage: "Портативно, без установки. Пакеты собраны на Kali Rolling и требуют glibc 2.43 или новее.",
+      appimage: "Портативно, без установки. Пакеты собраны на Ubuntu 22.04 и работают с glibc 2.35 или новее.",
       arch: "Ставит ту же сборку, что и DEB, через pacman.",
       source: "Работает в любом дистрибутиве с Python 3.11+ и PyQt6. Затем запустите python3 main.py.",
     },
@@ -672,6 +684,7 @@ export const ghostAndroidCopy: Record<PrivacyLanguage, GhostAndroidCopy> = {
       "Ghost Keyboard in English and Arabic",
       ".vault backups compatible with Linux",
       "Token reminders and 2FA backup code import",
+      "Authenticator with 2FA codes in the keyboard",
     ],
     betaPlanTitle: "Google Play beta",
     betaPlanPrice: "Open",
@@ -694,7 +707,7 @@ export const ghostAndroidCopy: Record<PrivacyLanguage, GhostAndroidCopy> = {
     ],
     linuxEyebrow: "On your computer too",
     linuxTitle: "Pair it with DotGhostBoard for Linux.",
-    linuxText: "The Linux app adds a Media Vault, encrypted LAN sync and a full dashboard. Scan a QR code on your laptop to get token reminders on your phone.",
+    linuxText: "The Linux app adds a Media Vault, encrypted LAN sync and a full dashboard. Scan a QR code on your laptop to get token reminders on your phone, and move 2FA accounts both ways with QR codes, no network needed.",
   },
   ar: {
     metaTitle: "DotGhostBoard لأندرويد — حافظة مشفّرة وخزنة كلمات مرور وكيبورد يحمي الخصوصية",
@@ -740,6 +753,7 @@ export const ghostAndroidCopy: Record<PrivacyLanguage, GhostAndroidCopy> = {
       "‏Ghost Keyboard بالعربية والإنجليزية",
       "نسخ ‎.vault متوافقة مع لينكس",
       "تذكير بالتوكنات واستيراد أكواد 2FA الاحتياطية",
+      "مصادقة ثنائية مع أكواد 2FA في الكيبورد",
     ],
     betaPlanTitle: "النسخة التجريبية على Google Play",
     betaPlanPrice: "مفتوحة",
@@ -762,7 +776,7 @@ export const ghostAndroidCopy: Record<PrivacyLanguage, GhostAndroidCopy> = {
     ],
     linuxEyebrow: "على كمبيوترك أيضًا",
     linuxTitle: "استخدمه مع DotGhostBoard للينكس.",
-    linuxText: "تطبيق لينكس يضيف خزنة الوسائط والمزامنة المشفّرة عبر الشبكة المحلية ولوحة تحكم كاملة. امسح رمز QR من اللابتوب لتصلك تذكيرات التوكنات على موبايلك.",
+    linuxText: "تطبيق لينكس يضيف خزنة الوسائط والمزامنة المشفّرة عبر الشبكة المحلية ولوحة تحكم كاملة. امسح رمز QR من اللابتوب لتصلك تذكيرات التوكنات على موبايلك، وانقل حسابات 2FA في الاتجاهين برموز QR بلا إنترنت.",
   },
   de: {
     metaTitle: "DotGhostBoard für Android — Verschlüsselte Zwischenablage, Passwort-Tresor & Datenschutz-Tastatur",
@@ -808,6 +822,7 @@ export const ghostAndroidCopy: Record<PrivacyLanguage, GhostAndroidCopy> = {
       "Ghost Keyboard auf Englisch und Arabisch",
       ".vault-Backups kompatibel mit Linux",
       "Token-Erinnerungen und 2FA-Backup-Codes",
+      "Authenticator mit 2FA-Codes in der Tastatur",
     ],
     betaPlanTitle: "Google-Play-Beta",
     betaPlanPrice: "Offen",
@@ -830,7 +845,7 @@ export const ghostAndroidCopy: Record<PrivacyLanguage, GhostAndroidCopy> = {
     ],
     linuxEyebrow: "Auch auf dem Computer",
     linuxTitle: "Kombiniere es mit DotGhostBoard für Linux.",
-    linuxText: "Die Linux-App bietet zusätzlich einen Medien-Tresor, verschlüsselten LAN-Sync und ein volles Dashboard. Scanne einen QR-Code am Laptop, um Token-Erinnerungen aufs Handy zu holen.",
+    linuxText: "Die Linux-App bietet zusätzlich einen Medien-Tresor, verschlüsselten LAN-Sync und ein volles Dashboard. Scanne einen QR-Code am Laptop, um Token-Erinnerungen aufs Handy zu holen, und übertrage 2FA-Konten per QR-Code in beide Richtungen, ganz ohne Netzwerk.",
   },
   fr: {
     metaTitle: "DotGhostBoard pour Android — Presse-papiers chiffré, coffre de mots de passe et clavier privé",
@@ -876,6 +891,7 @@ export const ghostAndroidCopy: Record<PrivacyLanguage, GhostAndroidCopy> = {
       "Ghost Keyboard en anglais et en arabe",
       "Sauvegardes .vault compatibles avec Linux",
       "Rappels de jetons et import de codes 2FA",
+      "Authentificateur avec codes 2FA dans le clavier",
     ],
     betaPlanTitle: "Bêta Google Play",
     betaPlanPrice: "Ouverte",
@@ -898,7 +914,7 @@ export const ghostAndroidCopy: Record<PrivacyLanguage, GhostAndroidCopy> = {
     ],
     linuxEyebrow: "Aussi sur votre ordinateur",
     linuxTitle: "Associez-le à DotGhostBoard pour Linux.",
-    linuxText: "L'app Linux ajoute un coffre multimédia, la synchro LAN chiffrée et un tableau de bord complet. Scannez un QR code sur votre portable pour recevoir les rappels de jetons sur votre téléphone.",
+    linuxText: "L'app Linux ajoute un coffre multimédia, la synchro LAN chiffrée et un tableau de bord complet. Scannez un QR code sur votre portable pour recevoir les rappels de jetons sur votre téléphone, et transférez vos comptes 2FA dans les deux sens par QR code, sans réseau.",
   },
   ru: {
     metaTitle: "DotGhostBoard для Android — зашифрованный буфер обмена, хранилище паролей и приватная клавиатура",
@@ -944,6 +960,7 @@ export const ghostAndroidCopy: Record<PrivacyLanguage, GhostAndroidCopy> = {
       "Ghost Keyboard на английском и арабском",
       "Копии .vault, совместимые с Linux",
       "Напоминания о токенах и импорт кодов 2FA",
+      "Аутентификатор с кодами 2FA в клавиатуре",
     ],
     betaPlanTitle: "Бета в Google Play",
     betaPlanPrice: "Открыта",
@@ -966,6 +983,6 @@ export const ghostAndroidCopy: Record<PrivacyLanguage, GhostAndroidCopy> = {
     ],
     linuxEyebrow: "И на компьютере",
     linuxTitle: "Используйте вместе с DotGhostBoard для Linux.",
-    linuxText: "В Linux-версии есть медиахранилище, зашифрованная синхронизация по LAN и полная панель управления. Отсканируйте QR-код на ноутбуке, чтобы получать напоминания о токенах на телефон.",
+    linuxText: "В Linux-версии есть медиахранилище, зашифрованная синхронизация по LAN и полная панель управления. Отсканируйте QR-код на ноутбуке, чтобы получать напоминания о токенах на телефон, и переносите аккаунты 2FA в обе стороны через QR-коды, без сети.",
   },
 };
