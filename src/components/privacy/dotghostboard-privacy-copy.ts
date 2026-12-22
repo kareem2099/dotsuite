@@ -6,7 +6,7 @@ export const dotGhostBoardPolicyCopy = {
   en: {
     title: "DotGhostBoard: privacy & offline data policy",
     intro: "DotSuite develops DotGhostBoard Offline for Android (dev.dotsuite.ghostboard). This policy covers the Android app, including its optional keyboard. The app works without an account, and its offline build has no internet permission, advertising SDK, or analytics.",
-    updated: "Last updated: November 27, 2026",
+    updated: "Last updated: December 21, 2026",
     request: "Delete local app data",
     policy: "Read the DotGhostBoard privacy policy",
     sections: [
@@ -20,7 +20,7 @@ export const dotGhostBoardPolicyCopy = {
       ],
       [
         "Vault, camera and reminders",
-        "Vault entries, imported recovery codes and history are encrypted in local storage. Biometric unlock uses the Android system prompt and Keystore. Camera permission lets the reminder scanner decode QR frames in memory. Reminder IDs, expiry times and delivery status are stored locally so generic notifications can be delivered while the Vault is locked."
+        "Vault entries, imported recovery codes and history are encrypted in local storage. Biometric unlock uses the Android system prompt and Keystore. Camera permission is used only while you scan a QR code (a 2FA account, a transfer from DotGhostBoard for Linux, a recovery sheet or a reminder); frames are decoded in memory and never saved or sent. Reminder IDs, expiry times and delivery status are stored locally so generic notifications can be delivered while the Vault is locked."
       ],
       [
         "Files, retention and deletion",
@@ -32,7 +32,7 @@ export const dotGhostBoardPolicyCopy = {
   ar: {
     title: "DotGhostBoard: سياسة الخصوصية والبيانات المحلية",
     intro: "تطوّر DotSuite تطبيق DotGhostBoard Offline لأندرويد (dev.dotsuite.ghostboard). تشمل هذه السياسة التطبيق ولوحة مفاتيحه الاختيارية. يعمل التطبيق دون حساب، وإصدار أوفلاين بلا صلاحية إنترنت أو إعلانات أو تحليلات.",
-    updated: "آخر تحديث: ٢٧ نوفمبر ٢٠٢٦",
+    updated: "آخر تحديث: ٢١ ديسمبر ٢٠٢٦",
     request: "حذف البيانات المحلية",
     policy: "قراءة سياسة خصوصية DotGhostBoard",
     sections: [
@@ -46,7 +46,7 @@ export const dotGhostBoardPolicyCopy = {
       ],
       [
         "الخزنة والكاميرا والتذكيرات",
-        "تُشفّر محتويات الخزنة وأكواد الاسترداد المستوردة وسجل الحافظة في التخزين المحلي. يعتمد الفتح بالبصمة على نظام أندرويد ومخزن مفاتيحه. تستخدم الكاميرا لفك رمز التذكير في الذاكرة. يحتفظ التطبيق محليًا بمعرّفات التذكيرات ومواعيد الانتهاء وحالة الإرسال لعرض تنبيهات عامة والخزنة مقفولة."
+        "تُشفّر محتويات الخزنة وأكواد الاسترداد المستوردة وسجل الحافظة في التخزين المحلي. يعتمد الفتح بالبصمة على نظام أندرويد ومخزن مفاتيحه. تُستخدم الكاميرا فقط أثناء مسح رمز QR (حساب 2FA، أو نقل من DotGhostBoard على لينكس، أو ورقة الاسترداد، أو تذكير)، وتُفك الإطارات في الذاكرة ولا تُحفظ ولا تُرسل. يحتفظ التطبيق محليًا بمعرّفات التذكيرات ومواعيد الانتهاء وحالة الإرسال لعرض تنبيهات عامة والخزنة مقفولة."
       ],
       [
         "الملفات والاحتفاظ والحذف",
@@ -58,7 +58,7 @@ export const dotGhostBoardPolicyCopy = {
   de: {
     title: "DotGhostBoard: Datenschutz & Offline-Richtlinie",
     intro: "DotSuite entwickelt DotGhostBoard Offline für Android (dev.dotsuite.ghostboard). Diese Richtlinie gilt für die Android-App einschließlich ihrer optionalen Tastatur. Die App funktioniert ohne Konto, ohne Internetberechtigung, Werbung oder Analysen.",
-    updated: "Zuletzt aktualisiert: 27. November 2026",
+    updated: "Zuletzt aktualisiert: 21. Dezember 2026",
     request: "Lokale App-Daten löschen",
     policy: "Datenschutzerklärung von DotGhostBoard lesen",
     sections: [
@@ -72,7 +72,7 @@ export const dotGhostBoardPolicyCopy = {
       ],
       [
         "Tresor, Kamera und Erinnerungen",
-        "Tresoreinträge, importierte Wiederherstellungscodes und der Verlauf werden lokal verschlüsselt gespeichert. Biometrisches Entsperren nutzt den Android-Systemdialog und den Android Keystore. Die Kameraberechtigung dient ausschließlich zum Dekodieren von QR-Erinnerungen im Arbeitsspeicher. Erinnerungs-IDs, Ablaufzeiten und Zustellstatus werden lokal gespeichert, damit allgemeine Benachrichtigungen auch bei gesperrtem Tresor zugestellt werden können."
+        "Tresoreinträge, importierte Wiederherstellungscodes und der Verlauf werden lokal verschlüsselt gespeichert. Biometrisches Entsperren nutzt den Android-Systemdialog und den Android Keystore. Die Kamera wird nur beim Scannen eines QR-Codes genutzt (2FA-Konto, Übertragung von DotGhostBoard für Linux, Wiederherstellungsblatt oder Erinnerung); die Bilder werden im Arbeitsspeicher dekodiert und weder gespeichert noch gesendet. Erinnerungs-IDs, Ablaufzeiten und Zustellstatus werden lokal gespeichert, damit allgemeine Benachrichtigungen auch bei gesperrtem Tresor zugestellt werden können."
       ],
       [
         "Dateien, Aufbewahrung und Löschung",
@@ -84,7 +84,7 @@ export const dotGhostBoardPolicyCopy = {
   fr: {
     title: "DotGhostBoard : confidentialité et politique hors ligne",
     intro: "DotSuite développe DotGhostBoard Offline pour Android (dev.dotsuite.ghostboard). Cette politique couvre l’application Android ainsi que son clavier optionnel. L’application fonctionne sans compte, sans autorisation Internet, sans publicité ni analytique.",
-    updated: "Dernière mise à jour : 27 novembre 2026",
+    updated: "Dernière mise à jour : 21 décembre 2026",
     request: "Supprimer les données locales",
     policy: "Lire la politique de confidentialité de DotGhostBoard",
     sections: [
@@ -98,7 +98,7 @@ export const dotGhostBoardPolicyCopy = {
       ],
       [
         "Coffre, caméra et rappels",
-        "Les entrées du coffre, les codes de secours importés et l’historique sont chiffrés en stockage local. Le déverrouillage biométrique utilise l’invite système Android et le Keystore. La caméra sert uniquement à décoder les QR codes de rappel en mémoire. Les identifiants de rappel, dates d’expiration et états d’envoi sont stockés localement afin d’afficher des notifications génériques lorsque le coffre est verrouillé."
+        "Les entrées du coffre, les codes de secours importés et l’historique sont chiffrés en stockage local. Le déverrouillage biométrique utilise l’invite système Android et le Keystore. La caméra sert uniquement pendant le scan d’un QR code (compte 2FA, transfert depuis DotGhostBoard pour Linux, fiche de récupération ou rappel) ; les images sont décodées en mémoire, jamais enregistrées ni envoyées. Les identifiants de rappel, dates d’expiration et états d’envoi sont stockés localement afin d’afficher des notifications génériques lorsque le coffre est verrouillé."
       ],
       [
         "Fichiers, conservation et suppression",
@@ -110,7 +110,7 @@ export const dotGhostBoardPolicyCopy = {
   ru: {
     title: "DotGhostBoard: конфиденциальность и офлайн-политика",
     intro: "DotSuite разрабатывает DotGhostBoard Offline для Android (dev.dotsuite.ghostboard). Эта политика распространяется на приложение Android и его дополнительную клавиатуру. Приложение работает без аккаунта, без разрешения на доступ в интернет, рекламы и аналитики.",
-    updated: "Последнее обновление: 27 ноября 2026 г.",
+    updated: "Последнее обновление: 21 декабря 2026 г.",
     request: "Удалить локальные данные",
     policy: "Читать политику конфиденциальности DotGhostBoard",
     sections: [
@@ -124,7 +124,7 @@ export const dotGhostBoardPolicyCopy = {
       ],
       [
         "Хранилище, камера и напоминания",
-        "Записи хранилища, импортированные резервные коды и история шифруются локально на устройстве. Биометрическая разблокировка использует системный диалог Android и Keystore. Разрешение камеры нужно только для декодирования QR-напоминаний в памяти. Идентификаторы напоминаний, сроки действия и статус доставки хранятся локально для показа общих уведомлений при заблокированном хранилище."
+        "Записи хранилища, импортированные резервные коды и история шифруются локально на устройстве. Биометрическая разблокировка использует системный диалог Android и Keystore. Камера используется только во время сканирования QR-кода (аккаунт 2FA, перенос из DotGhostBoard для Linux, лист восстановления или напоминание); кадры декодируются в памяти и не сохраняются и не передаются. Идентификаторы напоминаний, сроки действия и статус доставки хранятся локально для показа общих уведомлений при заблокированном хранилище."
       ],
       [
         "Файлы, хранение и удаление",

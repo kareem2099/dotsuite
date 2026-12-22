@@ -74,6 +74,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "Kali Linux clipboard manager",
       "clipboard history Linux",
       "password vault Linux",
+      "2FA authenticator Linux",
+      "TOTP authenticator Linux",
       "PyQt6 clipboard manager",
       "open source clipboard manager",
       "dotsuite",
