@@ -66,7 +66,7 @@ const PLATFORMS: {
   { name: "Mastodon", posts: "yes", threads: true, images: "4", scheduling: true },
   { name: "Telegram", posts: "yes", threads: false, images: "10", scheduling: true },
   { name: "Discord", posts: "yes", threads: false, images: "10", scheduling: false },
-  { name: "Dev.to", posts: "articles", threads: false, images: "cover", scheduling: true },
+  { name: "Dev.to", posts: "articles", threads: false, images: "cover", scheduling: false },
 ];
 
 const FLOW_ICONS = [PenLine, Eye, ShieldCheck, Send] as const;
