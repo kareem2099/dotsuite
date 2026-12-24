@@ -10,10 +10,12 @@ import { deletionRequestCopy } from "./deletion-request-copy";
 import { dotGhostBoardDeletionCopy, dotGhostBoardPolicyCopy } from "./dotghostboard-privacy-copy";
 import { dotGlideDeletionCopy, dotGlidePolicyCopy } from "./dotglide-privacy-copy";
 import { dotShredzillaDeletionCopy, dotShredzillaPolicyCopy } from "./dotshredzilla-privacy-copy";
+import { dotZizoDeletionCopy, dotZizoPolicyCopy } from "./dotzizo-privacy-copy";
 import { getPrivacyLanguage, privacyLanguages } from "./privacy-language";
 import { privacyPolicyCopy } from "./privacy-policy-copy";
 import { dotGhostBoardTermsLabels } from "@/lib/dotghostboard-terms";
 import { dotGlideTermsLabels } from "@/lib/dotglide-terms";
+import { dotZizoTermsLabels } from "@/lib/dotzizo-terms";
 
 export type PrivacyDocument = "privacy" | "delete-account";
 
@@ -53,6 +55,15 @@ const appCopy = {
     labels: dotGhostBoardTermsLabels,
     providers: [
       { href: "https://github.com/kareem2099/DotGhostBoard", label: "DotGhostBoard Linux (GitHub)" },
+      { href: "https://play.google.com/about/play-terms/", label: "Google Play" },
+    ],
+  },
+  dotzizo: {
+    policy: dotZizoPolicyCopy,
+    deletion: dotZizoDeletionCopy,
+    labels: dotZizoTermsLabels,
+    providers: [
+      { href: "https://policies.google.com/privacy", label: "Google" },
       { href: "https://play.google.com/about/play-terms/", label: "Google Play" },
     ],
   },

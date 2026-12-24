@@ -111,6 +111,7 @@ Diese Bedingungen unterliegen dem Recht der Arabischen Republik Ägypten, unbesc
 - dotglide: [Bedingungen](/{locale}/dotglide/terms) · [Datenschutz](/{locale}/dotglide/privacy)
 - DotReminder: [Bedingungen](/{locale}/dotreminder/terms) · [Datenschutz](/{locale}/dotreminder/privacy)
 - DotShredzilla: [Bedingungen](/{locale}/dotshredzilla/terms) · [Datenschutz](/{locale}/dotshredzilla/privacy)
+- DotZizo: [Bedingungen](/{locale}/dotzizo/terms) · [Datenschutz](/{locale}/dotzizo/privacy)
 
 ## 16. Kontakt
 
@@ -245,7 +246,7 @@ Unsere Dienstleister können Daten außerhalb deines Landes verarbeiten. Wo das 
 
 ## 10. Datenschutzerklärungen der Produkte
 
-DotShare, DotGhostBoard, dotglide, DotReminder und DotShredzilla haben eigene Datenschutzerklärungen mit produktspezifischen Details, unten verlinkt.
+DotShare, DotGhostBoard, dotglide, DotReminder, DotShredzilla und DotZizo haben eigene Datenschutzerklärungen mit produktspezifischen Details, unten verlinkt.
 
 ## 11. Änderungen und Kontakt
 

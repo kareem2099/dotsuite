@@ -111,6 +111,7 @@ const ar: LegalTexts = {
 - dotglide: [الشروط](/{locale}/dotglide/terms) · [الخصوصية](/{locale}/dotglide/privacy)
 - DotReminder: [الشروط](/{locale}/dotreminder/terms) · [الخصوصية](/{locale}/dotreminder/privacy)
 - DotShredzilla: [الشروط](/{locale}/dotshredzilla/terms) · [الخصوصية](/{locale}/dotshredzilla/privacy)
+- DotZizo: [الشروط](/{locale}/dotzizo/terms) · [الخصوصية](/{locale}/dotzizo/privacy)
 
 ## 16. التواصل
 
@@ -245,7 +246,7 @@ const ar: LegalTexts = {
 
 ## 10. سياسات خصوصية المنتجات
 
-لكل من DotShare وDotGhostBoard وdotglide وDotReminder وDotShredzilla سياسة خصوصية خاصة بتفاصيل المنتج، مرتبطة أدناه.
+لكل من DotShare وDotGhostBoard وdotglide وDotReminder وDotShredzilla وDotZizo سياسة خصوصية خاصة بتفاصيل المنتج، مرتبطة أدناه.
 
 ## 11. التغييرات والتواصل
 

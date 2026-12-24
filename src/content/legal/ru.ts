@@ -111,6 +111,7 @@ Lemon Squeezy прекращает обработку платежей 31 мар
 - dotglide: [Условия](/{locale}/dotglide/terms) · [Конфиденциальность](/{locale}/dotglide/privacy)
 - DotReminder: [Условия](/{locale}/dotreminder/terms) · [Конфиденциальность](/{locale}/dotreminder/privacy)
 - DotShredzilla: [Условия](/{locale}/dotshredzilla/terms) · [Конфиденциальность](/{locale}/dotshredzilla/privacy)
+- DotZizo: [Условия](/{locale}/dotzizo/terms) · [Конфиденциальность](/{locale}/dotzizo/privacy)
 
 ## 16. Контакты
 
@@ -245,7 +246,7 @@ Merchant of Record для покупок на dotsuite.dev является на
 
 ## 10. Политики конфиденциальности продуктов
 
-У DotShare, DotGhostBoard, dotglide, DotReminder и DotShredzilla есть собственные политики конфиденциальности с подробностями о продукте, ссылки ниже.
+У DotShare, DotGhostBoard, dotglide, DotReminder, DotShredzilla и DotZizo есть собственные политики конфиденциальности с подробностями о продукте, ссылки ниже.
 
 ## 11. Изменения и контакты
 

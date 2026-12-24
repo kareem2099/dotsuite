@@ -112,6 +112,7 @@ These Terms are governed by the laws of the Arab Republic of Egypt, without affe
 - dotglide: [Terms](/{locale}/dotglide/terms) · [Privacy](/{locale}/dotglide/privacy)
 - DotReminder: [Terms](/{locale}/dotreminder/terms) · [Privacy](/{locale}/dotreminder/privacy)
 - DotShredzilla: [Terms](/{locale}/dotshredzilla/terms) · [Privacy](/{locale}/dotshredzilla/privacy)
+- DotZizo: [Terms](/{locale}/dotzizo/terms) · [Privacy](/{locale}/dotzizo/privacy)
 
 ## 16. Contact
 
@@ -246,7 +247,7 @@ Our providers may process data outside your country. Where the law requires it, 
 
 ## 10. Product privacy policies
 
-DotShare, DotGhostBoard, dotglide, DotReminder and DotShredzilla have their own privacy policies with product-specific details, linked below.
+DotShare, DotGhostBoard, dotglide, DotReminder, DotShredzilla and DotZizo have their own privacy policies with product-specific details, linked below.
 
 ## 11. Changes and contact
 

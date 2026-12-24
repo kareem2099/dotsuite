@@ -111,6 +111,7 @@ Ces Conditions sont régies par le droit de la République arabe d'Égypte, sans
 - dotglide : [Conditions](/{locale}/dotglide/terms) · [Confidentialité](/{locale}/dotglide/privacy)
 - DotReminder : [Conditions](/{locale}/dotreminder/terms) · [Confidentialité](/{locale}/dotreminder/privacy)
 - DotShredzilla : [Conditions](/{locale}/dotshredzilla/terms) · [Confidentialité](/{locale}/dotshredzilla/privacy)
+- DotZizo : [Conditions](/{locale}/dotzizo/terms) · [Confidentialité](/{locale}/dotzizo/privacy)
 
 ## 16. Contact
 
@@ -245,7 +246,7 @@ Nos prestataires peuvent traiter des données hors de votre pays. Lorsque la loi
 
 ## 10. Politiques de confidentialité des produits
 
-DotShare, DotGhostBoard, dotglide, DotReminder et DotShredzilla ont leur propre politique de confidentialité avec des détails propres au produit, liée ci-dessous.
+DotShare, DotGhostBoard, dotglide, DotReminder, DotShredzilla et DotZizo ont leur propre politique de confidentialité avec des détails propres au produit, liée ci-dessous.
 
 ## 11. Modifications et contact
 

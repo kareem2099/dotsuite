@@ -254,14 +254,14 @@ export const toolCategories: ToolCategory[] = [
     slug: "android-apps",
     ogCategory: "android",
     productSlugs: [],
-    mobileAppIds: ["dotshredzilla", "dotglide", "dotreminder", "dotghostboard"],
-    updatedAt: "2026-11-28",
+    mobileAppIds: ["dotshredzilla", "dotglide", "dotreminder", "dotghostboard", "dotzizo"],
+    updatedAt: "2026-12-23",
     copy: {
       en: {
         title: "Offline-First Android Apps by dotsuite",
         metaTitle: "Offline Android Apps: Workout, KVM, Reminders & Vault",
         description:
-          "Explore dotsuite's Android apps: DotShredzilla workout tracker, dotglide encrypted Linux/Android KVM & file hub, DotReminder smart planner, and DotGhostBoard offline clipboard vault.",
+          "Explore dotsuite's Android apps: DotShredzilla workout tracker, dotglide encrypted Linux/Android KVM & file hub, DotReminder smart planner, DotGhostBoard offline clipboard vault, and the DotZizo driving game.",
         metaDescription:
           "dotsuite's Android apps: DotShredzilla workout tracker, dotglide encrypted Linux/Android KVM, DotReminder planner and DotGhostBoard offline clipboard vault.",
         intro:
@@ -286,7 +286,7 @@ export const toolCategories: ToolCategory[] = [
         title: "تطبيقات أندرويد أوفلاين من dotsuite",
         metaTitle: "تطبيقات أندرويد أوفلاين: تمارين وربط لينكس وتذكيرات وخزنة",
         description:
-          "استكشف تطبيقات أندرويد من dotsuite: DotShredzilla لمتابعة التمارين، dotglide لربط لينكس وأندرويد بتشفير كامل، DotReminder للتذكيرات، و DotGhostBoard للخزنة والحافظة أوفلاين.",
+          "استكشف تطبيقات أندرويد من dotsuite: DotShredzilla لمتابعة التمارين، dotglide لربط لينكس وأندرويد بتشفير كامل، DotReminder للتذكيرات، DotGhostBoard للخزنة والحافظة أوفلاين، ولعبة القيادة DotZizo.",
         intro:
           "تطبيقات سريعة بواجهات نظيفة تحفظ بياناتك على جهازك بدون إجبار على السحابة.",
         keywords: ["تطبيقات أندرويد أوفلاين", "DotShredzilla", "dotglide", "DotReminder", "DotGhostBoard"],
@@ -301,7 +301,7 @@ export const toolCategories: ToolCategory[] = [
         title: "Applications Android hors ligne par dotsuite",
         metaTitle: "Applications Android hors ligne et privées",
         description:
-          "Découvrez les applications Android de dotsuite : DotShredzilla (musculation), dotglide (KVM Linux chiffré), DotReminder (rappels) et DotGhostBoard (coffre-fort hors ligne).",
+          "Découvrez les applications Android de dotsuite : DotShredzilla (musculation), dotglide (KVM Linux chiffré), DotReminder (rappels), DotGhostBoard (coffre-fort hors ligne) et le jeu de conduite DotZizo.",
         intro:
           "Rapides, propres et axées sur la confidentialité locale sans dépendance au cloud.",
         keywords: ["applications Android hors ligne", "DotShredzilla", "dotglide", "DotReminder"],
@@ -316,7 +316,7 @@ export const toolCategories: ToolCategory[] = [
         title: "Offline-first Android-Apps von dotsuite",
         metaTitle: "Datenschutzfreundliche Offline-Android-Apps",
         description:
-          "Entdecken Sie dotsuites Android-Apps: DotShredzilla (Workout-Tracker), dotglide (verschlüsseltes Linux-KVM), DotReminder (Erinnerungen) und DotGhostBoard (Offline-Tresor).",
+          "Entdecken Sie dotsuites Android-Apps: DotShredzilla (Workout-Tracker), dotglide (verschlüsseltes Linux-KVM), DotReminder (Erinnerungen), DotGhostBoard (Offline-Tresor) und das Fahrspiel DotZizo.",
         intro:
           "Schnell, lokal und ohne unnötigen Cloud-Zwang entwickelt.",
         keywords: ["Offline Android Apps", "DotShredzilla", "dotglide", "DotReminder"],
@@ -331,7 +331,7 @@ export const toolCategories: ToolCategory[] = [
         title: "Офлайн Android-приложения от dotsuite",
         metaTitle: "Приватные офлайн-приложения для Android",
         description:
-          "Android-приложения dotsuite: трекер тренировок DotShredzilla, зашифрованный KVM для Linux dotglide, планировщик DotReminder и офлайн-сейф DotGhostBoard.",
+          "Android-приложения dotsuite: трекер тренировок DotShredzilla, зашифрованный KVM для Linux dotglide, планировщик DotReminder, офлайн-сейф DotGhostBoard и гоночная игра DotZizo.",
         intro:
           "Быстрые приложения с локальным хранением данных без привязки к облаку.",
         keywords: ["офлайн приложения Android", "DotShredzilla", "dotglide", "DotReminder"],

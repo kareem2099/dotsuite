@@ -129,7 +129,7 @@ export default function MobileProduct({ appId, locale }: { appId: MobileAppId; l
           <p className={styles.headline}>{copy.headline}</p>
           <p className={styles.description}>{copy.intro}</p>
           <div className={styles.actions}>
-            {app.packageId ? <a className={styles.primary} href={`https://play.google.com/store/apps/details?id=${app.packageId}`}>{t.install}<ArrowUpRight size={17} aria-hidden /></a> : <Link className={styles.primary} href={`/${language}/product/dotghostboard`}>{desktopLabel}<ArrowUpRight size={17} aria-hidden /></Link>}
+            {app.packageId ? <a className={styles.primary} href={`https://play.google.com/store/apps/details?id=${app.packageId}`}>{t.install}<ArrowUpRight size={17} aria-hidden /></a> : appId === "dotghostboard" ? <Link className={styles.primary} href={`/${language}/product/dotghostboard`}>{desktopLabel}<ArrowUpRight size={17} aria-hidden /></Link> : <span className={styles.soon}>{t.comingSoon}</span>}
             <a className={styles.secondary} href="#app-resources">{t.resources}<ArrowDown size={16} aria-hidden /></a>
           </div>
         </div>

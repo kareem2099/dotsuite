@@ -23,12 +23,19 @@ export const mobileApps = {
     repository: "kareem2099/Glide",
     screens: ["home", "touchpad", "files"],
   },
+  dotzizo: {
+    name: "DotZizo",
+    // Set to "dev.dotsuite.zizo" once the Google Play page is public; until then the page says "coming soon".
+    packageId: null,
+    repository: null,
+    screens: ["home", "nitro", "garage"],
+  },
 } as const;
 
 export type MobileAppId = keyof typeof mobileApps;
 export const appDocuments = ["terms", "privacy", "delete-account"] as const;
 export type AppDocument = (typeof appDocuments)[number];
-export const mobileAppIds = ["dotreminder", "dotshredzilla", "dotglide", "dotghostboard"] as const;
+export const mobileAppIds = ["dotreminder", "dotshredzilla", "dotglide", "dotghostboard", "dotzizo"] as const;
 
 export function mobileProductPath(locale: string, app: MobileAppId) {
   const prefix = locale ? `/${locale}` : "";
