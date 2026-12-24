@@ -4,7 +4,7 @@ import type { MobileAppId } from "./mobile-apps";
 type Feature = readonly [title: string, description: string];
 type ProductCopy = { category: string; headline: string; intro: string; features: readonly [Feature, Feature, Feature] };
 type Copy = {
-  catalog: string; catalogIntro: string; android: string; tools: string; details: string; install: string; screenshots: string;
+  catalog: string; catalogIntro: string; android: string; tools: string; details: string; install: string; comingSoon: string; screenshots: string;
   resources: string; resourceIntro: string; terms: string; privacy: string; deletion: string;
   support: string; source: string; legalIndex: string;
   apps: Record<MobileAppId, ProductCopy>;
@@ -13,11 +13,16 @@ type Copy = {
 export const mobileAppCopy = {
   en: {
     catalog: "All products", catalogIntro: "Explore dotsuite’s Android apps and tools for VS Code, Linux and the web.", android: "Android apps", tools: "Developer tools", details: "Explore app",
-    install: "Get it on Google Play", screenshots: "A look inside", resources: "Support & legal",
+    comingSoon: "Coming soon to Google Play", install: "Get it on Google Play", screenshots: "A look inside", resources: "Support & legal",
     resourceIntro: "Find the app’s terms, see how your data is handled, or request account deletion.",
     terms: "Terms of use", privacy: "Privacy policy", deletion: "Delete account & data",
     support: "Email support", source: "Source on GitHub", legalIndex: "Android app privacy",
     apps: {
+      dotzizo: { category: "Arcade driving game", headline: "One finger. All of Cairo traffic.", intro: "Dodge microbuses, tuk-tuks and horse carriages, shave past cars to fill your nitro, and deliver the order before the gang boss catches you. Plays offline; menus and dialogue are in Egyptian Arabic.", features: [
+        ["Drive with one finger", "Slide through ten levels and two boss fights across Downtown and the Corniche."],
+        ["Get close, go faster", "Near misses fill your nitro and earn coins. Honk, and the street answers back."],
+        ["Make it yours", "Upgrade six cars, then add neon, rims, flames, your own words, even a sofa on the roof."],
+      ] },
       dotghostboard: {
         category: "Clipboard and Vault",
         headline: "Your clipboard and vault, offline.",
@@ -47,11 +52,16 @@ export const mobileAppCopy = {
   },
   ar: {
     catalog: "كل المنتجات", catalogIntro: "استكشف تطبيقات أندرويد وأدوات dotsuite لـ VS Code ولينكس والويب.", android: "تطبيقات أندرويد", tools: "أدوات المطورين", details: "استكشف التطبيق",
-    install: "حمّله من Google Play", screenshots: "جولة داخل التطبيق", resources: "الدعم والوثائق القانونية",
+    comingSoon: "قريبًا على Google Play", install: "حمّله من Google Play", screenshots: "جولة داخل التطبيق", resources: "الدعم والوثائق القانونية",
     resourceIntro: "اطّلع على شروط التطبيق، واعرف كيف نتعامل مع بياناتك، أو اطلب حذف حسابك.",
     terms: "شروط الاستخدام", privacy: "سياسة الخصوصية", deletion: "حذف الحساب والبيانات",
     support: "راسل الدعم", source: "الكود على GitHub", legalIndex: "خصوصية تطبيقات أندرويد",
     apps: {
+      dotzizo: { category: "لعبة قيادة أركيد", headline: "صباع واحد.. وزحمة القاهرة كلها.", intro: "عدّي من بين الميكروباصات والتكاتك والحناطير، اقرب من العربيات عشان تملا النيترو، ووصّل الأوردر قبل ما المعلم شاكوش يمسكك. من غير نت.", features: [
+        ["سوق بصباع واحد", "عشر مراحل ومعركتين مع زعماء في وسط البلد وعلى الكورنيش."],
+        ["اقرب أكتر، اجري أسرع", "التعدية القريبة بتملا النيترو وبتكسّبك فلوس. وزمّر، الشارع هيرد عليك."],
+        ["زوّقها على مزاجك", "طوّر ست عربيات، وركّب نيون وجنوط ولهب وكلامك على الإزاز، وحتى كنبة على السقف."],
+      ] },
       dotghostboard: {
         category: "الحافظة والخزنة",
         headline: "حافظتك وخزنتك على جهازك",
@@ -81,11 +91,16 @@ export const mobileAppCopy = {
   },
   de: {
     catalog: "Alle Produkte", catalogIntro: "Entdecken Sie die Android-Apps und Werkzeuge von dotsuite für VS Code, Linux und das Web.", android: "Android-Apps", tools: "Entwicklerwerkzeuge", details: "App entdecken",
-    install: "Bei Google Play herunterladen", screenshots: "Ein Blick in die App", resources: "Support und Rechtliches",
+    comingSoon: "Bald bei Google Play", install: "Bei Google Play herunterladen", screenshots: "Ein Blick in die App", resources: "Support und Rechtliches",
     resourceIntro: "Hier finden Sie die Nutzungsbedingungen, Informationen zum Datenschutz und die Kontolöschung.",
     terms: "Nutzungsbedingungen", privacy: "Datenschutzerklärung", deletion: "Konto und Daten löschen",
     support: "Support per E-Mail", source: "Quellcode auf GitHub", legalIndex: "Datenschutz für Android-Apps",
     apps: {
+      dotzizo: { category: "Arcade-Fahrspiel", headline: "Ein Finger. Der ganze Verkehr Kairos.", intro: "Weichen Sie Minibussen, Tuk-Tuks und Kutschen aus, füllen Sie mit knappen Überholmanövern das Nitro und liefern Sie, bevor der Bandenchef Sie erwischt. Offline spielbar; Menüs und Dialoge auf ägyptischem Arabisch.", features: [
+        ["Mit einem Finger fahren", "Zehn Level und zwei Bosskämpfe in der Innenstadt und an der Corniche."],
+        ["Näher ran, schneller weg", "Knappe Manöver füllen das Nitro und bringen Münzen. Hupen Sie, und die Straße antwortet."],
+        ["Ganz Ihr Stil", "Sechs Autos mit Upgrades, Neon, Felgen, Flammen, eigenen Texten und sogar einem Sofa auf dem Dach."],
+      ] },
       dotghostboard: {
         category: "Zwischenablage und Tresor",
         headline: "Zwischenablage und Tresor auf deinem Gerät.",
@@ -115,11 +130,16 @@ export const mobileAppCopy = {
   },
   fr: {
     catalog: "Tous les produits", catalogIntro: "Découvrez les applications Android et les outils dotsuite pour VS Code, Linux et le Web.", android: "Applications Android", tools: "Outils de développement", details: "Découvrir l’application",
-    install: "Télécharger sur Google Play", screenshots: "L’application en images", resources: "Assistance et mentions légales",
+    comingSoon: "Bientôt sur Google Play", install: "Télécharger sur Google Play", screenshots: "L’application en images", resources: "Assistance et mentions légales",
     resourceIntro: "Consultez les conditions, découvrez comment vos données sont traitées ou demandez la suppression de votre compte.",
     terms: "Conditions d’utilisation", privacy: "Politique de confidentialité", deletion: "Supprimer le compte et les données",
     support: "Contacter l’assistance", source: "Code sur GitHub", legalIndex: "Confidentialité des applications Android",
     apps: {
+      dotzizo: { category: "Jeu de conduite arcade", headline: "Un doigt. Toute la circulation du Caire.", intro: "Évitez minibus, tuk-tuks et calèches, frôlez les voitures pour remplir la nitro et livrez la commande avant que le chef du gang ne vous rattrape. Jouable hors ligne ; menus et dialogues en arabe égyptien.", features: [
+        ["Conduire d’un doigt", "Dix niveaux et deux combats de boss, du centre-ville à la Corniche."],
+        ["Plus près, plus vite", "Les frôlements remplissent la nitro et rapportent des pièces. Klaxonnez, la rue vous répond."],
+        ["À votre image", "Améliorez six voitures, puis ajoutez néons, jantes, flammes, vos propres mots et même un canapé sur le toit."],
+      ] },
       dotghostboard: {
         category: "Presse-papiers et coffre",
         headline: "Votre presse-papiers et votre coffre hors ligne.",
@@ -149,11 +169,16 @@ export const mobileAppCopy = {
   },
   ru: {
     catalog: "Все продукты", catalogIntro: "Откройте приложения dotsuite для Android и инструменты для VS Code, Linux и веба.", android: "Приложения для Android", tools: "Инструменты разработчика", details: "Обзор приложения",
-    install: "Скачать в Google Play", screenshots: "Внутри приложения", resources: "Поддержка и документы",
+    comingSoon: "Скоро в Google Play", install: "Скачать в Google Play", screenshots: "Внутри приложения", resources: "Поддержка и документы",
     resourceIntro: "Ознакомьтесь с условиями, узнайте, как обрабатываются данные, или запросите удаление аккаунта.",
     terms: "Условия использования", privacy: "Политика конфиденциальности", deletion: "Удалить аккаунт и данные",
     support: "Написать в поддержку", source: "Код на GitHub", legalIndex: "Конфиденциальность приложений Android",
     apps: {
+      dotzizo: { category: "Аркадные гонки", headline: "Один палец. Весь трафик Каира.", intro: "Уворачивайтесь от микроавтобусов, тук-туков и повозок, проезжайте впритирку, чтобы заполнить нитро, и доставьте заказ, пока вас не догнал главарь банды. Работает офлайн; меню и диалоги на египетском арабском.", features: [
+        ["Управление одним пальцем", "Десять уровней и два босса в центре города и на набережной."],
+        ["Ближе — значит быстрее", "Опасные обгоны заполняют нитро и приносят монеты. Посигнальте, и улица ответит."],
+        ["Машина на ваш вкус", "Улучшайте шесть машин, добавляйте неон, диски, пламя, свои надписи и даже диван на крышу."],
+      ] },
       dotghostboard: {
         category: "Буфер обмена и хранилище",
         headline: "Буфер обмена и хранилище без интернета.",

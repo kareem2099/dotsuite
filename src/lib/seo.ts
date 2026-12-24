@@ -417,6 +417,7 @@ const MOBILE_APP_SCHEMA_CATEGORIES: Record<MobileAppId, string> = {
   dotreminder: "ProductivityApplication",
   dotglide: "UtilitiesApplication",
   dotghostboard: "SecurityApplication",
+  dotzizo: "GameApplication",
 };
 
 export function buildMobileApplicationSchema(appId: MobileAppId, locale: string) {
@@ -441,7 +442,7 @@ export function buildMobileApplicationSchema(appId: MobileAppId, locale: string)
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
+      availability: appId === "dotzizo" && !app.packageId ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
     },
     author: { "@id": `${SITE_URL}/#organization` },
     publisher: { "@id": `${SITE_URL}/#organization` },

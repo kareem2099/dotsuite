@@ -26,6 +26,13 @@
   --app-base: #061220;
 }
 
+[data-app="dotzizo"].page, [data-app="dotzizo"].catalogCard {
+  --app-accent: #ff9a3c;
+  --app-glow: #b3246f;
+  --app-surface: #2c1040;
+  --app-base: #160824;
+}
+
 .page, .catalog { width: min(calc(100% - 2rem), 72rem); margin-inline: auto; }
 .page { padding-block: 2rem 5rem; }
 .breadcrumb { display: flex; gap: .75rem; margin-block-end: 1.25rem; color: var(--text-muted); font-size: .875rem; }
@@ -55,6 +62,7 @@
 .primary, .secondary { display: inline-flex; gap: .6rem; align-items: center; padding: .8rem 1rem; border-radius: .85rem; font-size: .9rem; font-weight: 700; }
 .primary { background: var(--app-accent); color: var(--app-base); }
 .primary:hover { background: #fff; }
+.soon { display: inline-flex; align-items: center; padding: .8rem 1rem; border-radius: .85rem; border: 1px dashed var(--app-accent); color: var(--app-accent); font-size: .9rem; font-weight: 700; }
 .secondary { border: 1px solid #ffffff50; color: #fff; background: #ffffff0d; }
 .secondary:hover { background: #ffffff23; }
 

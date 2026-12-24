@@ -16,8 +16,8 @@ import {
 
 export const revalidate = 3600;
 
-const SITE_LAST_MODIFIED = "2026-12-08";
-const LEGAL_LAST_MODIFIED = "2026-12-11";
+const SITE_LAST_MODIFIED = "2026-12-23";
+const LEGAL_LAST_MODIFIED = "2026-12-23";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
